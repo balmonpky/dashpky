@@ -1083,7 +1083,6 @@
                     if (foundVal !== null) break;
                 }
                 if (foundVal !== null) {
-                    // Normalisasi jika tersimpan dalam skala 100
                     if (foundVal > 4 && foundVal <= 100) foundVal = foundVal / 25;
                     normalized[targetKey] = foundVal;
                     hasAny = true;
@@ -1149,9 +1148,9 @@
                         parsedIipp = parsedIipp / 10;
                     }
 
-                    const ikmPria = pickInt(m, ['ikm_pria', 'ikm_laki', 'ikm_laki_laki', 'ikm_l', 'pria_ikm', 'laki_ikm', 'ikmPria']);
-                    const ikmWanita = pickInt(m, ['ikm_wanita', 'ikm_perempuan', 'ikm_p', 'wanita_ikm', 'perempuan_ikm', 'ikmWanita']);
-                    const ikmRespRaw = pickInt(m, ['ikm_responden', 'responden_ikm', 'total_responden_ikm', 'total_ikm', 'jumlah_responden_ikm', 'ikmResponden']);
+                    const ikmPria = pickInt(m, ['ikm_pria', 'ikm_laki', 'ikm_laki_laki', 'ikm_l', 'pria_ikm', 'laki_ikm', 'ikmPria', 'pria', 'laki']);
+                    const ikmWanita = pickInt(m, ['ikm_wanita', 'ikm_perempuan', 'ikm_p', 'wanita_ikm', 'perempuan_ikm', 'ikmWanita', 'wanita', 'perempuan']);
+                    const ikmRespRaw = pickInt(m, ['ikm_responden', 'responden_ikm', 'total_responden_ikm', 'total_ikm', 'jumlah_responden_ikm', 'ikmResponden', 'responden', 'jumlah_responden']);
 
                     const iippPria = pickInt(m, ['iipp_pria', 'iipp_laki', 'iipp_laki_laki', 'iipp_l', 'pria_iipp', 'laki_iipp', 'iippPria']);
                     const iippWanita = pickInt(m, ['iipp_wanita', 'iipp_perempuan', 'iipp_p', 'wanita_iipp', 'perempuan_iipp', 'iippWanita']);
@@ -1513,7 +1512,11 @@
                 },
                 yaxis: {
                     min: 0,
-                    labels: { style: { fontSize: '9px', fontWeight: 600, colors: '#7dd3fc' } }
+                    forceNiceScale: true,
+                    labels: {
+                        formatter: (val) => Math.round(val),
+                        style: { fontSize: '9px', fontWeight: 600, colors: '#7dd3fc' }
+                    }
                 },
                 grid: { borderColor: 'rgba(56, 189, 248, 0.12)', strokeDashArray: 0 },
                 legend: {
@@ -1552,7 +1555,11 @@
                 },
                 yaxis: {
                     min: 0,
-                    labels: { style: { fontSize: '9px', fontWeight: 600, colors: '#7dd3fc' } }
+                    forceNiceScale: true,
+                    labels: {
+                        formatter: (val) => Math.round(val),
+                        style: { fontSize: '9px', fontWeight: 600, colors: '#7dd3fc' }
+                    }
                 },
                 grid: { borderColor: 'rgba(56, 189, 248, 0.12)', strokeDashArray: 0 },
                 legend: {
@@ -1790,7 +1797,6 @@
             loadIkmRealtime(tahun);
         }
 
-        // Rata-rata tertimbang jumlah responden agar konsisten dengan rata-rata seluruh responden di file Excel
         function calcWeightedAvgValid(entries) {
             let weightedSum = 0;
             let totalWeight = 0;
@@ -1824,7 +1830,6 @@
             const activeMonthsRanked = [];
             let lastActiveEntry = null;
 
-            // Penampung 9 Unsur IKM untuk Radar & Peringkat Unsur Survei
             const elPersyaratan = [], elProsedur = [], elWaktu = [], elBiaya = [], elProduk = [];
             const elKompetensi = [], elPerilaku = [], elSarpras = [], elPengaduan = [];
 
@@ -1948,7 +1953,7 @@
             const ikmKatLabel = avgIkmSkor >= 3.25 ? "Sangat Baik" : (avgIkmSkor >= 2.6 ? "Baik" : (avgIkmSkor > 0 ? "Kurang Baik" : "Belum Ada Data"));
             const iippKatLabel = avgIippSkor >= 8.5 ? "Sangat Tinggi" : (avgIippSkor >= 7.0 ? "Tinggi" : (avgIippSkor > 0 ? "Sedang" : "Belum Ada Data"));
 
-            // UPDATE TABLE FOOTER (REKAP TOTAL / RATA-RATA)
+            // UPDATE TABLE FOOTER (TOTAL / RATA-RATA)
             if (tfoot) {
                 tfoot.innerHTML = `
                     <tr>
