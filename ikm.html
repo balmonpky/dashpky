@@ -453,14 +453,26 @@
         }
 
         /* BOTTOM-RIGHT HORIZONTAL RANK BARS */
+        .rank-bar-list {
+            max-height: 225px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .rank-bar-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .rank-bar-list::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.35);
+            border-radius: 4px;
+        }
         .rank-bar-item {
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
         .rank-bar-item:last-child {
             margin-bottom: 0;
         }
         .rank-bar-label {
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             color: #cbd5e1;
             display: flex;
             justify-content: space-between;
@@ -542,9 +554,14 @@
                 </div>
             </a>
 
-            <a href="sarpras.html" class="btn btn-outline-light btn-sm fw-bold rounded-pill px-3 shadow-sm">
-                <i class="bi bi-arrow-left-circle me-1"></i> Dashboard Sarpras
-            </a>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill px-3 py-1.5 d-none d-md-inline-flex align-items-center gap-1" id="badgeSyncStatus">
+                    <i class="bi bi-cloud-check-fill"></i> Sinkron Firebase
+                </span>
+                <a href="sarpras.html" class="btn btn-outline-light btn-sm fw-bold rounded-pill px-3 shadow-sm">
+                    <i class="bi bi-arrow-left-circle me-1"></i> Dashboard Sarpras
+                </a>
+            </div>
         </div>
     </nav>
 
@@ -648,8 +665,8 @@
                             <i class="bi bi-star-fill fs-5"></i>
                             <span>RATA-RATA IKM (SKALA 4)</span>
                         </div>
-                        <div class="stat-card-value text-primary" id="cardIkmSkor">3.94</div>
-                        <div class="stat-card-sub" id="cardIkmKategori">Sangat Baik</div>
+                        <div class="stat-card-value text-primary" id="cardIkmSkor">0.00</div>
+                        <div class="stat-card-sub" id="cardIkmKategori">Memuat data...</div>
                     </div>
                 </div>
                 <div class="col">
@@ -658,8 +675,8 @@
                             <i class="bi bi-shield-check fs-5"></i>
                             <span>RATA-RATA IIPP (SKALA 10)</span>
                         </div>
-                        <div class="stat-card-value text-success" id="cardIippSkor">9.79</div>
-                        <div class="stat-card-sub" id="cardIippKategori">Sangat Tinggi</div>
+                        <div class="stat-card-value text-success" id="cardIippSkor">0.00</div>
+                        <div class="stat-card-sub" id="cardIippKategori">Memuat data...</div>
                     </div>
                 </div>
                 <div class="col">
@@ -668,8 +685,8 @@
                             <i class="bi bi-people-fill fs-5"></i>
                             <span>TOTAL RESPONDEN IKM</span>
                         </div>
-                        <div class="stat-card-value text-warning" id="cardIkmResponden">19</div>
-                        <div class="stat-card-sub" id="cardIkmGender">Pria: 16 | Wanita: 3</div>
+                        <div class="stat-card-value text-warning" id="cardIkmResponden">0</div>
+                        <div class="stat-card-sub" id="cardIkmGender">Pria: 0 | Wanita: 0</div>
                     </div>
                 </div>
                 <div class="col">
@@ -678,8 +695,8 @@
                             <i class="bi bi-person-badge-fill fs-5"></i>
                             <span>TOTAL RESPONDEN IIPP</span>
                         </div>
-                        <div class="stat-card-value" style="color: #8b5cf6;" id="cardIippResponden">19</div>
-                        <div class="stat-card-sub" id="cardIippGender">Pria: 16 | Wanita: 3</div>
+                        <div class="stat-card-value" style="color: #8b5cf6;" id="cardIippResponden">0</div>
+                        <div class="stat-card-sub" id="cardIippGender">Pria: 0 | Wanita: 0</div>
                     </div>
                 </div>
             </div>
@@ -705,15 +722,15 @@
                                         Capaian Indeks & Gender
                                     </div>
                                     <div class="radial-legend-item d-flex align-items-center gap-2">
-                                        <span class="fw-bold text-info" style="font-size: 0.78rem; min-width: 34px;" id="lblPctIkm">99%</span>
+                                        <span class="fw-bold text-info" style="font-size: 0.78rem; min-width: 34px;" id="lblPctIkm">0%</span>
                                         <span class="text-light opacity-75" style="font-size: 0.72rem;">Skor IKM</span>
                                     </div>
                                     <div class="radial-legend-item d-flex align-items-center gap-2">
-                                        <span class="fw-bold" style="color: #2dd4bf; font-size: 0.78rem; min-width: 34px;" id="lblPctIipp">98%</span>
+                                        <span class="fw-bold" style="color: #2dd4bf; font-size: 0.78rem; min-width: 34px;" id="lblPctIipp">0%</span>
                                         <span class="text-light opacity-75" style="font-size: 0.72rem;">Skor IIPP</span>
                                     </div>
                                     <div class="radial-legend-item d-flex align-items-center gap-2">
-                                        <span class="fw-bold text-warning" style="font-size: 0.78rem; min-width: 34px;" id="lblPctPria">84%</span>
+                                        <span class="fw-bold text-warning" style="font-size: 0.78rem; min-width: 34px;" id="lblPctPria">0%</span>
                                         <span class="text-light opacity-75" style="font-size: 0.72rem;">Resp. Pria</span>
                                     </div>
                                 </div>
@@ -774,8 +791,8 @@
                                 <div class="row g-3 px-2 mb-1">
                                     <div class="col-6">
                                         <div class="d-flex align-items-center gap-3">
-                                            <div class="hero-metric-val" id="lblHeroIkmSkor">3.94</div>
-                                            <span class="pill-trend-up" id="badgeHeroIkmKat">Sangat Baik</span>
+                                            <div class="hero-metric-val" id="lblHeroIkmSkor">0.00</div>
+                                            <span class="pill-trend-up" id="badgeHeroIkmKat">-</span>
                                         </div>
                                         <div class="mt-1 d-flex align-items-center gap-2" style="font-size: 0.76rem; color: #38bdf8;">
                                             <span style="width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; display: inline-block;"></span>
@@ -784,8 +801,8 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="d-flex align-items-center gap-3">
-                                            <div class="hero-metric-val" id="lblHeroIippSkor">9.79</div>
-                                            <span class="pill-trend-up" id="badgeHeroIippKat">Sangat Tinggi</span>
+                                            <div class="hero-metric-val" id="lblHeroIippSkor">0.00</div>
+                                            <span class="pill-trend-up" id="badgeHeroIippKat">-</span>
                                         </div>
                                         <div class="mt-1 d-flex align-items-center gap-2" style="font-size: 0.76rem; color: #2dd4bf;">
                                             <span style="width: 7px; height: 7px; border-radius: 50%; background: #2dd4bf; display: inline-block;"></span>
@@ -808,31 +825,11 @@
                             <!-- MIDDLE-BOTTOM: TOP 5 BULAN CAPAIAN TERTINGGI (No.1 - No.5) -->
                             <div class="top5-strip">
                                 <div class="row row-cols-5 g-2 text-center" id="containerTop5Ikm">
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.1</div>
-                                        <div class="rank-val">4.00</div>
-                                        <div class="rank-month">Maret</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.2</div>
-                                        <div class="rank-val">4.00</div>
-                                        <div class="rank-month">Mei</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.3</div>
-                                        <div class="rank-val">4.00</div>
-                                        <div class="rank-month">Juli</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.4</div>
-                                        <div class="rank-val">4.00</div>
-                                        <div class="rank-month">Agustus</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.5</div>
-                                        <div class="rank-val">3.96</div>
-                                        <div class="rank-month">April</div>
-                                    </div>
+                                    <div class="col top5-item"><div class="rank-no">No.1</div><div class="rank-val">-</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.2</div><div class="rank-val">-</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.3</div><div class="rank-val">-</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.4</div><div class="rank-val">-</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.5</div><div class="rank-val">-</div><div class="rank-month">-</div></div>
                                 </div>
                             </div>
 
@@ -843,7 +840,7 @@
                                     <div id="chartGaugeIkm" style="min-height: 125px;"></div>
                                     <div class="gauge-caption-blue mt-1">
                                         <div>Indeks IKM</div>
-                                        <div><strong id="lblGaugeValIkm">3.94</strong> / 4.00</div>
+                                        <div><strong id="lblGaugeValIkm">0.00</strong> / 4.00</div>
                                     </div>
                                 </div>
                                 <!-- GAUGE 2: CAPAIAN IIPP -->
@@ -851,7 +848,7 @@
                                     <div id="chartGaugeIipp" style="min-height: 125px;"></div>
                                     <div class="gauge-caption-green mt-1">
                                         <div>Indeks IIPP</div>
-                                        <div><strong id="lblGaugeValIipp">9.79</strong> / 10.00</div>
+                                        <div><strong id="lblGaugeValIipp">0.00</strong> / 10.00</div>
                                     </div>
                                 </div>
                                 <!-- GAUGE 3: PROPORSI RESPONDEN PRIA -->
@@ -859,7 +856,7 @@
                                     <div id="chartGaugeGender" style="min-height: 125px;"></div>
                                     <div class="gauge-caption-amber mt-1">
                                         <div>Responden Pria</div>
-                                        <div><strong id="lblGaugeValGender">16 / 19</strong> Orang</div>
+                                        <div><strong id="lblGaugeValGender">0 / 0</strong> Orang</div>
                                     </div>
                                 </div>
                             </div>
@@ -874,15 +871,15 @@
                         <div class="cc-panel">
                             <div class="cc-panel-title mb-1">
                                 <span>Terakhir</span>
-                                <span class="text-info fw-semibold" style="font-size: 0.74rem;" id="lblLastIkmMonth">September</span>
+                                <span class="text-info fw-semibold" style="font-size: 0.74rem;" id="lblLastIkmMonth">-</span>
                             </div>
                             <div class="last-session-highlight">
                                 <div class="last-session-bar"></div>
                                 <div>
                                     <div class="text-light opacity-75" style="font-size: 0.72rem;" id="lblLastIkmYear">Survei Tahun 2026</div>
-                                    <div class="fw-bold text-info" style="font-size: 0.92rem; line-height: 1.25;" id="lblLastIkmSkor">IKM: 3.81 (Sangat Baik)</div>
-                                    <div class="fw-semibold" style="color: #2dd4bf !important; font-size: 0.84rem;" id="lblLastIippSkor">IIPP: 9.44 (Sangat Tinggi)</div>
-                                    <div class="text-light opacity-50 mt-1" style="font-size: 0.7rem;" id="lblLastIkmResp">Responden: 3 (P: 3 | W: 0)</div>
+                                    <div class="fw-bold text-info" style="font-size: 0.92rem; line-height: 1.25;" id="lblLastIkmSkor">IKM: Memuat...</div>
+                                    <div class="fw-semibold" style="color: #2dd4bf !important; font-size: 0.84rem;" id="lblLastIippSkor">IIPP: Memuat...</div>
+                                    <div class="text-light opacity-50 mt-1" style="font-size: 0.7rem;" id="lblLastIkmResp">Responden: 0</div>
                                 </div>
                             </div>
                         </div>
@@ -895,57 +892,13 @@
                             <div id="chartBarRespondenIkm" style="min-height: 170px;"></div>
                         </div>
 
-                        <!-- PANEL 7: PERINGKAT UNSUR SURVEI (HORIZONTAL RANK BARS) -->
+                        <!-- PANEL 7: PERINGKAT 9 UNSUR SURVEI IKM (HORIZONTAL RANK BARS) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title mb-2">
-                                <span>Peringkat Unsur Survei</span>
+                                <span>Peringkat 9 Unsur Survei IKM</span>
                             </div>
-                            <div id="containerRankKategori">
-                                <div class="rank-bar-item">
-                                    <div class="rank-bar-label">
-                                        <span>Biaya / Tarif</span>
-                                        <span class="fw-bold text-white">3.96</span>
-                                    </div>
-                                    <div class="rank-bar-track">
-                                        <div class="rank-bar-fill" style="width: 99%;"></div>
-                                    </div>
-                                </div>
-                                <div class="rank-bar-item">
-                                    <div class="rank-bar-label">
-                                        <span>Perilaku Pelaksana</span>
-                                        <span class="fw-bold text-white">3.95</span>
-                                    </div>
-                                    <div class="rank-bar-track">
-                                        <div class="rank-bar-fill" style="width: 98.7%;"></div>
-                                    </div>
-                                </div>
-                                <div class="rank-bar-item">
-                                    <div class="rank-bar-label">
-                                        <span>Kompetensi Pelaksana</span>
-                                        <span class="fw-bold text-white">3.94</span>
-                                    </div>
-                                    <div class="rank-bar-track">
-                                        <div class="rank-bar-fill" style="width: 98.5%;"></div>
-                                    </div>
-                                </div>
-                                <div class="rank-bar-item">
-                                    <div class="rank-bar-label">
-                                        <span>Produk Layanan</span>
-                                        <span class="fw-bold text-white">3.93</span>
-                                    </div>
-                                    <div class="rank-bar-track">
-                                        <div class="rank-bar-fill" style="width: 98.2%;"></div>
-                                    </div>
-                                </div>
-                                <div class="rank-bar-item">
-                                    <div class="rank-bar-label">
-                                        <span>Waktu Penyelesaian</span>
-                                        <span class="fw-bold text-white">3.90</span>
-                                    </div>
-                                    <div class="rank-bar-track">
-                                        <div class="rank-bar-fill" style="width: 97.5%;"></div>
-                                    </div>
-                                </div>
+                            <div id="containerRankKategori" class="rank-bar-list">
+                                <div class="text-light opacity-50 small">Memuat peringkat unsur...</div>
                             </div>
                         </div>
 
@@ -956,7 +909,7 @@
 
             <!-- TABEL REKAPITULASI -->
             <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4" style="border: 1px solid #1d4ed8 !important;">
-                <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                     <h5 class="fw-bold text-dark m-0">
                         <i class="bi bi-table me-2 text-primary"></i>Tabel Rekapitulasi IKM & IIPP (<span id="lblTahunTabel">2026</span>)
                     </h5>
@@ -1019,29 +972,13 @@
         const bulanListShort = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
         let currentSelectedYear = 2026;
         let currentMainChartType = 'spline';
-        let activeFirebaseRef = null;
+        let activeFirebaseRefs = [];
 
         let ikmMonthsData = [];
         let cachedIkmChartSeries = [];
         let cachedIippChartSeries = [];
 
-        function getDefaultIkmDataForYear(tahun) {
-            if (String(tahun) === '2026') {
-                return [
-                    { id: 1, bulan: "Januari", ikm_skor: null, ikm_pria: 0, ikm_wanita: 0, iipp_skor: null, iipp_pria: 0, iipp_wanita: 0 },
-                    { id: 2, bulan: "Februari", ikm_skor: null, ikm_pria: 0, ikm_wanita: 0, iipp_skor: null, iipp_pria: 0, iipp_wanita: 0 },
-                    { id: 3, bulan: "Maret", ikm_skor: 4.00, ikm_pria: 1, ikm_wanita: 1, iipp_skor: 10.00, iipp_pria: 1, iipp_wanita: 1 },
-                    { id: 4, bulan: "April", ikm_skor: 3.96, ikm_pria: 8, ikm_wanita: 0, iipp_skor: 9.92, iipp_pria: 8, iipp_wanita: 0 },
-                    { id: 5, bulan: "Mei", ikm_skor: 4.00, ikm_pria: 1, ikm_wanita: 0, iipp_skor: 10.00, iipp_pria: 1, iipp_wanita: 0 },
-                    { id: 6, bulan: "Juni", ikm_skor: 3.78, ikm_pria: 1, ikm_wanita: 1, iipp_skor: 9.17, iipp_pria: 1, iipp_wanita: 1 },
-                    { id: 7, bulan: "Juli", ikm_skor: 4.00, ikm_pria: 1, ikm_wanita: 0, iipp_skor: 10.00, iipp_pria: 1, iipp_wanita: 0 },
-                    { id: 8, bulan: "Agustus", ikm_skor: 4.00, ikm_pria: 1, ikm_wanita: 1, iipp_skor: 10.00, iipp_pria: 1, iipp_wanita: 1 },
-                    { id: 9, bulan: "September", ikm_skor: 3.81, ikm_pria: 3, ikm_wanita: 0, iipp_skor: 9.44, iipp_pria: 3, iipp_wanita: 0 },
-                    { id: 10, bulan: "Oktober", ikm_skor: null, ikm_pria: 0, ikm_wanita: 0, iipp_skor: null, iipp_pria: 0, iipp_wanita: 0 },
-                    { id: 11, bulan: "November", ikm_skor: null, ikm_pria: 0, ikm_wanita: 0, iipp_skor: null, iipp_pria: 0, iipp_wanita: 0 },
-                    { id: 12, bulan: "Desember", ikm_skor: null, ikm_pria: 0, ikm_wanita: 0, iipp_skor: null, iipp_pria: 0, iipp_wanita: 0 }
-                ];
-            }
+        function createEmptyMonthsArray() {
             return Array.from({ length: 12 }, (_, i) => ({
                 id: i + 1,
                 bulan: bulanListFull[i],
@@ -1050,8 +987,56 @@
                 ikm_wanita: 0,
                 iipp_skor: null,
                 iipp_pria: 0,
-                iipp_wanita: 0
+                iipp_wanita: 0,
+                kategori_detail: null
             }));
+        }
+
+        // Normalisasi struktur bulan dari Firebase (mendukung baik Array maupun Object {0:..., 1:...})
+        function normalizeIkmMonths(rawMonths) {
+            const base = createEmptyMonthsArray();
+            if (!rawMonths) return base;
+
+            const items = Array.isArray(rawMonths) ? rawMonths : Object.values(rawMonths);
+            items.forEach((m, idx) => {
+                if (!m || typeof m !== 'object') return;
+                let monthIndex = -1;
+
+                if (m.bulan) {
+                    monthIndex = bulanListFull.findIndex(b => b.toLowerCase() === String(m.bulan).trim().toLowerCase());
+                }
+                if (monthIndex === -1 && m.id !== undefined && m.id !== null) {
+                    const parsedId = parseInt(m.id);
+                    if (!isNaN(parsedId) && parsedId >= 1 && parsedId <= 12) {
+                        monthIndex = parsedId - 1;
+                    }
+                }
+                if (monthIndex === -1 && idx >= 0 && idx < 12) {
+                    monthIndex = idx;
+                }
+
+                if (monthIndex >= 0 && monthIndex < 12) {
+                    const rawIkm = (m.ikm_skor !== undefined && m.ikm_skor !== null && m.ikm_skor !== '') ? m.ikm_skor : m.ikm_score;
+                    const rawIipp = (m.iipp_skor !== undefined && m.iipp_skor !== null && m.iipp_skor !== '') ? m.iipp_skor : m.iipp_score;
+
+                    const parsedIkm = (rawIkm !== undefined && rawIkm !== null && rawIkm !== '-' && !isNaN(parseFloat(rawIkm))) ? parseFloat(rawIkm) : null;
+                    const parsedIipp = (rawIipp !== undefined && rawIipp !== null && rawIipp !== '-' && !isNaN(parseFloat(rawIipp))) ? parseFloat(rawIipp) : null;
+
+                    base[monthIndex] = {
+                        id: monthIndex + 1,
+                        bulan: bulanListFull[monthIndex],
+                        ikm_skor: parsedIkm,
+                        ikm_pria: parseInt(m.ikm_pria) || 0,
+                        ikm_wanita: parseInt(m.ikm_wanita) || 0,
+                        iipp_skor: parsedIipp,
+                        iipp_pria: parseInt(m.iipp_pria) || 0,
+                        iipp_wanita: parseInt(m.iipp_wanita) || 0,
+                        kategori_detail: (m.kategori_detail && typeof m.kategori_detail === 'object') ? m.kategori_detail : null
+                    };
+                }
+            });
+
+            return base;
         }
 
         // CHART INSTANCES
@@ -1067,7 +1052,7 @@
         let gaugeGenderInstance = null;
 
         document.addEventListener('DOMContentLoaded', () => {
-            ikmMonthsData = getDefaultIkmDataForYear(currentSelectedYear);
+            ikmMonthsData = createEmptyMonthsArray();
             initCharts();
             initBentoSecondaryCharts();
             loadIkmRealtime(currentSelectedYear);
@@ -1089,7 +1074,6 @@
             let options = {};
 
             if (chartType === 'pie' || chartType === 'donut' || chartType === 'polarArea') {
-                // Ambil bulan yang memiliki nilai aktif agar pie/donut/polar rapi dan informatif
                 const activeLabels = [];
                 const activeIkmVals = [];
                 const activeIippVals = [];
@@ -1129,9 +1113,7 @@
                         colors: ['#0a2247']
                     },
                     fill: { opacity: chartType === 'polarArea' ? 0.85 : 1 },
-                    yaxis: {
-                        show: false
-                    },
+                    yaxis: { show: false },
                     plotOptions: {
                         pie: {
                             donut: {
@@ -1297,7 +1279,6 @@
                     }
                 };
             } else {
-                // 'spline' (default) atau 'line'
                 const isSpline = (chartType === 'spline');
                 options = {
                     series: [
@@ -1371,14 +1352,12 @@
         }
 
         function initCharts() {
-            // 1. FLEXIBLE CHART UTAMA (IKM SKALA 4 VS IIPP SKALA 10)
             renderFlexibleMainChart(currentMainChartType);
 
-            // 2. BAR CHART RESPONDEN IKM (GENDER) - PANEL KANAN TENGAH
             const optionsIkmBar = {
                 series: [
-                    { name: "Pria", data: [] },
-                    { name: "Wanita", data: [] }
+                    { name: "Pria", data: Array(12).fill(0) },
+                    { name: "Wanita", data: Array(12).fill(0) }
                 ],
                 chart: {
                     type: 'bar',
@@ -1414,11 +1393,10 @@
             chartRespondenIkmInstance = new ApexCharts(document.getElementById('chartBarRespondenIkm'), optionsIkmBar);
             chartRespondenIkmInstance.render();
 
-            // 3. BAR CHART RESPONDEN IIPP (GENDER) - PANEL KIRI BAWAH
             const optionsIippBar = {
                 series: [
-                    { name: "Pria", data: [] },
-                    { name: "Wanita", data: [] }
+                    { name: "Pria", data: Array(12).fill(0) },
+                    { name: "Wanita", data: Array(12).fill(0) }
                 ],
                 chart: {
                     type: 'bar',
@@ -1491,7 +1469,7 @@
         function initBentoSecondaryCharts() {
             // 1. Radial Concentric (Top-Left)
             radialIkmInstance = new ApexCharts(document.getElementById('chartRadialIkm'), {
-                series: [99, 98, 84],
+                series: [0, 0, 0],
                 chart: { height: 155, type: 'radialBar', sparkline: { enabled: true } },
                 colors: ['#38bdf8', '#2dd4bf', '#fbbf24'],
                 plotOptions: {
@@ -1509,7 +1487,7 @@
             // 2. Radar Chart Unsur Kualitas (Middle-Left)
             radarIkmInstance = new ApexCharts(document.getElementById('chartRadarIkm'), {
                 series: [
-                    { name: 'Capaian Rata-Rata', data: [3.96, 3.94, 3.95, 3.91, 3.90] },
+                    { name: 'Capaian Rata-Rata', data: [0, 0, 0, 0, 0] },
                     { name: 'Batas Maksimal', data: [4.0, 4.0, 4.0, 4.0, 4.0] }
                 ],
                 chart: { height: 185, type: 'radar', toolbar: { show: false } },
@@ -1546,30 +1524,73 @@
             gaugeGenderInstance.render();
         }
 
-        function loadIkmRealtime(tahun = currentSelectedYear) {
-            if (activeFirebaseRef) {
-                activeFirebaseRef.off();
+        function clearFirebaseListeners() {
+            activeFirebaseRefs.forEach(ref => ref.off());
+            activeFirebaseRefs = [];
+        }
+
+        function setSyncBadge(statusText, isSuccess = true) {
+            const badge = document.getElementById('badgeSyncStatus');
+            if (!badge) return;
+            if (isSuccess) {
+                badge.className = "badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill px-3 py-1.5 d-none d-md-inline-flex align-items-center gap-1";
+                badge.innerHTML = `<i class="bi bi-cloud-check-fill"></i> ${statusText}`;
+            } else {
+                badge.className = "badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-3 py-1.5 d-none d-md-inline-flex align-items-center gap-1";
+                badge.innerHTML = `<i class="bi bi-exclamation-triangle-fill"></i> ${statusText}`;
             }
+        }
 
-            const pathNode = (String(tahun) === '2026') 
-                ? 'kinerja_sarpras/ikm_iipp_detail' 
-                : `kinerja_sarpras_by_year/${tahun}/ikm_iipp_detail`;
+        function loadIkmRealtime(tahun = currentSelectedYear) {
+            clearFirebaseListeners();
+            const yrStr = String(tahun);
+            const yearRef = database.ref(`kinerja_sarpras_by_year/${yrStr}/ikm_iipp_detail`);
+            activeFirebaseRefs.push(yearRef);
 
-            activeFirebaseRef = database.ref(pathNode);
-
-            activeFirebaseRef.on('value', (snapshot) => {
-                const data = snapshot.val();
-                if (data && data.months && Array.isArray(data.months)) {
-                    ikmMonthsData = data.months;
+            yearRef.on('value', (snapshot) => {
+                const yearData = snapshot.val();
+                if (yearData && yearData.months) {
+                    ikmMonthsData = normalizeIkmMonths(yearData.months);
+                    setSyncBadge(`Data Sarpras ${yrStr} Tersinkron`, true);
+                    updateDashboard();
+                } else if (yrStr === '2026') {
+                    // Fallback ke node utama kinerja_sarpras/ikm_iipp_detail jika node by_year belum diisi
+                    database.ref('kinerja_sarpras/ikm_iipp_detail').once('value', (snapMain) => {
+                        const mainData = snapMain.val();
+                        if (mainData && mainData.months) {
+                            ikmMonthsData = normalizeIkmMonths(mainData.months);
+                            setSyncBadge(`Data Sarpras ${yrStr} Tersinkron`, true);
+                        } else {
+                            ikmMonthsData = createEmptyMonthsArray();
+                            setSyncBadge(`Belum Ada Data ${yrStr}`, false);
+                        }
+                        updateDashboard();
+                    });
                 } else {
-                    ikmMonthsData = getDefaultIkmDataForYear(tahun);
+                    ikmMonthsData = createEmptyMonthsArray();
+                    setSyncBadge(`Belum Ada Data ${yrStr}`, false);
+                    updateDashboard();
                 }
-                updateDashboard();
             }, (err) => {
                 console.warn("Error pemuatan data:", err.message);
-                ikmMonthsData = getDefaultIkmDataForYear(tahun);
+                ikmMonthsData = createEmptyMonthsArray();
+                setSyncBadge("Gagal Memuat Data", false);
                 updateDashboard();
             });
+
+            // Pantau juga node utama kinerja_sarpras/ikm_iipp_detail untuk tahun 2026 jika diupdate langsung
+            if (yrStr === '2026') {
+                const mainRef = database.ref('kinerja_sarpras/ikm_iipp_detail');
+                activeFirebaseRefs.push(mainRef);
+                mainRef.on('value', (snapMain) => {
+                    const mainData = snapMain.val();
+                    if (mainData && mainData.months) {
+                        ikmMonthsData = normalizeIkmMonths(mainData.months);
+                        setSyncBadge(`Data Sarpras ${yrStr} Tersinkron`, true);
+                        updateDashboard();
+                    }
+                });
+            }
         }
 
         function changeTahun(tahun, element, evt) {
@@ -1591,17 +1612,27 @@
             loadIkmRealtime(tahun);
         }
 
-        function calcAvgValid(arr) {
-            const valid = arr.filter(v => v !== null && v !== undefined && !isNaN(parseFloat(v)));
-            if (valid.length === 0) return 0;
-            const sum = valid.reduce((acc, v) => acc + parseFloat(v), 0);
-            return sum / valid.length;
+        // Rata-rata tertimbang jumlah responden agar konsisten dengan rata-rata seluruh responden di file Excel
+        function calcWeightedAvgValid(entries) {
+            let weightedSum = 0;
+            let totalWeight = 0;
+            entries.forEach(item => {
+                if (item.val !== null && item.val !== undefined && !isNaN(parseFloat(item.val))) {
+                    const num = parseFloat(item.val);
+                    const w = item.weight > 0 ? item.weight : 1;
+                    weightedSum += num * w;
+                    totalWeight += w;
+                }
+            });
+            return totalWeight > 0 ? (weightedSum / totalWeight) : 0;
         }
 
         function updateDashboard() {
             let totIkmPria = 0, totIkmWanita = 0;
             let totIippPria = 0, totIippWanita = 0;
             let sumIkmSkorWeighted = 0, sumIippSkorWeighted = 0;
+            let sumIkmSkorUnweighted = 0, countIkmMonths = 0;
+            let sumIippSkorUnweighted = 0, countIippMonths = 0;
 
             const arrIkmSkorChart = [];
             const arrIippSkorChart = [];
@@ -1614,8 +1645,9 @@
             const activeMonthsRanked = [];
             let lastActiveEntry = null;
 
-            // Penampung Unsur IKM untuk Radar & Rank Bars
-            const ik1 = [], ik2 = [], ik4 = [], ik6 = [], ik7 = [], ik9 = [];
+            // Penampung 9 Unsur IKM untuk Radar & Peringkat Unsur Survei
+            const elPersyaratan = [], elProsedur = [], elWaktu = [], elBiaya = [], elProduk = [];
+            const elKompetensi = [], elPerilaku = [], elSarpras = [], elPengaduan = [];
 
             const tbody = document.getElementById('tblBodyIkmIipp');
             tbody.innerHTML = '';
@@ -1637,8 +1669,12 @@
                 totIippPria += iippPria;
                 totIippWanita += iippWanita;
 
-                if (ikmSkorNum !== null && totalIkmResp > 0) {
-                    sumIkmSkorWeighted += (ikmSkorNum * totalIkmResp);
+                if (ikmSkorNum !== null && !isNaN(ikmSkorNum)) {
+                    sumIkmSkorUnweighted += ikmSkorNum;
+                    countIkmMonths++;
+                    if (totalIkmResp > 0) {
+                        sumIkmSkorWeighted += (ikmSkorNum * totalIkmResp);
+                    }
                     activeMonthsRanked.push({
                         bulan: m.bulan,
                         ikmSkor: ikmSkorNum,
@@ -1646,8 +1682,13 @@
                         resp: totalIkmResp
                     });
                 }
-                if (iippSkorNum !== null && totalIippResp > 0) {
-                    sumIippSkorWeighted += (iippSkorNum * totalIippResp);
+
+                if (iippSkorNum !== null && !isNaN(iippSkorNum)) {
+                    sumIippSkorUnweighted += iippSkorNum;
+                    countIippMonths++;
+                    if (totalIippResp > 0) {
+                        sumIippSkorWeighted += (iippSkorNum * totalIippResp);
+                    }
                 }
 
                 if (totalIkmResp > 0 || totalIippResp > 0 || ikmSkorNum !== null || iippSkorNum !== null) {
@@ -1670,14 +1711,18 @@
                 arrIippWanitaChart.push(iippWanita);
 
                 const kat = m.kategori_detail || {};
-                const ikmVal = (ikmSkorNum !== null && totalIkmResp > 0) ? ikmSkorNum : null;
+                const fallbackVal = (ikmSkorNum !== null) ? ikmSkorNum : null;
+                const w = totalIkmResp > 0 ? totalIkmResp : 1;
 
-                ik1.push(kat.ikm_biaya !== undefined ? kat.ikm_biaya : ikmVal);
-                ik2.push(kat.ikm_kompetensi !== undefined ? kat.ikm_kompetensi : ikmVal);
-                ik4.push(kat.ikm_perilaku !== undefined ? kat.ikm_perilaku : ikmVal);
-                ik6.push(kat.ikm_produk !== undefined ? kat.ikm_produk : ikmVal);
-                ik7.push(kat.ikm_sarpras !== undefined ? kat.ikm_sarpras : ikmVal);
-                ik9.push(kat.ikm_waktu !== undefined ? kat.ikm_waktu : ikmVal);
+                elPersyaratan.push({ val: kat.ikm_persyaratan !== undefined && kat.ikm_persyaratan !== null ? kat.ikm_persyaratan : fallbackVal, weight: w });
+                elProsedur.push({ val: kat.ikm_prosedur !== undefined && kat.ikm_prosedur !== null ? kat.ikm_prosedur : fallbackVal, weight: w });
+                elWaktu.push({ val: kat.ikm_waktu !== undefined && kat.ikm_waktu !== null ? kat.ikm_waktu : fallbackVal, weight: w });
+                elBiaya.push({ val: kat.ikm_biaya !== undefined && kat.ikm_biaya !== null ? kat.ikm_biaya : fallbackVal, weight: w });
+                elProduk.push({ val: kat.ikm_produk !== undefined && kat.ikm_produk !== null ? kat.ikm_produk : fallbackVal, weight: w });
+                elKompetensi.push({ val: kat.ikm_kompetensi !== undefined && kat.ikm_kompetensi !== null ? kat.ikm_kompetensi : fallbackVal, weight: w });
+                elPerilaku.push({ val: kat.ikm_perilaku !== undefined && kat.ikm_perilaku !== null ? kat.ikm_perilaku : fallbackVal, weight: w });
+                elSarpras.push({ val: kat.ikm_sarpras !== undefined && kat.ikm_sarpras !== null ? kat.ikm_sarpras : fallbackVal, weight: w });
+                elPengaduan.push({ val: kat.ikm_pengaduan !== undefined && kat.ikm_pengaduan !== null ? kat.ikm_pengaduan : fallbackVal, weight: w });
 
                 const strIkmSkor = ikmSkorNum !== null ? ikmSkorNum.toFixed(2) : '-';
                 const strIippSkor = iippSkorNum !== null ? iippSkorNum.toFixed(2) : '-';
@@ -1704,8 +1749,13 @@
             const grandTotalIkmResp = totIkmPria + totIkmWanita;
             const grandTotalIippResp = totIippPria + totIippWanita;
 
-            const avgIkmSkor = grandTotalIkmResp > 0 ? (sumIkmSkorWeighted / grandTotalIkmResp) : 0;
-            const avgIippSkor = grandTotalIippResp > 0 ? (sumIippSkorWeighted / grandTotalIippResp) : 0;
+            const avgIkmSkor = grandTotalIkmResp > 0
+                ? (sumIkmSkorWeighted / grandTotalIkmResp)
+                : (countIkmMonths > 0 ? sumIkmSkorUnweighted / countIkmMonths : 0);
+
+            const avgIippSkor = grandTotalIippResp > 0
+                ? (sumIippSkorWeighted / grandTotalIippResp)
+                : (countIippMonths > 0 ? sumIippSkorUnweighted / countIippMonths : 0);
 
             const ikmKatLabel = avgIkmSkor >= 3.25 ? "Sangat Baik" : (avgIkmSkor >= 2.6 ? "Baik" : (avgIkmSkor > 0 ? "Kurang Baik" : "Belum Ada Data"));
             const iippKatLabel = avgIippSkor >= 8.5 ? "Sangat Tinggi" : (avgIippSkor >= 7.0 ? "Tinggi" : (avgIippSkor > 0 ? "Sedang" : "Belum Ada Data"));
@@ -1723,6 +1773,16 @@
             document.getElementById('cardIippResponden').textContent = grandTotalIippResp;
             document.getElementById('cardIippGender').textContent = `Pria: ${totIippPria} | Wanita: ${totIippWanita}`;
 
+            const avgPersyaratan = calcWeightedAvgValid(elPersyaratan);
+            const avgProsedur = calcWeightedAvgValid(elProsedur);
+            const avgWaktu = calcWeightedAvgValid(elWaktu);
+            const avgBiaya = calcWeightedAvgValid(elBiaya);
+            const avgProduk = calcWeightedAvgValid(elProduk);
+            const avgKompetensi = calcWeightedAvgValid(elKompetensi);
+            const avgPerilaku = calcWeightedAvgValid(elPerilaku);
+            const avgSarpras = calcWeightedAvgValid(elSarpras);
+            const avgPengaduan = calcWeightedAvgValid(elPengaduan);
+
             // UPDATE BENTO VISUALS
             syncBentoIkmVisuals({
                 avgIkmSkor,
@@ -1734,18 +1794,22 @@
                 activeMonthsRanked,
                 lastActiveEntry,
                 avgElements: [
-                    { name: "Biaya / Tarif", val: calcAvgValid(ik1) },
-                    { name: "Perilaku Pelaksana", val: calcAvgValid(ik4) },
-                    { name: "Kompetensi Pelaksana", val: calcAvgValid(ik2) },
-                    { name: "Produk Layanan", val: calcAvgValid(ik6) },
-                    { name: "Waktu Penyelesaian", val: calcAvgValid(ik9) }
+                    { name: "1. Persyaratan Layanan", val: avgPersyaratan },
+                    { name: "2. Sistem & Prosedur", val: avgProsedur },
+                    { name: "3. Waktu Penyelesaian", val: avgWaktu },
+                    { name: "4. Biaya / Tarif PNBP", val: avgBiaya },
+                    { name: "5. Produk Layanan", val: avgProduk },
+                    { name: "6. Kompetensi Pelaksana", val: avgKompetensi },
+                    { name: "7. Perilaku Pelaksana (5S)", val: avgPerilaku },
+                    { name: "8. Sarana & Prasarana", val: avgSarpras },
+                    { name: "9. Penanganan Pengaduan", val: avgPengaduan }
                 ],
                 radarValues: [
-                    calcAvgValid(ik1),
-                    calcAvgValid(ik2),
-                    calcAvgValid(ik4),
-                    calcAvgValid(ik7),
-                    calcAvgValid(ik9)
+                    avgBiaya,
+                    avgKompetensi,
+                    avgPerilaku,
+                    avgSarpras,
+                    avgWaktu
                 ]
             });
 
@@ -1797,6 +1861,7 @@
             // Top 5 Bulan Capaian Tertinggi (No.1 - No.5)
             const sortedMonths = [...ctx.activeMonthsRanked].sort((a, b) => {
                 if (b.ikmSkor !== a.ikmSkor) return b.ikmSkor - a.ikmSkor;
+                if (b.iippSkor !== a.iippSkor) return b.iippSkor - a.iippSkor;
                 return b.resp - a.resp;
             });
 
@@ -1830,8 +1895,8 @@
                 const e = ctx.lastActiveEntry;
                 const ikmStr = e.ikmSkor !== null ? e.ikmSkor.toFixed(2) : '-';
                 const iippStr = e.iippSkor !== null ? e.iippSkor.toFixed(2) : '-';
-                const ikmKat = e.ikmSkor >= 3.25 ? "Sangat Baik" : (e.ikmSkor >= 2.6 ? "Baik" : "Evaluasi");
-                const iippKat = e.iippSkor >= 8.5 ? "Sangat Tinggi" : (e.iippSkor >= 7.0 ? "Tinggi" : "Evaluasi");
+                const ikmKat = (e.ikmSkor !== null && e.ikmSkor >= 3.25) ? "Sangat Baik" : ((e.ikmSkor !== null && e.ikmSkor >= 2.6) ? "Baik" : "Evaluasi");
+                const iippKat = (e.iippSkor !== null && e.iippSkor >= 8.5) ? "Sangat Tinggi" : ((e.iippSkor !== null && e.iippSkor >= 7.0) ? "Tinggi" : "Evaluasi");
 
                 document.getElementById('lblLastIkmMonth').textContent = e.bulan;
                 document.getElementById('lblLastIkmYear').textContent = `Survei Tahun ${currentSelectedYear}`;
