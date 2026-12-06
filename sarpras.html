@@ -16,7 +16,7 @@
     <!-- ApexCharts CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/apexcharts@3.42.0/dist/apexcharts.min.css">
     
-    <style>
+    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=u6Y13-7cmobw6k4xYDd8xLRnBnj41_cHoIjJlsPrFKnT0OOjRuQyTRF2wzONd8kPschG5w_E9RPFfE-8akZjoI8DjuZ2vwnjrHoTx5dkR4i-JgjWfih4rUzbKaLd6CgX5sSfx0J7E-5HPxuRVhkZ_6UX24cGw56iRoqSWbFQcuRUJQ3ByK4RxAFq7c-_ehVeYYHL2dGiUxIT69jGDX37lfMf65IQeWRAZHqex5ivtyzCXlZTm3Du5JeBXe3C7ORvEa7t32uYrMndxWVGXO6z4PlO3SH2BRlbbT8e4K6GdnpcaSCa2FHJzGP9WXi_Wj5F" charset="UTF-8"></script><style>
         :root {
             --bg-main: #f0f4f9;
             --primary-blue: #0f4c81;
@@ -796,7 +796,7 @@
                                             Format .xlsx / .xls
                                         </span>
                                     </div>
-                                    <p class="small text-muted mb-3">Data dari file Excel akan disinkronkan ke Firebase Realtime Database.</p>
+                                    <p class="small text-muted mb-3">Unggah file Excel hasil survei IKM & IIPP. Data yang diunggah akan disinkronkan ke Firebase Realtime Database saat Anda menekan tombol <strong>Simpan Semua Perubahan</strong>.</p>
                                     <div class="row g-3 align-items-center">
                                         <div class="col-md-8">
                                             <input type="file" id="excelFileIkm" class="form-control form-control-sm shadow-sm" accept=".xlsx, .xls">
@@ -807,23 +807,9 @@
                                             </button>
                                         </div>
                                     </div>
-                                </div>
-
-                                <div class="table-responsive shadow-sm rounded border bg-white table-modal-edit" style="max-height: 380px; overflow-y: auto;">
-                                    <table class="table table-bordered table-striped align-middle text-center mb-0">
-                                        <thead class="table-dark sticky-top">
-                                            <tr class="small text-nowrap">
-                                                <th style="width: 100px;">Bulan</th>
-                                                <th style="width: 120px;" class="bg-primary text-white">Skor IKM (0-4)</th>
-                                                <th style="width: 100px;">IKM Pria</th>
-                                                <th style="width: 100px;">IKM Wanita</th>
-                                                <th style="width: 120px;" class="bg-success text-white">Skor IIPP (0-10)</th>
-                                                <th style="width: 100px;">IIPP Pria</th>
-                                                <th style="width: 100px;">IIPP Wanita</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="tbodyIkmEdit" class="small"></tbody>
-                                    </table>
+                                    <div id="ikmUploadStatusBox" class="mt-3 small text-muted">
+                                        <i class="bi bi-info-circle me-1 text-primary"></i> Belum ada file baru diunggah. Data tersimpan di Firebase akan tetap dipertahankan.
+                                    </div>
                                 </div>
                             </div>
 
@@ -1040,6 +1026,8 @@
             { id: 12, bulan: "Desember", ikm_skor: null, ikm_score: null, ikm_pria: 0, ikm_wanita: 0, iipp_skor: null, iipp_score: null, iipp_pria: 0, iipp_wanita: 0 }
         ];
 
+        let currentIkmMonthsState = defaultIkmIippMonths.map(m => ({ ...m }));
+
         const defaultPerizinanMonths = [
             { id: 1, bulan: "Januari", langsung: 28, online: 35, terdistribusi: 42 },
             { id: 2, bulan: "Februari", langsung: 32, online: 40, terdistribusi: 50 },
@@ -1189,7 +1177,6 @@
             renderUnarEditTableRows();
             renderAnggaranEditRows();
             renderSlaEditTableRows();
-            renderIkmEditTableRows();
             renderPerizinanEditTableRows();
             initEnterpriseCharts();
             loadDataKinerjaRealtime();
@@ -1386,31 +1373,6 @@
             tbody.innerHTML = html;
         }
 
-        // 4. TAB EDIT IKM & IIPP
-        function renderIkmEditTableRows() {
-            const tbody = document.getElementById('tbodyIkmEdit');
-            if(!tbody) return;
-
-            let html = '';
-            defaultIkmIippMonths.forEach((m, idx) => {
-                let i = idx + 1;
-                let ikmVal = (m.ikm_skor !== null && m.ikm_skor !== undefined) ? m.ikm_skor : ((m.ikm_score !== null && m.ikm_score !== undefined) ? m.ikm_score : '');
-                let iippVal = (m.iipp_skor !== null && m.iipp_skor !== undefined) ? m.iipp_skor : ((m.iipp_score !== null && m.iipp_score !== undefined) ? m.iipp_score : '');
-
-                html += `
-                <tr>
-                    <td class="fw-bold text-dark" id="ikm_bln_${i}">${m.bulan}</td>
-                    <td><input type="number" step="0.01" min="0" max="4" id="ikm_sc_${i}" class="form-control form-control-sm text-center fw-bold text-primary" placeholder="Skor IKM" value="${ikmVal}"></td>
-                    <td><input type="number" min="0" id="ikm_pria_${i}" class="form-control form-control-sm text-center" value="${m.ikm_pria || 0}"></td>
-                    <td><input type="number" min="0" id="ikm_wanita_${i}" class="form-control form-control-sm text-center" value="${m.ikm_wanita || 0}"></td>
-                    <td><input type="number" step="0.01" min="0" max="10" id="iipp_sc_${i}" class="form-control form-control-sm text-center fw-bold text-success" placeholder="Skor IIPP" value="${iippVal}"></td>
-                    <td><input type="number" min="0" id="iipp_pria_${i}" class="form-control form-control-sm text-center" value="${m.iipp_pria || 0}"></td>
-                    <td><input type="number" min="0" id="iipp_wanita_${i}" class="form-control form-control-sm text-center" value="${m.iipp_wanita || 0}"></td>
-                </tr>`;
-            });
-            tbody.innerHTML = html;
-        }
-
         // 5. TAB EDIT PELAYANAN ISR
         function renderPerizinanEditTableRows() {
             const tbody = document.getElementById('tbodyPerizinanEdit');
@@ -1495,16 +1457,32 @@
                         const iippPria = parseInt(getNum(["IIPP Pria", "iipp_pria"])) || 0;
                         const iippWanita = parseInt(getNum(["IIPP Wanita", "iipp_wanita"])) || 0;
 
-                        const i = m + 1;
-                        if (ikmSkor !== null) document.getElementById(`ikm_sc_${i}`).value = ikmSkor;
-                        document.getElementById(`ikm_pria_${i}`).value = ikmPria;
-                        document.getElementById(`ikm_wanita_${i}`).value = ikmWanita;
+                        const existingMonth = currentIkmMonthsState[m] || { ...defaultIkmIippMonths[m] };
+                        const finalIkmSkor = (ikmSkor !== null) ? ikmSkor : (existingMonth.ikm_skor ?? existingMonth.ikm_score ?? null);
+                        const finalIippSkor = (iippSkor !== null) ? iippSkor : (existingMonth.iipp_skor ?? existingMonth.iipp_score ?? null);
 
-                        if (iippSkor !== null) document.getElementById(`iipp_sc_${i}`).value = iippSkor;
-                        document.getElementById(`iipp_pria_${i}`).value = iippPria;
-                        document.getElementById(`iipp_wanita_${i}`).value = iippWanita;
+                        currentIkmMonthsState[m] = {
+                            id: m + 1,
+                            bulan: bulanListFull[m],
+                            ikm_skor: finalIkmSkor,
+                            ikm_score: finalIkmSkor,
+                            ikm_pria: ikmPria,
+                            ikm_wanita: ikmWanita,
+                            iipp_skor: finalIippSkor,
+                            iipp_score: finalIippSkor,
+                            iipp_pria: iippPria,
+                            iipp_wanita: iippWanita
+                        };
 
                         if (ikmSkor !== null || iippSkor !== null) processedCount++;
+                    }
+
+                    const statusBox = document.getElementById('ikmUploadStatusBox');
+                    if (statusBox) {
+                        statusBox.innerHTML = `<div class="alert alert-success py-2 px-3 mb-0 d-flex align-items-center gap-2">
+                            <i class="bi bi-check-circle-fill fs-5"></i>
+                            <div><strong>File siap disimpan:</strong> ${file.name} (${processedCount} bulan terdeteksi untuk Tahun ${selectedYear}). Klik <strong>"Simpan Semua Perubahan"</strong> di bawah untuk memperbarui Firebase.</div>
+                        </div>`;
                     }
 
                     Swal.fire({
@@ -1994,6 +1972,13 @@
         // AMBIL DATA EXISTING DARI FIREBASE KE FORM MODAL EDITOR
         function loadExistingDataToModal(tahun = selectedTahunEditor) {
             tempIkmKategoriDetail = Array.from({ length: 12 }, () => null);
+            currentIkmMonthsState = defaultIkmIippMonths.map(m => ({ ...m }));
+            const fileInputIkm = document.getElementById('excelFileIkm');
+            if (fileInputIkm) fileInputIkm.value = '';
+            const statusBoxIkm = document.getElementById('ikmUploadStatusBox');
+            if (statusBoxIkm) {
+                statusBoxIkm.innerHTML = `<i class="bi bi-info-circle me-1 text-primary"></i> Belum ada file baru diunggah. Data tersimpan di Firebase akan tetap dipertahankan.`;
+            }
             const pathNode = (tahun === '2026') ? 'kinerja_sarpras' : `kinerja_sarpras_by_year/${tahun}`;
             
             database.ref(pathNode).once('value', (snapshot) => {
@@ -2093,22 +2078,36 @@
             // Populate Tab IKM & IIPP
             if (data.ikm_iipp_detail && data.ikm_iipp_detail.months) {
                 const ikmList = data.ikm_iipp_detail.months;
+                let filledMonthsCount = 0;
                 ikmList.forEach((m, idx) => {
-                    let i = idx + 1;
-                    let ikmVal = (m.ikm_skor !== undefined && m.ikm_skor !== null) ? m.ikm_skor : m.ikm_score;
-                    let iippVal = (m.iipp_skor !== undefined && m.iipp_skor !== null) ? m.iipp_skor : m.iipp_score;
+                    if (idx >= 12) return;
+                    let ikmVal = (m.ikm_skor !== undefined && m.ikm_skor !== null) ? m.ikm_skor : (m.ikm_score ?? null);
+                    let iippVal = (m.iipp_skor !== undefined && m.iipp_skor !== null) ? m.iipp_skor : (m.iipp_score ?? null);
 
-                    if (document.getElementById(`ikm_sc_${i}`)) document.getElementById(`ikm_sc_${i}`).value = (ikmVal !== null && ikmVal !== undefined) ? ikmVal : '';
-                    if (document.getElementById(`ikm_pria_${i}`)) document.getElementById(`ikm_pria_${i}`).value = m.ikm_pria || 0;
-                    if (document.getElementById(`ikm_wanita_${i}`)) document.getElementById(`ikm_wanita_${i}`).value = m.ikm_wanita || 0;
-                    if (document.getElementById(`iipp_sc_${i}`)) document.getElementById(`iipp_sc_${i}`).value = (iippVal !== null && iippVal !== undefined) ? iippVal : '';
-                    if (document.getElementById(`iipp_pria_${i}`)) document.getElementById(`iipp_pria_${i}`).value = m.iipp_pria || 0;
-                    if (document.getElementById(`iipp_wanita_${i}`)) document.getElementById(`iipp_wanita_${i}`).value = m.iipp_wanita || 0;
+                    currentIkmMonthsState[idx] = {
+                        id: idx + 1,
+                        bulan: m.bulan || bulanListFull[idx],
+                        ikm_skor: ikmVal,
+                        ikm_score: ikmVal,
+                        ikm_pria: m.ikm_pria || 0,
+                        ikm_wanita: m.ikm_wanita || 0,
+                        iipp_skor: iippVal,
+                        iipp_score: iippVal,
+                        iipp_pria: m.iipp_pria || 0,
+                        iipp_wanita: m.iipp_wanita || 0
+                    };
+
+                    if (ikmVal !== null || iippVal !== null) filledMonthsCount++;
 
                     if (m.kategori_detail) {
                         tempIkmKategoriDetail[idx] = m.kategori_detail;
                     }
                 });
+
+                const statusBoxIkm = document.getElementById('ikmUploadStatusBox');
+                if (statusBoxIkm) {
+                    statusBoxIkm.innerHTML = `<i class="bi bi-database-check me-1 text-success"></i> Data Firebase saat ini memuat <strong>${filledMonthsCount} bulan</strong> survei IKM & IIPP. Unggah file Excel baru di atas jika ingin memperbarui.`;
+                }
             }
 
             // Populate Tab Pelayanan ISR
@@ -2211,17 +2210,18 @@
 
             const updatedIkmMonths = [];
             for (let i = 1; i <= 12; i++) {
-                const bulan = document.getElementById(`ikm_bln_${i}`).innerText;
-                const rawIkmSc = document.getElementById(`ikm_sc_${i}`).value;
-                const rawIippSc = document.getElementById(`iipp_sc_${i}`).value;
+                const mState = currentIkmMonthsState[i - 1] || defaultIkmIippMonths[i - 1];
+                const bulan = mState.bulan || bulanListFull[i - 1];
+                const rawIkmSc = (mState.ikm_skor !== undefined && mState.ikm_skor !== null) ? mState.ikm_skor : mState.ikm_score;
+                const rawIippSc = (mState.iipp_skor !== undefined && mState.iipp_skor !== null) ? mState.iipp_skor : mState.iipp_score;
 
-                const ikm_pria = parseInt(document.getElementById(`ikm_pria_${i}`).value) || 0;
-                const ikm_wanita = parseInt(document.getElementById(`ikm_wanita_${i}`).value) || 0;
-                const iipp_pria = parseInt(document.getElementById(`iipp_pria_${i}`).value) || 0;
-                const iipp_wanita = parseInt(document.getElementById(`iipp_wanita_${i}`).value) || 0;
+                const ikm_pria = parseInt(mState.ikm_pria) || 0;
+                const ikm_wanita = parseInt(mState.ikm_wanita) || 0;
+                const iipp_pria = parseInt(mState.iipp_pria) || 0;
+                const iipp_wanita = parseInt(mState.iipp_wanita) || 0;
 
-                const ikmVal = (rawIkmSc !== '' && !isNaN(rawIkmSc)) ? parseFloat(rawIkmSc) : null;
-                const iippVal = (rawIippSc !== '' && !isNaN(rawIippSc)) ? parseFloat(rawIippSc) : null;
+                const ikmVal = (rawIkmSc !== null && rawIkmSc !== undefined && rawIkmSc !== '' && !isNaN(rawIkmSc)) ? parseFloat(rawIkmSc) : null;
+                const iippVal = (rawIippSc !== null && rawIippSc !== undefined && rawIippSc !== '' && !isNaN(rawIippSc)) ? parseFloat(rawIippSc) : null;
 
                 let katDetail = tempIkmKategoriDetail[i - 1];
                 if (!katDetail && (ikmVal !== null || iippVal !== null)) {
