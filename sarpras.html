@@ -962,6 +962,7 @@
         
         const database = firebase.database();
         const auth = firebase.auth();
+        auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
 
         const bulanList = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
         const bulanListFull = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
