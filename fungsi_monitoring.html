@@ -1,623 +1,1491 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FUNGSI MONITORING & OPERASIONAL - BALMON PALANGKARAYA</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fungsi Monitoring &amp; Aset SMFR — Balmon SFRID Kelas II Palangka Raya</title>
+  <link rel="icon" type="image/png" href="Logo Balmon Palangkaraya fix.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Firebase Compat SDK v10 (selaras dengan sarpras.html) -->
+  <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-database-compat.js"></script>
+  <style>
+    :root {
+      --navy-950: #060f1d;
+      --navy-900: #0a1628;
+      --navy-800: #0f2942;
+      --navy-700: #133b60;
+      --sky: #38bdf8;
+      --teal: #14b8a6;
+      --emerald: #10b981;
+      --gold: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #a78bfa;
+      --glass-bg: rgba(15, 31, 56, 0.62);
+      --glass-bg-hover: rgba(20, 42, 74, 0.78);
+      --glass-border: rgba(148, 163, 184, 0.2);
+      --glass-shadow: 0 12px 32px rgba(2, 8, 23, 0.42);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --sidebar-collapsed: 74px;
+      --sidebar-expanded: 262px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
 
-    <!-- Favicon & Google Font Inter -->
-    <link rel="icon" type="image/png" href="Logo Balmon Palangkaraya fix.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    * { box-sizing: border-box; }
 
-    <!-- Bootstrap 5 CSS & Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(20, 184, 166, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.18), transparent 38%),
+        radial-gradient(circle at 75% 88%, rgba(245, 158, 11, 0.11), transparent 34%),
+        linear-gradient(150deg, var(--navy-950) 0%, var(--navy-900) 48%, #0d2642 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
 
-    <!-- ApexCharts CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/apexcharts@3.42.0/dist/apexcharts.min.css">
+    /* === AUTO-HIDE SIDEBAR (DESKTOP) === */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: var(--sidebar-collapsed);
+      background: linear-gradient(180deg, rgba(6, 15, 29, 0.96) 0%, rgba(15, 41, 66, 0.94) 55%, rgba(19, 59, 96, 0.92) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(56, 189, 248, 0.18);
+      box-shadow: 8px 0 32px rgba(2, 8, 23, 0.45);
+      z-index: 1040;
+      transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
 
-    <style>
-        :root {
-            --primary-navy: #0f4c81;
-            --accent-blue: #1b75bc;
-            --bg-light: #f8fafc;
-            --card-shadow: 0 15px 35px rgba(15, 76, 129, 0.08);
-            --sidebar-collapsed-width: 68px;
-            --sidebar-expanded-width: 280px;
-        }
+    .sidebar:hover, .sidebar.pinned { width: var(--sidebar-expanded); }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-light);
-            color: #334155;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      white-space: nowrap;
+      min-height: 72px;
+    }
 
-        .navbar-custom {
-            background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 100%);
-            padding: 0.8rem 2rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-            z-index: 1050;
-        }
-        .logo-container {
-            width: 46px; height: 46px; background: #fff; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
-        .logo-container img { width: 34px; height: 34px; object-fit: contain; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--sky));
+      color: #061325;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 18px rgba(20, 184, 166, 0.35);
+    }
 
-        /* SIDEBAR AUTO-HIDE */
-        .sidebar-autohide {
-            position: fixed; top: 68px; left: 0; bottom: 0;
-            width: var(--sidebar-collapsed-width); background: linear-gradient(180deg, #0f4c81 0%, #1e3a8a 100%);
-            box-shadow: 4px 0 25px rgba(15, 76, 129, 0.2); z-index: 1040; transition: width 0.35s ease;
-            overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; padding: 1rem 0 1.5rem 0;
-        }
-        .sidebar-autohide:hover { width: var(--sidebar-expanded-width); }
-        .sidebar-header {
-            padding: 0.5rem 1.25rem 1rem 1.25rem; color: #93c5fd; font-size: 0.72rem; font-weight: 800;
-            text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity 0.25s ease;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 0.5rem;
-        }
-        .sidebar-autohide:hover .sidebar-header { opacity: 1; }
-        .sidebar-menu { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
-        .sidebar-menu .menu-link {
-            display: flex; align-items: center; padding: 0.85rem 1.25rem; color: rgba(255, 255, 255, 0.82);
-            text-decoration: none; border-left: 4px solid transparent; transition: all 0.25s ease; white-space: nowrap;
-        }
-        .sidebar-menu .menu-link:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; border-left-color: #38bdf8; }
-        .sidebar-menu .menu-link.active {
-            background: rgba(255, 255, 255, 0.2) !important;
-            color: #ffffff !important;
-            border-left-color: #38bdf8 !important;
-            font-weight: 700;
-        }
-        .sidebar-menu .menu-icon { font-size: 1.4rem; min-width: 32px; display: flex; align-items: center; justify-content: center; }
-        .sidebar-menu .menu-text { margin-left: 12px; font-size: 0.88rem; font-weight: 600; opacity: 0; transition: opacity 0.25s ease; }
-        .sidebar-autohide:hover .menu-text { opacity: 1; }
+    .brand-text { opacity: 0; transition: opacity 0.2s ease; }
+    .sidebar:hover .brand-text, .sidebar.pinned .brand-text { opacity: 1; }
+    .brand-title { font-weight: 800; font-size: 0.92rem; letter-spacing: 0.3px; color: #fff; }
+    .brand-sub { font-size: 0.7rem; color: var(--sky); font-weight: 500; }
 
-        .main-wrapper {
-            margin-left: var(--sidebar-collapsed-width); flex-grow: 1; padding: 2rem 2rem; transition: margin-left 0.35s ease;
-        }
+    .sidebar-nav {
+      flex: 1;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
 
-        .header-banner {
-            background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 100%);
-            color: white; border-radius: 20px; padding: 2rem 2.5rem; box-shadow: var(--card-shadow);
-            position: relative;
-        }
+    .sidebar-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #64748b;
+      padding: 10px 14px 4px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .sidebar:hover .sidebar-label, .sidebar.pinned .sidebar-label { opacity: 1; }
 
-        .banner-bg-circle {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            border-radius: 20px;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .banner-bg-circle::after {
-            content: '';
-            position: absolute;
-            top: -50%; right: -10%;
-            width: 320px; height: 320px;
-            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
-            border-radius: 50%;
-        }
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .side-link i { font-size: 1.2rem; min-width: 24px; text-align: center; color: #7dd3fc; transition: transform 0.2s ease; }
+    .side-link span { opacity: 0; transition: opacity 0.18s ease; }
+    .sidebar:hover .side-link span, .sidebar.pinned .side-link span { opacity: 1; }
+    .side-link:hover { background: rgba(56, 189, 248, 0.12); color: #fff; }
+    .side-link:hover i { transform: scale(1.08); }
+    .side-link.active {
+      background: linear-gradient(90deg, rgba(20, 184, 166, 0.28), rgba(56, 189, 248, 0.18));
+      color: #fff;
+      font-weight: 600;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.2);
+    }
+    .side-link.active i { color: #2dd4bf; }
 
-        /* DROPDOWN TAHUN STYLING */
-        .btn-tahun-dropdown {
-            background: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #ffffff;
-            transition: all 0.25s ease;
-        }
-        .btn-tahun-dropdown:hover, .btn-tahun-dropdown:focus, .btn-tahun-dropdown.show {
-            background: rgba(255, 255, 255, 0.3);
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.5);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-        }
-        .dropdown-menu-tahun {
-            border-radius: 14px;
-            padding: 0.5rem;
-            min-width: 140px;
-            z-index: 1060 !important;
-        }
-        .dropdown-menu-tahun .dropdown-item {
-            border-radius: 8px;
-            padding: 0.5rem 1rem;
-            transition: all 0.2s ease;
-        }
-        .dropdown-menu-tahun .dropdown-item:hover {
-            background-color: #e0f2fe;
-            color: #0284c7;
-        }
-        .dropdown-menu-tahun .dropdown-item.active {
-            background: linear-gradient(135deg, #0f4c81, #1e3a8a);
-            color: #ffffff;
-        }
+    .sidebar-footer { padding: 12px 10px; border-top: 1px solid rgba(148, 163, 184, 0.14); }
 
-        .top-stat-card {
-            background: #ffffff; border-radius: 18px; padding: 1.25rem 1.5rem;
-            border: 1px solid #e2e8f0; box-shadow: var(--card-shadow); height: 100%; transition: all 0.3s ease;
-            display: flex; align-items: center; gap: 15px;
-        }
-        .top-stat-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(15, 76, 129, 0.12); }
-        .top-stat-icon {
-            width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem; color: white; flex-shrink: 0;
-        }
-        .top-stat-title { font-size: 0.78rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
-        .top-stat-value { font-size: 1.7rem; font-weight: 800; line-height: 1.1; margin-top: 2px; }
+    /* === MAIN WRAPPER & TOPBAR === */
+    .main-shell {
+      margin-left: var(--sidebar-collapsed);
+      min-height: 100vh;
+      transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      padding-bottom: 36px;
+    }
+    body.sidebar-pinned .main-shell { margin-left: var(--sidebar-expanded); }
 
-        .card-sla-monitoring {
-            background: #ffffff; border-radius: 24px; padding: 2rem; border: 1px solid #e2e8f0; box-shadow: var(--card-shadow); height: 100%;
-        }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+      background: rgba(8, 20, 38, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 24px;
+    }
 
-        .select-bulan-custom {
-            border: 2px solid #38bdf8; background-color: #f0f9ff; color: #0369a1;
-            font-weight: 800; border-radius: 12px; padding: 0.45rem 1rem; cursor: pointer;
-        }
+    .page-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      background: linear-gradient(90deg, #ffffff, #bae6fd, #5eead4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .page-sub { font-size: 0.76rem; color: var(--text-muted); }
 
-        .asset-summary-box { background: #f8fafc; border-radius: 16px; padding: 1.2rem; border: 1px solid #f1f5f9; }
-        .performa-box-main {
-            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 1px solid #bfdbfe;
-            border-radius: 20px; padding: 1.8rem; text-align: center;
-        }
-        .performa-value-main { font-size: 3.2rem; font-weight: 800; color: #2563eb; line-height: 1; }
-        .performa-box-sub { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.2rem; text-align: center; }
+    /* === GLASSMORPHISM CARDS === */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .glass-card:hover { border-color: rgba(56, 189, 248, 0.34); }
 
-        .chart-card-3d {
-            background: #ffffff; border-radius: 24px; padding: 1.8rem; border: 1px solid #e2e8f0; box-shadow: var(--card-shadow); height: 100%;
-        }
+    .kpi-card { padding: 18px 20px; position: relative; overflow: hidden; }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--accent, linear-gradient(90deg, var(--teal), var(--sky)));
+    }
+    .kpi-card:hover { transform: translateY(-4px); background: var(--glass-bg-hover); }
 
-        @media (max-width: 768px) {
-            .main-wrapper { margin-left: 0; padding: 1.5rem 1rem; }
-            .sidebar-autohide { display: none; }
-        }
-    </style>
+    .kpi-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      display: grid; place-items: center; font-size: 1.35rem;
+      background: var(--icon-bg, rgba(56, 189, 248, 0.16));
+      color: var(--icon-color, var(--sky));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .kpi-label { font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .kpi-value { font-size: 1.75rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: #fff; }
+    .kpi-foot { font-size: 0.73rem; color: #cbd5e1; margin-top: 6px; }
+
+    /* === TABS & CONTROLS === */
+    .glass-tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px;
+      border-radius: 16px; background: rgba(10, 22, 40, 0.72);
+      border: 1px solid var(--glass-border); backdrop-filter: blur(12px);
+    }
+    .glass-tab-btn {
+      border: none; background: transparent; color: #cbd5e1;
+      padding: 9px 16px; border-radius: 11px; font-size: 0.84rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease; cursor: pointer;
+    }
+    .glass-tab-btn:hover { color: #fff; background: rgba(56, 189, 248, 0.1); }
+    .glass-tab-btn.active {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #fff; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+    }
+
+    .form-control-glass, .form-select-glass {
+      background: rgba(8, 19, 36, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #f8fafc; border-radius: 10px; font-size: 0.84rem; padding: 7px 12px;
+    }
+    .form-control-glass::placeholder { color: #64748b; }
+    .form-control-glass:focus, .form-select-glass:focus {
+      background: rgba(10, 26, 48, 0.92); border-color: var(--sky);
+      color: #fff; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); outline: none;
+    }
+    .form-select-glass option { background: #0a1628; color: #f8fafc; }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--teal), #0284c7);
+      border: none; color: #fff; font-weight: 600; border-radius: 10px;
+      padding: 8px 15px; font-size: 0.83rem;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(20, 184, 166, 0.25);
+    }
+    .btn-gradient:hover { color: #fff; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(2, 132, 199, 0.38); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0; font-weight: 600; border-radius: 10px;
+      padding: 8px 14px; font-size: 0.83rem; transition: all 0.18s ease;
+    }
+    .btn-glass:hover { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.45); color: #fff; }
+
+    /* === TABLE STYLING === */
+    .table-glass-wrap { border-radius: 14px; overflow-x: auto; border: 1px solid rgba(148, 163, 184, 0.15); }
+    .table-glass { width: 100%; margin-bottom: 0; border-collapse: separate; border-spacing: 0; font-size: 0.82rem; color: #e2e8f0; }
+    .table-glass thead th {
+      background: rgba(15, 41, 66, 0.92); color: #7dd3fc; font-weight: 700;
+      text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.05em;
+      padding: 12px; border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      white-space: nowrap; position: sticky; top: 0; z-index: 2;
+    }
+    .table-glass tbody td {
+      padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      vertical-align: middle; background: rgba(9, 20, 38, 0.35);
+    }
+    .table-glass tbody tr:hover td { background: rgba(56, 189, 248, 0.08); }
+
+    /* === BADGES === */
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+      border-radius: 999px; font-size: 0.71rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .pill-baik { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-ringan { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .pill-rusak { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.38); }
+    .pill-sky { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .pill-violet { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.35); }
+    .pill-teal { background: rgba(20, 184, 166, 0.18); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.35); }
+
+    .chart-box { position: relative; height: 270px; width: 100%; }
+
+    .formula-box {
+      background: linear-gradient(135deg, rgba(15, 41, 66, 0.72), rgba(20, 184, 166, 0.1));
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      border-radius: 14px; padding: 14px 18px; font-size: 0.8rem; color: #dbeafe;
+    }
+
+    .modal-content-glass {
+      background: linear-gradient(160deg, #0b192f, #102a46);
+      color: #f1f5f9; border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .mobile-bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+      background: rgba(7, 17, 32, 0.94); backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(56, 189, 248, 0.22); z-index: 1050;
+      justify-content: space-around; align-items: center; padding: 0 6px;
+    }
+    .mb-nav-btn {
+      background: none; border: none; color: #94a3b8;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 0.64rem; font-weight: 600; padding: 6px 10px; border-radius: 10px; cursor: pointer;
+    }
+    .mb-nav-btn i { font-size: 1.2rem; }
+    .mb-nav-btn.active { color: #2dd4bf; background: rgba(20, 184, 166, 0.12); }
+
+    .toast-container-custom { position: fixed; top: 76px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; }
+    .toast-item {
+      background: rgba(10, 26, 48, 0.95); border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #f8fafc; padding: 11px 16px; border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); font-size: 0.82rem;
+      display: flex; align-items: center; gap: 10px; animation: slideIn 0.25s ease;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+    .tab-pane-custom { display: none; }
+    .tab-pane-custom.active { display: block; }
+
+    .progress-glass { height: 8px; border-radius: 99px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
+    .progress-glass > div { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+
+    @media (max-width: 991.98px) {
+      .sidebar { transform: translateX(-100%); width: var(--sidebar-expanded); }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .sidebar.mobile-open .brand-text, .sidebar.mobile-open .sidebar-label, .sidebar.mobile-open .side-link span { opacity: 1; }
+      .main-shell, body.sidebar-pinned .main-shell { margin-left: 0; padding-bottom: 84px; }
+      .mobile-bottom-nav { display: flex; }
+      .topbar { padding: 10px 14px; }
+      .kpi-value { font-size: 1.45rem; }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #0f172a !important; }
+      .sidebar, .topbar, .mobile-bottom-nav, .no-print, .glass-tabs { display: none !important; }
+      .main-shell { margin-left: 0 !important; padding: 0 !important; }
+      .glass-card { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; color: #0f172a !important; }
+      .kpi-value, .table-glass, .table-glass tbody td { color: #0f172a !important; background: #fff !important; }
+      .table-glass thead th { background: #e2e8f0 !important; color: #0f172a !important; }
+      .tab-pane-custom { display: block !important; margin-bottom: 24px; page-break-inside: avoid; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- NAVBAR HEADER -->
-    <nav class="navbar navbar-dark navbar-custom sticky-top">
-        <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
-            <a class="navbar-brand d-flex align-items-center fw-bold" href="sarpras.html">
-                <div class="logo-container me-3">
-                    <img src="Logo Balmon Palangkaraya fix.png" alt="Logo Balmon" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/94/Logo_Kementerian_Komunikasi_dan_Informatika_Republik_Indonesia.png'">
-                </div>
-                <div>
-                    <span class="text-white d-block fs-6">OPERASIONAL & FUNGSI MONITORING</span>
-                    <small class="text-warning fw-semibold" style="font-size: 0.75rem;">BALMON SFRID KELAS II PALANGKARAYA</small>
-                </div>
-            </a>
-        </div>
+  <!-- AUTO-HIDE SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi Dashboard">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-broadcast-pin"></i></div>
+      <div class="brand-text">
+        <div class="brand-title">BALMON PKY</div>
+        <div class="brand-sub">SFRID Kelas II Palangka Raya</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-label">Operasional Utama</div>
+      <a class="side-link" href="sarpras.html"><i class="bi bi-hdd-rack-fill"></i><span>Sarpras &amp; Master Excel</span></a>
+      <a class="side-link active" href="fungsi_monitoring.html"><i class="bi bi-activity"></i><span>Fungsi Monitoring &amp; SLA</span></a>
+      <a class="side-link" href="realisasi_anggaran.html"><i class="bi bi-wallet2"></i><span>Realisasi Anggaran</span></a>
+
+      <div class="sidebar-label">Pelayanan Publik</div>
+      <a class="side-link" href="unar.html"><i class="bi bi-mortarboard-fill"></i><span>UNAR (CAT)</span></a>
+      <a class="side-link" href="mots.html"><i class="bi bi-ship"></i><span>MOTS &amp; Bimtek</span></a>
+      <a class="side-link" href="bhp.html"><i class="bi bi-receipt-cutoff"></i><span>Piutang &amp; BHP</span></a>
+      <a class="side-link" href="ikm.html"><i class="bi bi-star-half"></i><span>Survei IKM &amp; IIPP</span></a>
+      <a class="side-link" href="perizinan.html"><i class="bi bi-file-earmark-check"></i><span>Perizinan &amp; ISR</span></a>
     </nav>
 
-    <!-- SIDEBAR AUTO-HIDE TERPADU -->
-    <aside class="sidebar-autohide">
-        <div class="sidebar-header">
-            <span>LAYANAN & PERIZINAN</span>
+    <div class="sidebar-footer">
+      <button class="side-link w-100 border-0 bg-transparent text-start" id="btnPinSidebar" type="button" title="Sematkan / Lepas Sidebar">
+        <i class="bi bi-pin-angle"></i><span>Sematkan Sidebar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN SHELL -->
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn-glass d-lg-none px-2 py-1" id="btnMobileMenu" type="button" aria-label="Buka Menu">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <div class="page-title">Dashboard Fungsi Monitoring &amp; Aset SMFR</div>
+            <div class="page-sub">Realtime Sync dengan <strong>sarpras.html</strong> &middot; Node: <code id="lblActiveNode">kinerja_sarpras/sla_monitoring</code> &middot; Target PK UPT <span class="text-warning fw-semibold">95%</span></div>
+          </div>
         </div>
-        <ul class="sidebar-menu">
-            <li class="menu-item">
-                <a href="sarpras.html" class="menu-link" title="Dashboard Utama Sarpras">
-                    <span class="menu-icon text-warning"><i class="bi bi-speedometer2"></i></span>
-                    <span class="menu-text">Dashboard Sarpras</span>
-                </a>
-            </li>
-            <li class="menu-item">
-                <a href="smfr.html" class="menu-link" title="Aplikasi SMFR">
-                    <span class="menu-icon text-info"><i class="bi bi-hdd-network-fill"></i></span>
-                    <span class="menu-text">Aplikasi SMFR</span>
-                </a>
-            </li>
-            <li class="menu-item">
-                <a href="unar.html" class="menu-link" title="UNAR">
-                    <span class="menu-icon text-success"><i class="bi bi-person-vcard-fill"></i></span>
-                    <span class="menu-text">UNAR</span>
-                </a>
-            </li>
-            <li class="menu-item">
-                <a href="mots.html" class="menu-link" title="MOTS">
-                    <span class="menu-icon text-warning"><i class="bi bi-truck-front-fill"></i></span>
-                    <span class="menu-text">MOTS</span>
-                </a>
-            </li>
-            <li class="menu-item">
-                <a href="bhp.html" class="menu-link" title="BHP">
-                    <span class="menu-icon text-danger"><i class="bi bi-receipt"></i></span>
-                    <span class="menu-text">BHP</span>
-                </a>
-            </li>
-            <li class="menu-item">
-                <a href="perizinan.html" class="menu-link" title="Pelayanan & Perizinan">
-                    <span class="menu-icon" style="color: #c084fc;"><i class="bi bi-award-fill"></i></span>
-                    <span class="menu-text">Pelayanan & Perizinan</span>
-                </a>
-            </li>
-            <li class="menu-item">
-                <a href="realisasi_anggaran.html" class="menu-link" title="Realisasi Anggaran">
-                    <span class="menu-icon" style="color: #34d399;"><i class="bi bi-cash-stack"></i></span>
-                    <span class="menu-text">Realisasi Anggaran</span>
-                </a>
-            </li>
-            <li class="menu-item">
-                <a href="fungsi_monitoring.html" class="menu-link active" title="Operasional & Monitoring">
-                    <span class="menu-icon" style="color: #38bdf8;"><i class="bi bi-display"></i></span>
-                    <span class="menu-text">Fungsi Monitoring</span>
-                </a>
-            </li>
-            <li class="menu-item">
-                <a href="ikm.html" class="menu-link" title="IKM & IIPP">
-                    <span class="menu-icon" style="color: #fbbf24;"><i class="bi bi-star-fill"></i></span>
-                    <span class="menu-text">IKM & IIPP</span>
-                </a>
-            </li>
-        </ul>
-    </aside>
 
-    <main class="main-wrapper">
-        <div class="container-fluid">
+        <div class="d-flex flex-wrap align-items-center gap-2 no-print">
+          <select id="selectTahun" class="form-select-glass" style="width:96px;" aria-label="Pilih Tahun">
+            <option value="2025">2025</option>
+            <option value="2026" selected>2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+          </select>
 
-            <div class="header-banner mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
-                <div class="banner-bg-circle"></div>
-                <div style="z-index: 1;">
-                    <h2 class="fw-800 mb-1" style="font-weight: 800;">PERFORMANSI & DUKUNGAN MONITORING <span id="lblTahunHeader">2026</span></h2>
-                    <p class="mb-0 text-white-50">Monitoring Service Level Agreement (SLA) Perangkat Stasiun & Operasional Monitoring</p>
-                </div>
+          <select id="selectBulan" class="form-select-glass" style="width:142px;" aria-label="Pilih Bulan">
+            <option value="1">Januari</option>
+            <option value="2">Februari</option>
+            <option value="3">Maret</option>
+            <option value="4">April</option>
+            <option value="5">Mei</option>
+            <option value="6">Juni</option>
+            <option value="7">Juli</option>
+            <option value="8">Agustus</option>
+            <option value="9">September</option>
+            <option value="10" selected>Oktober</option>
+            <option value="11">November</option>
+            <option value="12">Desember</option>
+          </select>
 
-                <!-- TOMBOL DROPDOWN TAHUN -->
-                <div class="dropdown" style="z-index: 2;">
-                    <button class="btn btn-tahun-dropdown fw-bold dropdown-toggle px-3.5 py-2.5 rounded-3 shadow-sm d-flex align-items-center gap-2" type="button" id="dropdownTahun" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-calendar3 fs-6"></i>
-                        <span>Tahun <strong id="lblTahunSelected">2026</strong></span>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 dropdown-menu-tahun" aria-labelledby="dropdownTahun">
-                        <li><a class="dropdown-item fw-semibold" href="#" onclick="changeTahun(2025, this, event)">Tahun 2025</a></li>
-                        <li><a class="dropdown-item fw-semibold active" href="#" onclick="changeTahun(2026, this, event)">Tahun 2026</a></li>
-                        <li><a class="dropdown-item fw-semibold" href="#" onclick="changeTahun(2027, this, event)">Tahun 2027</a></li>
-                        <li><a class="dropdown-item fw-semibold" href="#" onclick="changeTahun(2028, this, event)">Tahun 2028</a></li>
-                        <li><a class="dropdown-item fw-semibold" href="#" onclick="changeTahun(2029, this, event)">Tahun 2029</a></li>
-                        <li><a class="dropdown-item fw-semibold" href="#" onclick="changeTahun(2030, this, event)">Tahun 2030</a></li>
-                    </ul>
-                </div>
-            </div>
+          <span id="dbStatusBadge" class="pill pill-sky" title="Status koneksi Firebase RTDB">
+            <i class="bi bi-wifi"></i> Menghubungkan...
+          </span>
 
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4">
-                <div class="col">
-                    <div class="top-stat-card" style="border-left: 5px solid #0f4c81;">
-                        <div class="top-stat-icon" style="background: linear-gradient(135deg, #0f4c81, #1e3a8a);"><i class="bi bi-hdd-stack-fill"></i></div>
-                        <div>
-                            <div class="top-stat-title">Total Aset Stasiun</div>
-                            <div class="top-stat-value text-dark" id="statTopTotalAset">0</div>
-                            <small class="text-muted fw-semibold">Diukur pada bulan berjalan</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="top-stat-card" style="border-left: 5px solid #10b981;">
-                        <div class="top-stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);"><i class="bi bi-check-circle-fill"></i></div>
-                        <div>
-                            <div class="top-stat-title text-success">Perangkat Baik</div>
-                            <div class="top-stat-value text-success" id="statTopBaik">0</div>
-                            <small class="text-muted fw-semibold">Siap Operasional</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="top-stat-card" style="border-left: 5px solid #ef4444;">
-                        <div class="top-stat-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);"><i class="bi bi-exclamation-triangle-fill"></i></div>
-                        <div>
-                            <div class="top-stat-title text-danger">Perangkat Rusak</div>
-                            <div class="top-stat-value text-danger" id="statTopRusak">0</div>
-                            <small class="text-muted fw-semibold">Butuh Pemeliharaan</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="top-stat-card" style="border-left: 5px solid #3b82f6;">
-                        <div class="top-stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);"><i class="bi bi-pie-chart-fill"></i></div>
-                        <div>
-                            <div class="top-stat-title text-primary">Rata-rata SLA Kumulatif</div>
-                            <div class="top-stat-value text-primary" id="statTopRataSla">0.00%</div>
-                            <small class="text-muted fw-semibold" id="lblKeteranganBulanSla">Jan - Jan 2026</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row g-4 mb-4">
-                <div class="col-lg-5">
-                    <div class="card-sla-monitoring">
-                        <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="p-2.5 bg-primary bg-opacity-10 text-primary rounded-3"><i class="bi bi-calendar-event-fill fs-3"></i></div>
-                                <div>
-                                    <select id="selectBulanMonitoring" class="select-bulan-custom" onchange="gantiBulanMonitoring(this.value)"></select>
-                                    <div class="text-muted small fw-medium mt-1">Snapshot Penilaian SLA</div>
-                                </div>
-                            </div>
-                            <span id="badgeStatusKunci" class="badge bg-warning bg-opacity-10 text-warning border border-warning px-3 py-2 rounded-3 fw-bold">
-                                <i class="bi bi-lock-fill me-1"></i> TERKUNCI
-                            </span>
-                        </div>
-
-                        <div class="asset-summary-box mb-4">
-                            <div class="row text-center align-items-center">
-                                <div class="col-4 border-end">
-                                    <span class="text-muted small fw-bold text-uppercase d-block mb-1">Total Aset</span>
-                                    <span class="fs-2 fw-extrabold text-dark" id="lblCardTotalAset">0</span>
-                                </div>
-                                <div class="col-4 border-end">
-                                    <span class="text-success small fw-bold text-uppercase d-block mb-1">Baik</span>
-                                    <span class="fs-2 fw-extrabold text-success" id="lblCardBaik">0</span>
-                                </div>
-                                <div class="col-4">
-                                    <span class="text-danger small fw-bold text-uppercase d-block mb-1">Rusak</span>
-                                    <span class="fs-2 fw-extrabold text-danger" id="lblCardRusak">0</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h6 class="fw-bold text-dark m-0"><i class="bi bi-activity text-primary me-2"></i>Performa SLA</h6>
-                            <span class="badge bg-light text-secondary border">Detail tersedia</span>
-                        </div>
-
-                        <div class="performa-box-main mb-3">
-                            <div class="performa-value-main" id="lblCardSlaTotal">0.00%</div>
-                            <div class="fw-bold text-primary text-uppercase mt-1" style="font-size: 0.85rem;">SLA TOTAL</div>
-                        </div>
-
-                        <div class="row g-3 mb-4">
-                            <div class="col-6">
-                                <div class="performa-box-sub">
-                                    <h4 class="fw-extrabold text-dark mb-1" id="lblCardSlaTetap">0.00%</h4>
-                                    <span class="text-muted small fw-bold text-uppercase">SLA TETAP</span>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="performa-box-sub">
-                                    <h4 class="fw-extrabold text-dark mb-1" id="lblCardSlaBergerak">0.00%</h4>
-                                    <span class="text-muted small fw-bold text-uppercase">SLA BERGERAK</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="d-flex gap-2 mb-2">
-                            <button class="btn btn-primary fw-bold w-100 rounded-3 py-2.5 shadow-sm" onclick="lihatDetailSla()"><i class="bi bi-eye-fill me-1"></i> LIHAT DETAIL</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-7">
-                    <div class="chart-card-3d">
-                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-                            <div>
-                                <h5 class="fw-bold text-dark m-0"><i class="bi bi-graph-up-arrow me-2 text-primary"></i>Tren Capaian SLA <span id="lblTahunChart">2026</span></h5>
-                                <small class="text-muted">Progres SLA Total, SLA Tetap & SLA Bergerak (Januari - Desember)</small>
-                            </div>
-                            <span class="badge bg-light text-primary border fw-semibold">3D Spline Interactive</span>
-                        </div>
-                        <div id="chart3DSlaTrend" style="min-height: 380px;"></div>
-                    </div>
-                </div>
-            </div>
-
+          <button class="btn-glass" id="btnOpenAuth" type="button">
+            <i class="bi bi-person-lock me-1"></i><span id="authBtnLabel">Login Admin</span>
+          </button>
         </div>
+      </div>
+    </header>
+
+    <main class="container-fluid px-3 px-lg-4 pt-4">
+      <!-- SUB-NAV TABS & QUICK ACTIONS -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 no-print">
+        <div class="glass-tabs" role="tablist">
+          <button class="glass-tab-btn active" data-tab="ringkasan" type="button"><i class="bi bi-grid-1x2-fill"></i>Ringkasan &amp; SLA</button>
+          <button class="glass-tab-btn" data-tab="aset" type="button"><i class="bi bi-cpu-fill"></i>ASET PERANGKAT</button>
+          <button class="glass-tab-btn" data-tab="monitoring" type="button"><i class="bi bi-graph-up-arrow"></i>FUNGSI MONITORING</button>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a href="sarpras.html" class="btn-gradient text-decoration-none d-inline-flex align-items-center">
+            <i class="bi bi-file-earmark-excel-fill me-1"></i>Import di Sarpras
+          </a>
+          <button class="btn-glass" id="btnExportActive" type="button"><i class="bi bi-box-arrow-up me-1"></i>Export .xlsx</button>
+          <button class="btn-glass" onclick="window.print()" type="button"><i class="bi bi-printer me-1"></i>Cetak</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: RINGKASAN & SLA -->
+      <section class="tab-pane-custom active" id="tab-ringkasan">
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="glass-card kpi-card h-100" style="--accent: linear-gradient(90deg, #38bdf8, #0284c7); --icon-bg: rgba(56,189,248,0.16); --icon-color: #38bdf8;">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="kpi-label">Total Aset</div>
+                <div class="kpi-icon"><i class="bi bi-hdd-stack-fill"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiTotalAset">0</div>
+              <div class="kpi-foot" id="kpiStationCount">0 stasiun aktif</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="glass-card kpi-card h-100" style="--accent: linear-gradient(90deg, #10b981, #14b8a6); --icon-bg: rgba(16,185,129,0.16); --icon-color: #34d399;">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="kpi-label">Kondisi Baik</div>
+                <div class="kpi-icon"><i class="bi bi-check-circle-fill"></i></div>
+              </div>
+              <div class="kpi-value text-success-emphasis" id="kpiBaik">0</div>
+              <div class="kpi-foot" id="kpiBaikPct">0% dari total</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="glass-card kpi-card h-100" style="--accent: linear-gradient(90deg, #f43f5e, #fb7185); --icon-bg: rgba(244,63,94,0.16); --icon-color: #fb7185;">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="kpi-label">Rusak</div>
+                <div class="kpi-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiRusak" style="color:#fda4af;">0</div>
+              <div class="kpi-foot" id="kpiRusakList">-</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="glass-card kpi-card h-100" style="--accent: linear-gradient(90deg, #f59e0b, #fbbf24); --icon-bg: rgba(245,158,11,0.16); --icon-color: #fbbf24;">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="kpi-label">SLA Total</div>
+                <div class="kpi-icon"><i class="bi bi-speedometer2"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiSlaTotal" style="color:#fde68a;">0%</div>
+              <div class="kpi-foot" id="kpiTargetBadge">Target PK: 95%</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="glass-card kpi-card h-100" style="--accent: linear-gradient(90deg, #14b8a6, #2dd4bf); --icon-bg: rgba(20,184,166,0.16); --icon-color: #2dd4bf;">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="kpi-label">SLA Tetap/Transp</div>
+                <div class="kpi-icon"><i class="bi bi-broadcast"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiSlaTetap" style="color:#5eead4;">0%</div>
+              <div class="kpi-foot">Stasiun tetap/transp.</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="glass-card kpi-card h-100" style="--accent: linear-gradient(90deg, #a78bfa, #38bdf8); --icon-bg: rgba(167,139,250,0.16); --icon-color: #c4b5fd;">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="kpi-label">SLA Bergerak</div>
+                <div class="kpi-icon"><i class="bi bi-truck-front-fill"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiSlaBergerak" style="color:#ddd6fe;">0%</div>
+              <div class="kpi-foot">Mobil Mon DF</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-lg-7">
+            <div class="glass-card p-3 p-md-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <h6 class="fw-bold mb-0 text-white">Tren Capaian SLA Bulanan (<span id="chartYearLabel">2026</span>)</h6>
+                  <small class="text-secondary">Membaca <code>sla_monitoring.months</code> hasil sync <code>sarpras.html</code></small>
+                </div>
+                <span class="pill pill-teal" id="lblLastUpdate"><i class="bi bi-clock-history"></i> -</span>
+              </div>
+              <div class="chart-box"><canvas id="chartTrendSla"></canvas></div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="glass-card p-3 p-md-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <h6 class="fw-bold mb-0 text-white">Komposisi Kondisi Perangkat</h6>
+                  <small class="text-secondary" id="lblKondisiSubtitle">Periode aktif</small>
+                </div>
+                <span class="pill pill-sky"><i class="bi bi-pie-chart-fill"></i> Kondisi</span>
+              </div>
+              <div class="chart-box"><canvas id="chartKondisi"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-lg-6">
+            <div class="glass-card p-3 p-md-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <h6 class="fw-bold mb-0 text-white">SLA per Stasiun Monitor</h6>
+                  <small class="text-secondary" id="barSubtitle">Periode aktif</small>
+                </div>
+                <span class="pill pill-violet"><i class="bi bi-bar-chart-fill"></i> Stasiun</span>
+              </div>
+              <div class="chart-box"><canvas id="chartStasiun"></canvas></div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="glass-card p-3 p-md-4 h-100 d-flex flex-column">
+              <h6 class="fw-bold mb-2 text-white">Detail SLA per Stasiun</h6>
+              <div class="table-glass-wrap flex-grow-1">
+                <table class="table-glass">
+                  <thead>
+                    <tr>
+                      <th>Nama Stasiun</th>
+                      <th>Jenis</th>
+                      <th class="text-center">Baik/Total</th>
+                      <th style="min-width:130px;">SLA (%)</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbodyStationSla"></tbody>
+                </table>
+              </div>
+
+              <div class="formula-box mt-3">
+                <div class="fw-bold text-info mb-1"><i class="bi bi-link-45deg me-1"></i>Aturan Integrasi dengan <code>sarpras.html</code></div>
+                <div class="small text-secondary">
+                  Data dibaca langsung dari <code>sla_monitoring</code> (node <code>kinerja_sarpras</code> untuk 2026 atau <code>kinerja_sarpras_by_year/{tahun}</code> untuk tahun lain).
+                  Perubahan kondisi aset di sini (setelah login admin) otomatis menyinkronkan ulang <strong>KPI k3 (System Uptime SLA)</strong> di <code>sarpras.html</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SHEET ASET PERANGKAT -->
+      <section class="tab-pane-custom" id="tab-aset">
+        <div class="glass-card p-3 p-md-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h5 class="fw-bold mb-0 text-white"><i class="bi bi-cpu-fill text-info me-2"></i>Data <code>ASET PERANGKAT</code></h5>
+              <small class="text-secondary">Sumber: <code><span id="asetPathLabel">kinerja_sarpras/sla_monitoring/aset_perangkat_by_month</span></code></small>
+            </div>
+            <button class="btn-gradient admin-only" id="btnAddAsset" type="button"><i class="bi bi-plus-circle me-1"></i>Tambah Aset</button>
+          </div>
+
+          <div class="row g-2 mb-3 no-print">
+            <div class="col-12 col-md-4">
+              <input type="text" id="filterAssetSearch" class="form-control-glass w-100" placeholder="Cari nama barang, merk, UPT, atau stasiun..." />
+            </div>
+            <div class="col-6 col-md-2">
+              <select id="filterAssetStasiun" class="form-select-glass w-100"><option value="">Semua Stasiun</option></select>
+            </div>
+            <div class="col-6 col-md-2">
+              <select id="filterAssetJenisStasiun" class="form-select-glass w-100">
+                <option value="">Jenis Stasiun</option>
+                <option value="Transportable">Transportable</option>
+                <option value="Tetap">Tetap</option>
+                <option value="Bergerak">Bergerak</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <select id="filterAssetJenis" class="form-select-glass w-100">
+                <option value="">Jenis Perangkat</option>
+                <option value="Utama">Utama</option>
+                <option value="Pendukung">Pendukung</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <select id="filterAssetKondisi" class="form-select-glass w-100">
+                <option value="">Semua Kondisi</option>
+                <option value="BAIK">BAIK</option>
+                <option value="RUSAK RINGAN">RUSAK RINGAN</option>
+                <option value="RUSAK">RUSAK</option>
+                <option value="RUSAK BERAT">RUSAK BERAT</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-2 small text-secondary">
+            <span>Menampilkan <strong class="text-white" id="assetVisibleCount">0</strong> dari <strong class="text-white" id="assetTotalCount">0</strong> perangkat</span>
+            <span>Login Admin untuk mengubah kondisi / tambah / hapus aset</span>
+          </div>
+
+          <div class="table-glass-wrap" style="max-height:540px;">
+            <table class="table-glass">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Barang</th>
+                  <th>Merk / Tipe</th>
+                  <th>Nama Stasiun</th>
+                  <th>Jenis Stasiun</th>
+                  <th>Jenis Perangkat</th>
+                  <th>UPT</th>
+                  <th>Kondisi</th>
+                  <th class="text-center no-print">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyAssets"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SHEET FUNGSI MONITORING -->
+      <section class="tab-pane-custom" id="tab-monitoring">
+        <div class="glass-card p-3 p-md-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h5 class="fw-bold mb-0 text-white"><i class="bi bi-graph-up-arrow me-2" style="color:#2dd4bf;"></i>Data <code>FUNGSI MONITORING</code></h5>
+              <small class="text-secondary">Sumber: <code><span id="monPathLabel">kinerja_sarpras/sla_monitoring/stasiun_by_month</span></code></small>
+            </div>
+          </div>
+
+          <div class="table-glass-wrap" style="max-height:540px;">
+            <table class="table-glass">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Stasiun</th>
+                  <th>Jenis Stasiun</th>
+                  <th class="text-center">Total Aset</th>
+                  <th class="text-center">Aset Baik</th>
+                  <th class="text-center">Aset Rusak</th>
+                  <th class="text-center">Okupansi</th>
+                  <th>Status Stasiun</th>
+                  <th class="text-center">SLA (%)</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyMonitoring"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
+  </div>
 
-    <!-- SDK & LIBRARIES -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.42.0/dist/apexcharts.min.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-database-compat.js"></script>
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-bottom-nav no-print" aria-label="Navigasi Mobile">
+    <button class="mb-nav-btn active" data-tab="ringkasan" type="button"><i class="bi bi-grid-1x2-fill"></i><span>Ringkasan</span></button>
+    <button class="mb-nav-btn" data-tab="aset" type="button"><i class="bi bi-cpu-fill"></i><span>Aset</span></button>
+    <button class="mb-nav-btn" data-tab="monitoring" type="button"><i class="bi bi-graph-up-arrow"></i><span>Monitoring</span></button>
+    <button class="mb-nav-btn" id="mbBtnMenu" type="button"><i class="bi bi-list"></i><span>Menu</span></button>
+  </nav>
 
-    <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyCrpoMXX9fpjQvpYhwsRnnEsj0JNE-jQzw",
-            authDomain: "smfr-database.firebaseapp.com",
-            databaseURL: "https://smfr-database-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "smfr-database",
-            storageBucket: "smfr-database.firebasestorage.app",
-            messagingSenderId: "890374389163",
-            appId: "1:890374389163:web:8240f3bcd23d2fd5b2a6ee"
-        };
+  <!-- MODAL: TAMBAH/EDIT ASET -->
+  <div class="modal fade" id="modalAsset" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modal-content-glass">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold" id="modalAssetTitle">Tambah Aset Perangkat SMFR</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="formAsset">
+          <div class="modal-body">
+            <input type="hidden" id="assetEditIdx" value="-1" />
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small">Nama Barang</label>
+                <input type="text" id="inpNamaBarang" class="form-control-glass w-100" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">Merk / Tipe</label>
+                <input type="text" id="inpMerk" class="form-control-glass w-100" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">Nama Stasiun</label>
+                <input type="text" id="inpStasiun" class="form-control-glass w-100" required />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small">Jenis Stasiun</label>
+                <select id="inpJenisStasiun" class="form-select-glass w-100">
+                  <option value="Transportable">Transportable</option>
+                  <option value="Tetap">Tetap</option>
+                  <option value="Bergerak">Bergerak</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small">Jenis Perangkat</label>
+                <select id="inpJenis" class="form-select-glass w-100">
+                  <option value="Utama">Utama</option>
+                  <option value="Pendukung">Pendukung</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">UPT</label>
+                <input type="text" id="inpUpt" class="form-control-glass w-100" value="BALAI MONITOR SFR DAN ID KELAS II PALANGKARAYA" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">Kondisi</label>
+                <select id="inpKondisi" class="form-select-glass w-100">
+                  <option value="BAIK">BAIK</option>
+                  <option value="RUSAK RINGAN">RUSAK RINGAN</option>
+                  <option value="RUSAK">RUSAK</option>
+                  <option value="RUSAK BERAT">RUSAK BERAT</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary border-opacity-25">
+            <button type="button" class="btn-glass" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn-gradient">Simpan ke Firebase</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
-        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-        const database = firebase.database();
+  <!-- MODAL: LOGIN ADMIN (selaras dengan sarpras.html) -->
+  <div class="modal fade" id="modalAuth" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content modal-content-glass">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h6 class="modal-title fw-bold">Login Admin Sarpras</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="formAuth">
+          <div class="modal-body">
+            <div class="mb-2">
+              <label class="form-label small">Username / Email</label>
+              <input type="text" id="authEmail" class="form-control-glass w-100" required placeholder="admin.sarpras" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label small">Password</label>
+              <input type="password" id="authPass" class="form-control-glass w-100" required placeholder="••••••••" />
+            </div>
+            <div id="authMessage" class="small text-warning mt-2"></div>
+          </div>
+          <div class="modal-footer border-secondary border-opacity-25">
+            <button type="button" class="btn-glass w-100" id="btnLogout" style="display:none;">Logout</button>
+            <button type="submit" class="btn-gradient w-100" id="btnLoginSubmit">Masuk</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
-        const namaBulanBase = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        let currentSelectedYear = 2026;
-        let activeFirebaseRef = null;
+  <div class="toast-container-custom" id="toastBox"></div>
 
-        let defaultSlaMonths = [];
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // === KONFIGURASI FIREBASE (IDENTIK DENGAN sarpras (3)_3.html) ===
+    const firebaseConfig = {
+      apiKey: "AIzaSyCrpoMXX9fpjQvpYhwsRnnEsj0JNE-jQzw",
+      authDomain: "smfr-database.firebaseapp.com",
+      databaseURL: "https://smfr-database-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "smfr-database",
+      storageBucket: "smfr-database.firebasestorage.app",
+      messagingSenderId: "890374389163",
+      appId: "1:890374389163:web:8240f3bcd23d2fd5b2a6ee",
+      measurementId: "G-S4YSHLR19V"
+    };
 
-        function getDefaultSlaForYear(tahun) {
-            if (String(tahun) === '2026') {
-                return [
-                    { id: 1, bulan: "January 2026", total_aset: 31, baik: 30, rusak: 1, sla_total: "97.22%", sla_tetap: "100.00%", sla_bergerak: "94.44%", status_kunci: "TERKUNCI" },
-                    { id: 2, bulan: "February 2026", total_aset: 31, baik: 30, rusak: 1, sla_total: "97.22%", sla_tetap: "100.00%", sla_bergerak: "94.44%", status_kunci: "TERKUNCI" },
-                    { id: 3, bulan: "March 2026", total_aset: 31, baik: 30, rusak: 1, sla_total: "97.22%", sla_tetap: "100.00%", sla_bergerak: "94.44%", status_kunci: "TERKUNCI" },
-                    { id: 4, bulan: "April 2026", total_aset: 31, baik: 30, rusak: 1, sla_total: "97.22%", sla_tetap: "100.00%", sla_bergerak: "94.44%", status_kunci: "TERKUNCI" },
-                    { id: 5, bulan: "May 2026", total_aset: 31, baik: 31, rusak: 0, sla_total: "100.00%", sla_tetap: "100.00%", sla_bergerak: "100.00%", status_kunci: "TERKUNCI" },
-                    { id: 6, bulan: "June 2026", total_aset: 31, baik: 31, rusak: 0, sla_total: "100.00%", sla_tetap: "100.00%", sla_bergerak: "100.00%", status_kunci: "TERKUNCI" },
-                    { id: 7, bulan: "July 2026", total_aset: 31, baik: 31, rusak: 0, sla_total: "100.00%", sla_tetap: "100.00%", sla_bergerak: "100.00%", status_kunci: "TERKUNCI" },
-                    { id: 8, bulan: "August 2026", total_aset: 31, baik: 31, rusak: 0, sla_total: "100.00%", sla_tetap: "100.00%", sla_bergerak: "100.00%", status_kunci: "TERKUNCI" },
-                    { id: 9, bulan: "September 2026", total_aset: 31, baik: 31, rusak: 0, sla_total: "100.00%", sla_tetap: "100.00%", sla_bergerak: "100.00%", status_kunci: "TERKUNCI" },
-                    { id: 10, bulan: "October 2026", total_aset: 31, baik: 31, rusak: 0, sla_total: "100.00%", sla_tetap: "100.00%", sla_bergerak: "100.00%", status_kunci: "TERKUNCI" },
-                    { id: 11, bulan: "November 2026", total_aset: 31, baik: 31, rusak: 0, sla_total: "100.00%", sla_tetap: "100.00%", sla_bergerak: "100.00%", status_kunci: "TERKUNCI" },
-                    { id: 12, bulan: "December 2026", total_aset: 31, baik: 31, rusak: 0, sla_total: "100.00%", sla_tetap: "100.00%", sla_bergerak: "100.00%", status_kunci: "TERKUNCI" }
-                ];
-            }
-            return Array.from({ length: 12 }, (_, i) => ({
-                id: i + 1,
-                bulan: `${namaBulanBase[i]} ${tahun}`,
-                total_aset: 0,
-                baik: 0,
-                rusak: 0,
-                sla_total: "0.00%",
-                sla_tetap: "0.00%",
-                sla_bergerak: "0.00%",
-                status_kunci: "TERKUNCI"
-            }));
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const db = firebase.database();
+    const auth = firebase.auth();
+    // Auto-logout saat jendela/tab ditutup
+    auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(() => {});
+
+    const MONTH_NAMES = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const MONTH_ENG = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+    let state = {
+      tahun: 2026,
+      bulan: 10,
+      targetPk: 95,
+      slaData: {},         // Isi penuh node sla_monitoring dari Firebase
+      assets: [],          // Array aset bulan aktif (skema sarpras: namaBarang, merk, namaStasiun, jenisStasiun, jenisPerangkat, kondisi, upt)
+      stations: [],        // Array stasiun bulan aktif (skema sarpras: namaStasiun, jenisStasiun, totalAset, asetBaik, asetRusak, okupansi, statusStasiun, slaValue)
+      months: [],          // Array 12 bulan ringkasan sla_monitoring.months
+      activeListenerRef: null,
+      charts: { trend: null, kondisi: null, stasiun: null },
+      currentUser: null
+    };
+
+    // === HELPERS ===
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      const icon = type === 'success' ? 'bi-check-circle-fill text-success'
+        : type === 'error' ? 'bi-x-circle-fill text-danger'
+        : type === 'warn' ? 'bi-exclamation-triangle-fill text-warning'
+        : 'bi-info-circle-fill text-info';
+      el.innerHTML = `<i class="bi ${icon}"></i><span>${escapeHtml(msg)}</span>`;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function toNum(v, fb = 0) {
+      if (typeof v === 'number') return isFinite(v) ? v : fb;
+      const s = String(v ?? '').replace('%', '').replace(',', '.').trim();
+      const n = parseFloat(s);
+      return isNaN(n) ? fb : n;
+    }
+
+    function isBaik(kondisi) {
+      return String(kondisi ?? '').trim().toUpperCase() === 'BAIK';
+    }
+
+    function kondisiBadgeClass(k) {
+      const u = String(k ?? '').toUpperCase();
+      if (u === 'BAIK' || u === 'AKTIF' || u === 'OPTIMAL') return 'pill-baik';
+      if (u.includes('RINGAN')) return 'pill-ringan';
+      return 'pill-rusak';
+    }
+
+    // Rule Path Identik dengan sarpras (3)_3.html
+    function getRootPath(tahun) {
+      return String(tahun) === '2026' ? 'kinerja_sarpras' : `kinerja_sarpras_by_year/${tahun}`;
+    }
+
+    // === REALTIME FIREBASE LISTENER ===
+    function subscribeYear(tahun) {
+      state.tahun = Number(tahun);
+      const rootPath = getRootPath(state.tahun);
+
+      if (state.activeListenerRef) {
+        state.activeListenerRef.off();
+        state.activeListenerRef = null;
+      }
+
+      document.getElementById('lblActiveNode').textContent = `${rootPath}/sla_monitoring`;
+      document.getElementById('asetPathLabel').textContent = `${rootPath}/sla_monitoring/aset_perangkat_by_month`;
+      document.getElementById('monPathLabel').textContent = `${rootPath}/sla_monitoring/stasiun_by_month`;
+      document.getElementById('chartYearLabel').textContent = state.tahun;
+
+      setDbBadge('sync', 'Menyinkronkan...');
+
+      const ref = db.ref(rootPath);
+      state.activeListenerRef = ref;
+      ref.on('value', (snap) => {
+        const val = snap.val();
+        if (!val && String(state.tahun) !== '2026') {
+          // Fallback ke node utama jika tahun tsb belum pernah diimport
+          db.ref('kinerja_sarpras').once('value', (fbSnap) => {
+            applyFirebasePayload(fbSnap.val() || {}, true);
+          });
+        } else {
+          applyFirebasePayload(val || {}, false);
         }
+      }, (err) => {
+        setDbBadge('error', 'Error DB');
+        showToast(`Gagal membaca Firebase: ${err.message}`, 'error');
+      });
+    }
 
-        let selectedMonthIndex = 0;
-        let chartSlaTrendInstance = null;
+    function applyFirebasePayload(rootVal, isFallback) {
+      state.targetPk = (rootVal.k3 && rootVal.k3.target !== undefined) ? toNum(rootVal.k3.target, 95) : 95;
+      const sla = rootVal.sla_monitoring || {};
+      state.slaData = sla;
+      state.months = Array.isArray(sla.months) ? sla.months : Object.values(sla.months || {});
 
-        document.addEventListener('DOMContentLoaded', () => {
-            defaultSlaMonths = getDefaultSlaForYear(currentSelectedYear);
-            populateDropdownBulan();
-            init3DChart();
-            loadSlaRealtime(currentSelectedYear);
+      // Jika user belum ganti bulan secara manual dan Firebase punya bulan_aktif, ikuti bulan_aktif
+      if (!state._manualMonth && sla.bulan_aktif) {
+        state.bulan = Number(sla.bulan_aktif);
+        document.getElementById('selectBulan').value = String(state.bulan);
+      }
+
+      loadMonthSlices();
+      document.getElementById('lblLastUpdate').innerHTML = `<i class="bi bi-clock-history"></i> ${escapeHtml(sla.terakhir_update || '-')}`;
+      setDbBadge(isFallback ? 'fallback' : 'ok', isFallback ? 'Firebase (Fallback 2026)' : 'Firebase Live');
+      renderAll();
+    }
+
+    function loadMonthSlices() {
+      const sla = state.slaData || {};
+      const mKey = String(state.bulan);
+
+      const asetByMonth = sla.aset_perangkat_by_month || {};
+      if (asetByMonth[mKey]) {
+        state.assets = Array.isArray(asetByMonth[mKey]) ? asetByMonth[mKey].filter(Boolean) : Object.values(asetByMonth[mKey]);
+      } else if (Number(sla.bulan_aktif) === state.bulan && sla.aset_perangkat) {
+        state.assets = Array.isArray(sla.aset_perangkat) ? sla.aset_perangkat.filter(Boolean) : Object.values(sla.aset_perangkat);
+      } else {
+        state.assets = [];
+      }
+
+      const stByMonth = sla.stasiun_by_month || {};
+      if (stByMonth[mKey]) {
+        state.stations = Array.isArray(stByMonth[mKey]) ? stByMonth[mKey].filter(Boolean) : Object.values(stByMonth[mKey]);
+      } else if (Number(sla.bulan_aktif) === state.bulan && sla.stasiun_list) {
+        state.stations = Array.isArray(sla.stasiun_list) ? sla.stasiun_list.filter(Boolean) : Object.values(sla.stasiun_list);
+      } else {
+        state.stations = [];
+      }
+    }
+
+    function setDbBadge(status, text) {
+      const b = document.getElementById('dbStatusBadge');
+      if (status === 'ok') {
+        b.className = 'pill pill-baik';
+        b.innerHTML = `<i class="bi bi-cloud-check-fill"></i> ${escapeHtml(text)}`;
+      } else if (status === 'fallback') {
+        b.className = 'pill pill-ringan';
+        b.innerHTML = `<i class="bi bi-exclamation-circle-fill"></i> ${escapeHtml(text)}`;
+      } else if (status === 'error') {
+        b.className = 'pill pill-rusak';
+        b.innerHTML = `<i class="bi bi-wifi-off"></i> ${escapeHtml(text)}`;
+      } else {
+        b.className = 'pill pill-sky';
+        b.innerHTML = `<i class="bi bi-arrow-repeat"></i> ${escapeHtml(text)}`;
+      }
+    }
+
+    // === KALKULASI SLA (SELARAS DENGAN parseSheetsMonitoring di sarpras) ===
+    function computeMetrics() {
+      const stMap = {};
+      state.assets.forEach(a => {
+        const name = a.namaStasiun || 'Tidak Diketahui';
+        if (!stMap[name]) {
+          stMap[name] = { namaStasiun: name, jenisStasiun: a.jenisStasiun || 'Transportable', totalAset: 0, asetBaik: 0, asetRusak: 0 };
+        }
+        stMap[name].totalAset++;
+        if (isBaik(a.kondisi)) stMap[name].asetBaik++; else stMap[name].asetRusak++;
+      });
+
+      const fromAssets = Object.values(stMap);
+      const displayStations = state.stations.length > 0 ? state.stations.map(s => ({
+        namaStasiun: s.namaStasiun,
+        jenisStasiun: s.jenisStasiun || 'Transportable',
+        totalAset: toNum(s.totalAset, 0),
+        asetBaik: toNum(s.asetBaik, 0),
+        asetRusak: toNum(s.asetRusak, 0),
+        okupansi: s.okupansi || '-',
+        statusStasiun: s.statusStasiun || '-',
+        slaNum: toNum(s.slaValue, toNum(s.totalAset, 0) > 0 ? (toNum(s.asetBaik, 0) / toNum(s.totalAset, 1)) * 100 : 0)
+      })) : fromAssets.map(s => ({
+        ...s,
+        okupansi: '-',
+        statusStasiun: s.asetRusak > 0 ? 'ADA KERUSAKAN' : 'BAIK',
+        slaNum: s.totalAset > 0 ? (s.asetBaik / s.totalAset) * 100 : 0
+      }));
+
+      let totAset = 0, totBaik = 0, totRusak = 0;
+      let tetapTot = 0, tetapBaik = 0, bergTot = 0, bergBaik = 0;
+      displayStations.forEach(s => {
+        totAset += s.totalAset; totBaik += s.asetBaik; totRusak += s.asetRusak;
+        if (/bergerak|mobile/i.test(s.jenisStasiun)) { bergTot += s.totalAset; bergBaik += s.asetBaik; }
+        else { tetapTot += s.totalAset; tetapBaik += s.asetBaik; }
+      });
+
+      const slaTotal = totAset > 0 ? (totBaik / totAset) * 100 : 0;
+      const slaTetap = tetapTot > 0 ? (tetapBaik / tetapTot) * 100 : 0;
+      const slaBergerak = bergTot > 0 ? (bergBaik / bergTot) * 100 : 0;
+
+      return { displayStations, totAset, totBaik, totRusak, slaTotal, slaTetap, slaBergerak };
+    }
+
+    // === RENDER UI & CHARTS ===
+    function renderAll() {
+      populateStationDropdown();
+      renderSummaryAndCharts();
+      renderAssetTable();
+      renderMonitoringTable();
+      updateAdminButtons();
+    }
+
+    function updateAdminButtons() {
+      const isAdmin = Boolean(state.currentUser);
+      document.querySelectorAll('.admin-only').forEach(el => el.style.display = isAdmin ? '' : 'none');
+      const lbl = document.getElementById('authBtnLabel');
+      lbl.textContent = isAdmin ? `Admin (${state.currentUser.email.split('@')[0]})` : 'Login Admin';
+    }
+
+    function populateStationDropdown() {
+      const sel = document.getElementById('filterAssetStasiun');
+      const cur = sel.value;
+      const list = [...new Set(state.assets.map(a => a.namaStasiun).filter(Boolean))].sort();
+      sel.innerHTML = `<option value="">Semua Stasiun</option>` + list.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (list.includes(cur)) sel.value = cur;
+    }
+
+    function renderSummaryAndCharts() {
+      const m = computeMetrics();
+      const periodeTxt = `${MONTH_NAMES[state.bulan]} ${state.tahun}`;
+
+      document.getElementById('kpiTotalAset').textContent = m.totAset;
+      document.getElementById('kpiStationCount').textContent = `${m.displayStations.length} stasiun aktif`;
+      document.getElementById('kpiBaik').textContent = m.totBaik;
+      document.getElementById('kpiBaikPct').textContent = m.totAset ? `${((m.totBaik / m.totAset) * 100).toFixed(1)}% dari total` : '0%';
+      document.getElementById('kpiRusak').textContent = m.totRusak;
+      const rusakSt = m.displayStations.filter(s => s.asetRusak > 0).map(s => s.namaStasiun);
+      document.getElementById('kpiRusakList').textContent = rusakSt.length ? rusakSt.join(', ') : 'Semua perangkat baik';
+
+      document.getElementById('kpiSlaTotal').textContent = `${m.slaTotal.toFixed(2)}%`;
+      document.getElementById('kpiSlaTetap').textContent = `${m.slaTetap.toFixed(2)}%`;
+      document.getElementById('kpiSlaBergerak').textContent = `${m.slaBergerak.toFixed(2)}%`;
+      document.getElementById('kpiTargetBadge').innerHTML = m.slaTotal >= state.targetPk
+        ? `<span class="text-success fw-semibold"><i class="bi bi-check-circle me-1"></i>Tercapai (Target ${state.targetPk}%)</span>`
+        : `<span class="text-danger fw-semibold"><i class="bi bi-exclamation-circle me-1"></i>Di bawah ${state.targetPk}%</span>`;
+
+      document.getElementById('barSubtitle').textContent = `Periode ${periodeTxt}`;
+      document.getElementById('lblKondisiSubtitle').textContent = `Periode ${periodeTxt} (${state.assets.length} unit tercatat)`;
+
+      const tb = document.getElementById('tbodyStationSla');
+      if (!m.displayStations.length) {
+        tb.innerHTML = `<tr><td colspan="5" class="text-center text-secondary py-4">Belum ada data bulan ${periodeTxt}. Silakan import Master Excel di <strong>sarpras.html</strong>.</td></tr>`;
+      } else {
+        tb.innerHTML = m.displayStations.map(r => {
+          const barColor = r.slaNum >= 100 ? 'linear-gradient(90deg,#10b981,#2dd4bf)'
+            : r.slaNum >= state.targetPk ? 'linear-gradient(90deg,#38bdf8,#0284c7)'
+            : 'linear-gradient(90deg,#f59e0b,#f43f5e)';
+          const badge = r.slaNum >= 100 ? `<span class="pill pill-baik">Optimal</span>`
+            : r.slaNum >= state.targetPk ? `<span class="pill pill-sky">Memenuhi</span>`
+            : `<span class="pill pill-rusak">Perlu Tindak Lanjut</span>`;
+          return `
+            <tr>
+              <td class="fw-semibold text-white">${escapeHtml(r.namaStasiun)}</td>
+              <td><span class="pill ${/bergerak|mobile/i.test(r.jenisStasiun) ? 'pill-violet' : 'pill-teal'}">${escapeHtml(r.jenisStasiun)}</span></td>
+              <td class="text-center fw-semibold">${r.asetBaik} / ${r.totalAset}</td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="progress-glass flex-grow-1"><div style="width:${Math.min(100, r.slaNum).toFixed(1)}%; background:${barColor};"></div></div>
+                  <span class="fw-bold" style="min-width:48px; text-align:right;">${r.slaNum.toFixed(2)}%</span>
+                </div>
+              </td>
+              <td>${badge}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      renderCharts(m);
+    }
+
+    function renderCharts(m) {
+      Chart.defaults.color = '#94a3b8';
+      Chart.defaults.font.family = "'Inter', sans-serif";
+
+      // 1. Trend Bulanan dari sla_monitoring.months
+      const labels = [], vals = [];
+      state.months.forEach((mo, idx) => {
+        if (!mo) return;
+        const pct = toNum(mo.sla_total, 0);
+        if (pct > 0 || toNum(mo.total_aset, 0) > 0) {
+          labels.push((MONTH_NAMES[idx + 1] || '').slice(0, 3));
+          vals.push(Number(pct.toFixed(2)));
+        }
+      });
+
+      const ctxTrend = document.getElementById('chartTrendSla').getContext('2d');
+      if (state.charts.trend) state.charts.trend.destroy();
+      const grad = ctxTrend.createLinearGradient(0, 0, 0, 260);
+      grad.addColorStop(0, 'rgba(45, 212, 191, 0.35)');
+      grad.addColorStop(1, 'rgba(45, 212, 191, 0.01)');
+
+      state.charts.trend = new Chart(ctxTrend, {
+        type: 'line',
+        data: {
+          labels: labels.length ? labels : ['Belum ada data'],
+          datasets: [
+            {
+              label: 'SLA Total (%)',
+              data: vals.length ? vals : [0],
+              borderColor: '#2dd4bf', backgroundColor: grad, fill: true,
+              tension: 0.34, pointRadius: 5, pointBackgroundColor: '#38bdf8', borderWidth: 2.5
+            },
+            {
+              label: `Target PK (${state.targetPk}%)`,
+              data: (labels.length ? labels : ['Belum ada data']).map(() => state.targetPk),
+              borderColor: '#f59e0b', borderDash: [6, 6], borderWidth: 2, pointRadius: 0, fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { min: 0, max: 105, grid: { color: 'rgba(148,163,184,0.12)' } }, x: { grid: { display: false } } },
+          plugins: { legend: { position: 'top', labels: { usePointStyle: true } } }
+        }
+      });
+
+      // 2. Doughnut Kondisi
+      const counts = { BAIK: 0, 'RUSAK RINGAN': 0, RUSAK: 0, 'RUSAK BERAT': 0 };
+      if (state.assets.length > 0) {
+        state.assets.forEach(a => {
+          const k = String(a.kondisi || 'BAIK').trim().toUpperCase();
+          if (k === 'BAIK') counts.BAIK++;
+          else if (k.includes('RINGAN')) counts['RUSAK RINGAN']++;
+          else if (k.includes('BERAT')) counts['RUSAK BERAT']++;
+          else counts.RUSAK++;
         });
+      } else {
+        counts.BAIK = m.totBaik;
+        counts.RUSAK = m.totRusak;
+      }
 
-        function populateDropdownBulan() {
-            const selectEl = document.getElementById('selectBulanMonitoring');
-            if(!selectEl) return;
-            selectEl.innerHTML = '';
-            namaBulanBase.forEach((bln, idx) => {
-                const opt = document.createElement('option');
-                opt.value = idx;
-                opt.textContent = `${bln} ${currentSelectedYear}`;
-                if(idx === selectedMonthIndex) opt.selected = true;
-                selectEl.appendChild(opt);
-            });
+      const ctxKondisi = document.getElementById('chartKondisi').getContext('2d');
+      if (state.charts.kondisi) state.charts.kondisi.destroy();
+      state.charts.kondisi = new Chart(ctxKondisi, {
+        type: 'doughnut',
+        data: {
+          labels: ['Baik', 'Rusak Ringan', 'Rusak', 'Rusak Berat'],
+          datasets: [{
+            data: [counts.BAIK, counts['RUSAK RINGAN'], counts.RUSAK, counts['RUSAK BERAT']],
+            backgroundColor: ['#10b981', '#f59e0b', '#f43f5e', '#9f1239'],
+            borderColor: '#0b192f', borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: '66%',
+          plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14 } } }
         }
+      });
 
-        function gantiBulanMonitoring(idxVal) {
-            selectedMonthIndex = parseInt(idxVal) || 0;
-            updateDashboardMonitoring();
+      // 3. Bar SLA per Stasiun
+      const ctxSt = document.getElementById('chartStasiun').getContext('2d');
+      if (state.charts.stasiun) state.charts.stasiun.destroy();
+      state.charts.stasiun = new Chart(ctxSt, {
+        type: 'bar',
+        data: {
+          labels: m.displayStations.map(r => String(r.namaStasiun || '').replace('Palangkaraya ', '')),
+          datasets: [{
+            label: 'SLA Stasiun (%)',
+            data: m.displayStations.map(r => Number(r.slaNum.toFixed(2))),
+            backgroundColor: m.displayStations.map(r => r.slaNum >= 100 ? 'rgba(20,184,166,0.82)' : r.slaNum >= state.targetPk ? 'rgba(56,189,248,0.82)' : 'rgba(244,63,94,0.82)'),
+            borderRadius: 10, maxBarThickness: 54
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { min: 0, max: 105, grid: { color: 'rgba(148,163,184,0.12)' } }, x: { grid: { display: false } } },
+          plugins: { legend: { display: false } }
         }
+      });
+    }
 
-        function init3DChart() {
-            const options = {
-                series: [
-                    { name: "SLA Total", data: [] },
-                    { name: "SLA Tetap", data: [] },
-                    { name: "SLA Bergerak", data: [] }
-                ],
-                chart: {
-                    height: 380, type: 'line', toolbar: { show: false },
-                    dropShadow: { enabled: true, color: '#0f4c81', top: 12, left: 0, blur: 8, opacity: 0.22 }
-                },
-                colors: ['#2563eb', '#10b981', '#f59e0b'],
-                stroke: { curve: 'smooth', width: 4 },
-                xaxis: { categories: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"] },
-                yaxis: { max: 100, min: 0, labels: { formatter: (val) => val.toFixed(0) + '%' } },
-                dataLabels: { enabled: false },
-                tooltip: { enabled: true, y: { formatter: (val) => val.toFixed(2) + '%' } },
-                grid: { borderColor: '#f1f5f9', strokeDashArray: 4 }
-            };
+    function renderAssetTable() {
+      const q = document.getElementById('filterAssetSearch').value.trim().toLowerCase();
+      const fSt = document.getElementById('filterAssetStasiun').value;
+      const fJs = document.getElementById('filterAssetJenisStasiun').value;
+      const fJp = document.getElementById('filterAssetJenis').value;
+      const fKd = document.getElementById('filterAssetKondisi').value;
+      const isAdmin = Boolean(state.currentUser);
 
-            chartSlaTrendInstance = new ApexCharts(document.getElementById('chart3DSlaTrend'), options);
-            chartSlaTrendInstance.render();
+      const filtered = state.assets.map((item, idx) => ({ item, idx })).filter(({ item }) => {
+        if (fSt && item.namaStasiun !== fSt) return false;
+        if (fJs && String(item.jenisStasiun || '').toLowerCase() !== fJs.toLowerCase()) return false;
+        if (fJp && String(item.jenisPerangkat || '').toLowerCase() !== fJp.toLowerCase()) return false;
+        if (fKd && String(item.kondisi || '').toUpperCase() !== fKd) return false;
+        if (q) {
+          const hay = `${item.namaBarang} ${item.merk} ${item.namaStasiun} ${item.upt}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
+        return true;
+      });
 
-        function loadSlaRealtime(tahun = currentSelectedYear) {
-            if (activeFirebaseRef) {
-                activeFirebaseRef.off();
-            }
+      document.getElementById('assetTotalCount').textContent = state.assets.length;
+      document.getElementById('assetVisibleCount').textContent = filtered.length;
 
-            const pathNode = (String(tahun) === '2026') 
-                ? 'kinerja_sarpras/sla_monitoring/months' 
-                : `kinerja_sarpras_by_year/${tahun}/sla_monitoring/months`;
+      const tbody = document.getElementById('tbodyAssets');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center text-secondary py-4">Tidak ada perangkat untuk filter / bulan ini.</td></tr>`;
+        return;
+      }
 
-            activeFirebaseRef = database.ref(pathNode);
+      tbody.innerHTML = filtered.map(({ item, idx }, i) => `
+        <tr>
+          <td class="text-secondary">${i + 1}</td>
+          <td class="fw-semibold text-white">${escapeHtml(item.namaBarang)}</td>
+          <td>${escapeHtml(item.merk || '-')}</td>
+          <td>${escapeHtml(item.namaStasiun)}</td>
+          <td><span class="pill ${/bergerak|mobile/i.test(item.jenisStasiun) ? 'pill-violet' : 'pill-teal'}">${escapeHtml(item.jenisStasiun || '-')}</span></td>
+          <td><span class="pill ${String(item.jenisPerangkat).toLowerCase() === 'utama' ? 'pill-sky' : 'pill-ringan'}">${escapeHtml(item.jenisPerangkat || '-')}</span></td>
+          <td class="small text-secondary">${escapeHtml(item.upt || '-')}</td>
+          <td>
+            ${isAdmin ? `
+              <select class="form-select-glass py-1 px-2" style="font-size:0.75rem; min-width:128px;" onchange="updateAssetCondition(${idx}, this.value)">
+                ${['BAIK', 'RUSAK RINGAN', 'RUSAK', 'RUSAK BERAT'].map(opt =>
+                  `<option value="${opt}" ${String(item.kondisi || '').toUpperCase() === opt ? 'selected' : ''}>${opt}</option>`
+                ).join('')}
+              </select>`
+            : `<span class="pill ${kondisiBadgeClass(item.kondisi)}">${escapeHtml(item.kondisi || '-')}</span>`}
+          </td>
+          <td class="text-center no-print">
+            ${isAdmin ? `
+              <div class="d-inline-flex gap-1">
+                <button class="btn-glass py-1 px-2" onclick="openEditAsset(${idx})" title="Edit"><i class="bi bi-pencil-square"></i></button>
+                <button class="btn-glass py-1 px-2 text-danger" onclick="deleteAsset(${idx})" title="Hapus"><i class="bi bi-trash3"></i></button>
+              </div>`
+            : `<span class="text-secondary small"><i class="bi bi-lock"></i></span>`}
+          </td>
+        </tr>`).join('');
+    }
 
-            activeFirebaseRef.on('value', (snapshot) => {
-                const data = snapshot.val();
-                if (data && Array.isArray(data)) {
-                    defaultSlaMonths = data;
-                } else {
-                    defaultSlaMonths = getDefaultSlaForYear(tahun);
-                }
-                updateDashboardMonitoring();
-            }, (err) => {
-                console.warn("Error pemuatan data:", err.message);
-                defaultSlaMonths = getDefaultSlaForYear(tahun);
-                updateDashboardMonitoring();
-            });
-        }
+    function renderMonitoringTable() {
+      const tbody = document.getElementById('tbodyMonitoring');
+      if (!state.stations.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center text-secondary py-4">Belum ada data sheet FUNGSI MONITORING untuk bulan ${MONTH_NAMES[state.bulan]} ${state.tahun}.</td></tr>`;
+        return;
+      }
 
-        function changeTahun(tahun, element, evt) {
-            if (evt) evt.preventDefault();
-            currentSelectedYear = tahun;
+      tbody.innerHTML = state.stations.map((st, idx) => {
+        const slaNum = toNum(st.slaValue, 0);
+        return `
+          <tr>
+            <td class="text-secondary">${idx + 1}</td>
+            <td class="fw-semibold text-white">${escapeHtml(st.namaStasiun)}</td>
+            <td><span class="pill ${/bergerak|mobile/i.test(st.jenisStasiun) ? 'pill-violet' : 'pill-teal'}">${escapeHtml(st.jenisStasiun || '-')}</span></td>
+            <td class="text-center">${toNum(st.totalAset, 0)}</td>
+            <td class="text-center text-success fw-semibold">${toNum(st.asetBaik, 0)}</td>
+            <td class="text-center text-danger fw-semibold">${toNum(st.asetRusak, 0)}</td>
+            <td class="text-center">${escapeHtml(st.okupansi || '-')}</td>
+            <td><span class="pill ${kondisiBadgeClass(st.statusStasiun)}">${escapeHtml(st.statusStasiun || '-')}</span></td>
+            <td class="text-center fw-bold" style="color:${slaNum >= 100 ? '#6ee7b7' : slaNum >= state.targetPk ? '#7dd3fc' : '#fda4af'};">${escapeHtml(st.slaValue || (slaNum.toFixed(2) + '%'))}</td>
+          </tr>`;
+      }).join('');
+    }
 
-            document.getElementById('lblTahunHeader').textContent = tahun;
-            document.getElementById('lblTahunSelected').textContent = tahun;
-            document.getElementById('lblTahunChart').textContent = tahun;
+    // === SIMPAN KE FIREBASE (SINKRON DENGAN sarpras.html & KPI k3) ===
+    function persistAssetsToFirebase() {
+      if (!state.currentUser) {
+        showToast('Silakan login admin terlebih dahulu untuk menyimpan perubahan.', 'warn');
+        return;
+      }
+      const mIdx = state.bulan - 1;
+      const mKey = String(state.bulan);
 
-            document.querySelectorAll('.dropdown-menu-tahun .dropdown-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            if (element) {
-                element.classList.add('active');
-            }
+      // Hitung ulang ringkasan stasiun & SLA dari aset yang diperbarui
+      let totAset = 0, totBaik = 0, totRusak = 0;
+      let tetapTot = 0, tetapBaik = 0, bergTot = 0, bergBaik = 0;
+      state.assets.forEach(a => {
+        const ok = isBaik(a.kondisi);
+        totAset++; if (ok) totBaik++; else totRusak++;
+        if (/bergerak|mobile/i.test(a.jenisStasiun)) { bergTot++; if (ok) bergBaik++; }
+        else { tetapTot++; if (ok) tetapBaik++; }
+      });
 
-            populateDropdownBulan();
-            loadSlaRealtime(tahun);
-        }
+      const slaTotalNum = totAset > 0 ? (totBaik / totAset) * 100 : 0;
+      const slaTetapNum = tetapTot > 0 ? (tetapBaik / tetapTot) * 100 : 0;
+      const slaBergNum = bergTot > 0 ? (bergBaik / bergTot) * 100 : 0;
 
-        function updateDashboardMonitoring() {
-            if (!defaultSlaMonths || defaultSlaMonths.length === 0) return;
-            const currData = defaultSlaMonths[selectedMonthIndex] || defaultSlaMonths[0];
+      const updatedMonths = [...state.months];
+      while (updatedMonths.length < 12) updatedMonths.push({});
+      updatedMonths[mIdx] = {
+        ...(updatedMonths[mIdx] || {}),
+        id: state.bulan,
+        bulan: `${MONTH_ENG[state.bulan]} ${state.tahun}`,
+        total_aset: totAset,
+        baik: totBaik,
+        rusak: totRusak,
+        sla_total: slaTotalNum.toFixed(2) + '%',
+        sla_tetap: slaTetapNum.toFixed(2) + '%',
+        sla_bergerak: slaBergNum.toFixed(2) + '%'
+      };
 
-            document.getElementById('lblCardTotalAset').innerText = currData.total_aset || 0;
-            document.getElementById('lblCardBaik').innerText = currData.baik || 0;
-            document.getElementById('lblCardRusak').innerText = currData.rusak || 0;
-            document.getElementById('lblCardSlaTotal').innerText = currData.sla_total || '0.00%';
-            document.getElementById('lblCardSlaTetap').innerText = currData.sla_tetap || '0.00%';
-            document.getElementById('lblCardSlaBergerak').innerText = currData.sla_bergerak || '0.00%';
+      const updates = {
+        [`sla_monitoring/aset_perangkat_by_month/${mKey}`]: state.assets,
+        [`sla_monitoring/months`]: updatedMonths,
+        [`sla_monitoring/terakhir_update`]: new Date().toLocaleDateString('id-ID')
+      };
 
-            document.getElementById('statTopTotalAset').innerText = currData.total_aset || 0;
-            document.getElementById('statTopBaik').innerText = currData.baik || 0;
-            document.getElementById('statTopRusak').innerText = currData.rusak || 0;
+      if (Number(state.slaData.bulan_aktif) === state.bulan || !state.slaData.bulan_aktif) {
+        updates[`sla_monitoring/aset_perangkat`] = state.assets;
+        updates[`k3/capaian`] = parseFloat(slaTotalNum.toFixed(2));
+        updates[`k3/target`] = state.targetPk;
+        updates[`k3/suffix`] = '%';
+      }
 
-            let sumSlaTotal = 0;
-            let countMonths = selectedMonthIndex + 1;
-            for (let i = 0; i < countMonths; i++) sumSlaTotal += parseFloat(defaultSlaMonths[i].sla_total) || 0;
+      const promises = [db.ref(`kinerja_sarpras_by_year/${state.tahun}`).update(updates)];
+      if (String(state.tahun) === '2026') {
+        promises.push(db.ref('kinerja_sarpras').update(updates));
+      }
 
-            document.getElementById('statTopRataSla').innerText = (sumSlaTotal / countMonths).toFixed(2) + '%';
-            document.getElementById('lblKeteranganBulanSla').innerText = `${namaBulanBase[0].substring(0,3)} - ${namaBulanBase[selectedMonthIndex].substring(0,3)} ${currentSelectedYear}`;
+      Promise.all(promises)
+        .then(() => showToast('Perubahan tersimpan & tersinkron ke sarpras.html!', 'success'))
+        .catch(err => showToast(`Gagal menyimpan: ${err.message}`, 'error'));
+    }
 
-            const arrSlaTotal = [], arrSlaTetap = [], arrSlaBergerak = [];
-            defaultSlaMonths.forEach(m => {
-                arrSlaTotal.push(parseFloat(m.sla_total) || 0);
-                arrSlaTetap.push(parseFloat(m.sla_tetap) || 0);
-                arrSlaBergerak.push(parseFloat(m.sla_bergerak) || 0);
-            });
+    // === CRUD ===
+    window.updateAssetCondition = function(idx, newVal) {
+      state.assets[idx].kondisi = newVal;
+      persistAssetsToFirebase();
+    };
 
-            if (chartSlaTrendInstance) {
-                chartSlaTrendInstance.updateSeries([
-                    { name: "SLA Total", data: arrSlaTotal },
-                    { name: "SLA Tetap", data: arrSlaTetap },
-                    { name: "SLA Bergerak", data: arrSlaBergerak }
-                ]);
-            }
-        }
+    window.openEditAsset = function(idx) {
+      const a = state.assets[idx];
+      document.getElementById('modalAssetTitle').textContent = 'Edit Aset Perangkat SMFR';
+      document.getElementById('assetEditIdx').value = idx;
+      document.getElementById('inpNamaBarang').value = a.namaBarang || '';
+      document.getElementById('inpMerk').value = a.merk || '';
+      document.getElementById('inpStasiun').value = a.namaStasiun || '';
+      document.getElementById('inpJenisStasiun').value = a.jenisStasiun || 'Transportable';
+      document.getElementById('inpJenis').value = a.jenisPerangkat || 'Utama';
+      document.getElementById('inpUpt').value = a.upt || 'BALAI MONITOR SFR DAN ID KELAS II PALANGKARAYA';
+      document.getElementById('inpKondisi').value = String(a.kondisi || 'BAIK').toUpperCase();
+      new bootstrap.Modal(document.getElementById('modalAsset')).show();
+    };
 
-        function lihatDetailSla() {
-            const blnNama = `${namaBulanBase[selectedMonthIndex]} ${currentSelectedYear}`;
-            const dataNow = defaultSlaMonths[selectedMonthIndex];
-            Swal.fire({
-                title: `Detail SLA - ${blnNama}`,
-                html: `<div class="text-start">
-                    <p><b>Total Aset Stasiun:</b> ${dataNow.total_aset}</p>
-                    <p><b>Perangkat Baik:</b> <span class="text-success fw-bold">${dataNow.baik}</span></p>
-                    <p><b>Perangkat Rusak:</b> <span class="text-danger fw-bold">${dataNow.rusak}</span></p>
-                    <hr>
-                    <p><b>SLA Total:</b> <span class="text-primary fw-bold">${dataNow.sla_total}</span></p>
-                    <p><b>SLA Tetap:</b> ${dataNow.sla_tetap}</p>
-                    <p><b>SLA Bergerak:</b> ${dataNow.sla_bergerak}</p>
-                </div>`,
-                icon: 'info'
-            });
-        }
-    </script>
+    window.deleteAsset = function(idx) {
+      if (!confirm(`Hapus aset "${state.assets[idx].namaBarang}"?`)) return;
+      state.assets.splice(idx, 1);
+      persistAssetsToFirebase();
+    };
+
+    // === EVENT LISTENERS ===
+    document.addEventListener('DOMContentLoaded', () => {
+      // Tab switching
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
+          document.querySelectorAll('.tab-pane-custom').forEach(p => p.classList.toggle('active', p.id === `tab-${target}`));
+        });
+      });
+
+      // Sidebar pin & mobile menu
+      document.getElementById('btnPinSidebar').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('pinned');
+        document.body.classList.toggle('sidebar-pinned');
+      });
+      const toggleMobile = () => document.getElementById('sidebar').classList.toggle('mobile-open');
+      document.getElementById('btnMobileMenu').addEventListener('click', toggleMobile);
+      document.getElementById('mbBtnMenu').addEventListener('click', toggleMobile);
+
+      // Filter Tahun & Bulan
+      document.getElementById('selectTahun').addEventListener('change', (e) => {
+        subscribeYear(e.target.value);
+      });
+      document.getElementById('selectBulan').addEventListener('change', (e) => {
+        state._manualMonth = true;
+        state.bulan = Number(e.target.value);
+        loadMonthSlices();
+        renderAll();
+      });
+
+      // Filter Tabel Aset
+      ['filterAssetSearch', 'filterAssetStasiun', 'filterAssetJenisStasiun', 'filterAssetJenis', 'filterAssetKondisi'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderAssetTable);
+        document.getElementById(id).addEventListener('change', renderAssetTable);
+      });
+
+      // Tambah / Edit Aset
+      document.getElementById('btnAddAsset').addEventListener('click', () => {
+        document.getElementById('modalAssetTitle').textContent = 'Tambah Aset Perangkat SMFR';
+        document.getElementById('assetEditIdx').value = '-1';
+        document.getElementById('formAsset').reset();
+        new bootstrap.Modal(document.getElementById('modalAsset')).show();
+      });
+
+      document.getElementById('formAsset').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idx = Number(document.getElementById('assetEditIdx').value);
+        const item = {
+          no: idx >= 0 ? state.assets[idx].no : state.assets.length + 1,
+          namaBarang: document.getElementById('inpNamaBarang').value.trim(),
+          merk: document.getElementById('inpMerk').value.trim(),
+          namaStasiun: document.getElementById('inpStasiun').value.trim(),
+          jenisStasiun: document.getElementById('inpJenisStasiun').value,
+          jenisPerangkat: document.getElementById('inpJenis').value,
+          upt: document.getElementById('inpUpt').value.trim(),
+          kondisi: document.getElementById('inpKondisi').value,
+          bulan: state.bulan,
+          tahun: state.tahun
+        };
+        if (idx >= 0) state.assets[idx] = item;
+        else state.assets.push(item);
+
+        bootstrap.Modal.getInstance(document.getElementById('modalAsset')).hide();
+        persistAssetsToFirebase();
+      });
+
+      // Export Excel
+      document.getElementById('btnExportActive').addEventListener('click', () => {
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.assets), 'ASET PERANGKAT');
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.stations), 'FUNGSI MONITORING');
+        XLSX.writeFile(wb, `Monitoring_SMFR_${MONTH_NAMES[state.bulan]}_${state.tahun}.xlsx`);
+      });
+
+      // Auth Modal
+      const modalAuth = new bootstrap.Modal(document.getElementById('modalAuth'));
+      document.getElementById('btnOpenAuth').addEventListener('click', () => modalAuth.show());
+
+      document.getElementById('formAuth').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let email = document.getElementById('authEmail').value.trim();
+        if (!email.includes('@')) email += '@balmon.com';
+        const pass = document.getElementById('authPass').value;
+        const msg = document.getElementById('authMessage');
+        msg.textContent = 'Memproses...';
+
+        auth.signInWithEmailAndPassword(email, pass)
+          .then(() => {
+            msg.textContent = '';
+            document.getElementById('formAuth').reset();
+            modalAuth.hide();
+            showToast('Login admin berhasil!', 'success');
+          })
+          .catch(err => {
+            msg.textContent = err.message;
+          });
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', () => {
+        auth.signOut().then(() => {
+          modalAuth.hide();
+          showToast('Logout berhasil.', 'info');
+        });
+      });
+
+      auth.onAuthStateChanged((user) => {
+        state.currentUser = user;
+        document.getElementById('btnLogout').style.display = user ? 'block' : 'none';
+        document.getElementById('btnLoginSubmit').style.display = user ? 'none' : 'block';
+        renderAssetTable();
+        updateAdminButtons();
+      });
+
+      // Mulai listener Firebase tahun default (2026)
+      subscribeYear(2026);
+    });
+  </script>
 </body>
 </html>
