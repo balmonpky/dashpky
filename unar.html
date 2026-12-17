@@ -198,6 +198,96 @@
             border-radius: 50%;
         }
 
+        /* KARTU KPI HEADER */
+        .kpi-header-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .kpi-ref-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.15rem 1.25rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(4, 15, 36, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 122px;
+        }
+        .kpi-ref-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(4, 15, 36, 0.48);
+        }
+        .kpi-ref-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 5px;
+            border-radius: 16px 0 0 16px;
+        }
+        .kpi-ref-card.kpi-blue::before { background: #2563eb; }
+        .kpi-ref-card.kpi-purple::before { background: #7c3aed; }
+        .kpi-ref-card.kpi-cyan::before { background: #06b6d4; }
+        .kpi-ref-card.kpi-orange::before { background: #f59e0b; }
+        .kpi-ref-card.kpi-gold::before { background: #d97706; }
+
+        .kpi-ref-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .kpi-ref-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #64748b;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+        .kpi-ref-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+        }
+        .kpi-ref-card.kpi-blue .kpi-ref-icon { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .kpi-ref-card.kpi-purple .kpi-ref-icon { background: linear-gradient(135deg, #9333ea, #6d28d9); }
+        .kpi-ref-card.kpi-cyan .kpi-ref-icon { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .kpi-ref-card.kpi-orange .kpi-ref-icon { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .kpi-ref-card.kpi-gold .kpi-ref-icon { background: linear-gradient(135deg, #eab308, #ca8a04); }
+
+        .kpi-ref-value {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-top: 0.25rem;
+        }
+        .kpi-ref-card.kpi-blue .kpi-ref-value { color: #2563eb; }
+        .kpi-ref-card.kpi-purple .kpi-ref-value { color: #7c3aed; }
+        .kpi-ref-card.kpi-cyan .kpi-ref-value { color: #06b6d4; }
+        .kpi-ref-card.kpi-orange .kpi-ref-value { color: #f59e0b; }
+        .kpi-ref-card.kpi-gold .kpi-ref-value { color: #1e293b; }
+
+        .kpi-ref-sub {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #475569;
+            margin-top: 0.2rem;
+        }
+
         /* DROPDOWN TAHUN STYLING */
         .btn-tahun-dropdown {
             background: rgba(255, 255, 255, 0.18);
@@ -232,7 +322,7 @@
             color: #ffffff;
         }
 
-        /* COMMAND CENTER DARK NAVY BENTO PANELS (SESUAI GAMBAR REFERENSI) */
+        /* COMMAND CENTER DARK NAVY BENTO PANELS */
         .cc-grid-wrapper {
             background: #081e40;
             border: 1px solid #1e4b8f;
@@ -264,6 +354,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         /* HERO KPI METRICS IN CENTER PANEL */
@@ -297,24 +389,12 @@
             gap: 2px;
         }
 
-        /* DOTS INDICATOR UNDER MAIN CHART */
-        .cc-dots {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            margin: 2px 0 12px 0;
-        }
-        .cc-dots span {
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: #335c99;
-        }
-        .cc-dots span.active {
+        /* LEGEND DOTS FOR HERO BAR CHART */
+        .hero-legend-dot {
             width: 8px;
             height: 8px;
-            background: #93c5fd;
+            border-radius: 50%;
+            display: inline-block;
         }
 
         /* TOP 5 RANKING STRIP (No.1 - No.5) */
@@ -322,7 +402,7 @@
             border-top: 1px solid rgba(56, 189, 248, 0.15);
             border-bottom: 1px solid rgba(56, 189, 248, 0.15);
             padding: 12px 6px;
-            margin-bottom: 10px;
+            margin: 10px 0 12px 0;
         }
         .top5-item .rank-no {
             font-size: 0.72rem;
@@ -340,24 +420,54 @@
             color: #93c5fd;
         }
 
-        /* GAUGE CAPTION STYLING */
-        .gauge-caption-blue {
-            font-size: 0.72rem;
-            color: #38bdf8;
-            line-height: 1.35;
-            font-weight: 500;
+        /* MODERN PROGRESS BAR CARDS */
+        .progress-metric-box {
+            background: rgba(7, 25, 54, 0.55);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 10px;
+            padding: 10px 12px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
         }
-        .gauge-caption-coral {
-            font-size: 0.72rem;
-            color: #fb7185;
-            line-height: 1.35;
-            font-weight: 500;
+        .progress-metric-box:hover {
+            border-color: rgba(56, 189, 248, 0.55);
+            transform: translateY(-2px);
         }
-        .gauge-caption-amber {
-            font-size: 0.72rem;
-            color: #fbbf24;
-            line-height: 1.35;
-            font-weight: 500;
+        .progress-metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 0.76rem;
+        }
+        .progress-track-modern {
+            width: 100%;
+            height: 10px;
+            background: rgba(15, 42, 86, 0.9);
+            border-radius: 999px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+        }
+        .progress-fill-modern {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .progress-fill-cyan {
+            background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+        .progress-fill-emerald {
+            background: linear-gradient(90deg, #059669 0%, #2dd4bf 100%);
+            box-shadow: 0 0 10px rgba(45, 212, 191, 0.5);
+        }
+        .progress-fill-coral {
+            background: linear-gradient(90deg, #e11d48 0%, #fb7185 100%);
+            box-shadow: 0 0 10px rgba(251, 113, 133, 0.45);
+        }
+        .progress-fill-amber {
+            background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%);
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
         }
 
         /* TOP-RIGHT LAST SESSION CARD */
@@ -442,9 +552,17 @@
             padding: 0.65rem 0.4rem;
         }
 
+        @media (max-width: 1200px) {
+            .kpi-header-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
         @media (max-width: 768px) {
             .main-wrapper { margin-left: 0; padding: 1.25rem 0.85rem; }
             .sidebar-autohide { display: none; }
+            .kpi-header-grid {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
         }
     </style>
 </head>
@@ -532,7 +650,7 @@
     <main class="main-wrapper">
         <div class="container-fluid">
             
-            <!-- HEADER BANNER DENGAN DROPDOWN TAHUN (DIPERTAHANKAN) -->
+            <!-- HEADER BANNER DENGAN DROPDOWN TAHUN -->
             <div class="header-banner mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
                 <div class="banner-bg-circle"></div>
                 <div style="z-index: 1;">
@@ -559,14 +677,71 @@
                 </div>
             </div>
 
-            <!-- DASHBOARD VISUALIZATION BENTO GRID (MENYERUPAI GAMBAR REFERENSI) -->
+            <!-- 5 KARTU RINGKASAN UTAMA (MAIN HEADER KPI CARDS) -->
+            <div class="kpi-header-grid mb-4">
+                <div class="kpi-ref-card kpi-blue">
+                    <div class="kpi-ref-top">
+                        <span class="kpi-ref-title">JUMLAH PENDAFTAR</span>
+                        <div class="kpi-ref-icon"><i class="bi bi-person-plus-fill"></i></div>
+                    </div>
+                    <div>
+                        <div class="kpi-ref-value" id="cardTotalPendaftar">0</div>
+                        <div class="kpi-ref-sub">Total Pendaftar UNAR</div>
+                    </div>
+                </div>
+
+                <div class="kpi-ref-card kpi-purple">
+                    <div class="kpi-ref-top">
+                        <span class="kpi-ref-title">JUMLAH PESERTA</span>
+                        <div class="kpi-ref-icon"><i class="bi bi-people-fill"></i></div>
+                    </div>
+                    <div>
+                        <div class="kpi-ref-value" id="cardTotalPeserta">0</div>
+                        <div class="kpi-ref-sub">Total Peserta Ujian</div>
+                    </div>
+                </div>
+
+                <div class="kpi-ref-card kpi-cyan">
+                    <div class="kpi-ref-top">
+                        <span class="kpi-ref-title">JUMLAH LULUS UJIAN</span>
+                        <div class="kpi-ref-icon"><i class="bi bi-patch-check-fill"></i></div>
+                    </div>
+                    <div>
+                        <div class="kpi-ref-value" id="cardTotalLulus">0</div>
+                        <div class="kpi-ref-sub">Peserta Dinyatakan Lulus</div>
+                    </div>
+                </div>
+
+                <div class="kpi-ref-card kpi-orange">
+                    <div class="kpi-ref-top">
+                        <span class="kpi-ref-title">JUMLAH TIDAK LULUS UJIAN</span>
+                        <div class="kpi-ref-icon"><i class="bi bi-x-circle-fill"></i></div>
+                    </div>
+                    <div>
+                        <div class="kpi-ref-value" id="cardTotalTidakLulus">0</div>
+                        <div class="kpi-ref-sub">Tidak Lulus Ujian CAT</div>
+                    </div>
+                </div>
+
+                <div class="kpi-ref-card kpi-gold">
+                    <div class="kpi-ref-top">
+                        <span class="kpi-ref-title">JUMLAH TIDAK LULUS ADMINISTRASI</span>
+                        <div class="kpi-ref-icon"><i class="bi bi-file-earmark-x-fill"></i></div>
+                    </div>
+                    <div>
+                        <div class="kpi-ref-value" id="cardTotalTidakLulusAdm">0</div>
+                        <div class="kpi-ref-sub">Gagal Verifikasi Berkas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD VISUALIZATION BENTO GRID -->
             <div class="cc-grid-wrapper mb-4">
                 <div class="row g-2 align-items-stretch">
                     
                     <!-- KOLOM KIRI (3/12): 3 PANEL GRAFIK -->
                     <div class="col-lg-3 d-flex flex-column gap-2">
                         
-                        <!-- PANEL 1: DISTRIBUSI TINGKAT UJIAN (RADIAL CONCENTRIC ARCS) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>Distribusi Tingkat UNAR</span>
@@ -595,7 +770,6 @@
                             </div>
                         </div>
 
-                        <!-- PANEL 2: SEBARAN KATEGORI & HASIL (RADAR CHART) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>Sebaran Kategori</span>
@@ -603,7 +777,6 @@
                             <div id="chartRadarKategori" style="min-height: 185px;"></div>
                         </div>
 
-                        <!-- PANEL 3: VOLUME PESERTA BULANAN (VERTICAL BAR CHART) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>Sampling Peserta Bulanan</span>
@@ -613,117 +786,118 @@
 
                     </div>
 
-                    <!-- KOLOM TENGAH (6/12): PANEL HERO DATA EXCHANGE / TREN UNAR -->
-                    <div class="col-lg-6 d-flex flex-column">
-                        <div class="cc-panel h-100 d-flex flex-column justify-content-between">
-                            
-                            <!-- HEADER & TOP DUAL METRICS -->
-                            <div>
-                                <div class="cc-panel-title mb-2">
-                                    <span>Rekapitulasi & Tren UNAR <span id="lblTahunChart" class="text-info">2026</span></span>
-                                    <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25" style="font-size: 0.68rem;">LIVE DATA</span>
-                                </div>
+                    <!-- KOLOM TENGAH (6/12): BAR CHART UTAMA + PROGRESS BAR + LINE CHART -->
+                    <div class="col-lg-6 d-flex flex-column gap-2">
+                        
+                        <!-- PANEL 1: BAR CHART UTAMA -->
+                        <div class="cc-panel">
+                            <div class="cc-panel-title mb-2">
+                                <span><i class="bi bi-bar-chart-fill text-info me-1"></i> Rekapitulasi & Tren UNAR <span id="lblTahunChart" class="text-info">2026</span></span>
+                                <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25" style="font-size: 0.68rem;">BAR CHART UTAMA</span>
+                            </div>
 
-                                <div class="row g-3 px-2 mb-1">
-                                    <div class="col-6">
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="hero-metric-val" id="lblTotalPendaftar">0</div>
-                                            <span class="pill-trend-up" id="badgeTrendPendaftar">100% ↑</span>
-                                        </div>
-                                        <div class="mt-1 d-flex align-items-center gap-2" style="font-size: 0.76rem; color: #2dd4bf;">
-                                            <span style="width: 7px; height: 7px; border-radius: 50%; background: #2dd4bf; display: inline-block;"></span>
-                                            <span>Total Pendaftar</span>
-                                        </div>
+                            <div class="row g-3 px-2 mb-1">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="hero-metric-val" id="lblTotalPendaftar">0</div>
+                                        <span class="pill-trend-up" id="badgeTrendPendaftar">100% ↑</span>
                                     </div>
-                                    <div class="col-6">
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="hero-metric-val" id="lblTotalPeserta">0</div>
-                                            <span class="pill-trend-coral" id="badgeTrendPeserta">0% ↑</span>
-                                        </div>
-                                        <div class="mt-1 d-flex align-items-center gap-2" style="font-size: 0.76rem; color: #fb7185;">
-                                            <span style="width: 7px; height: 7px; border-radius: 50%; background: #fb7185; display: inline-block;"></span>
-                                            <span>Peserta Ujian</span>
-                                        </div>
+                                    <div class="mt-1 d-flex align-items-center gap-2" style="font-size: 0.76rem; color: #38bdf8;">
+                                        <span class="hero-legend-dot" style="background: #38bdf8;"></span>
+                                        <span>Total Pendaftar</span>
                                     </div>
                                 </div>
-
-                                <!-- MAIN DUAL-WAVE SMOOTH AREA CHART -->
-                                <div id="chart3DUnarTrend" style="min-height: 205px;"></div>
-
-                                <!-- PAGINATION DOTS -->
-                                <div class="cc-dots">
-                                    <span class="active"></span>
-                                    <span></span>
-                                    <span></span>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="hero-metric-val" id="lblTotalPeserta">0</div>
+                                        <span class="pill-trend-coral" id="badgeTrendPeserta">0% ↑</span>
+                                    </div>
+                                    <div class="mt-1 d-flex align-items-center gap-2" style="font-size: 0.76rem; color: #fb923c;">
+                                        <span class="hero-legend-dot" style="background: #fb923c;"></span>
+                                        <span>Peserta Ujian</span>
+                                        <span class="ms-2 hero-legend-dot" style="background: #2dd4bf;"></span>
+                                        <span style="color: #2dd4bf;">Lulus</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            <!-- MIDDLE-BOTTOM: TOP 5 BULAN PESERTA TERBANYAK (No.1 - No.5) -->
+                            <!-- MAIN BAR CHART CONTAINER -->
+                            <div id="chartMainBarUnar" style="min-height: 230px;"></div>
+
+                            <!-- TOP 5 BULAN PESERTA TERBANYAK -->
                             <div class="top5-strip">
                                 <div class="row row-cols-5 g-2 text-center" id="containerTop5Bulan">
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.1</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">-</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.2</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">-</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.3</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">-</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.4</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">-</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.5</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">-</div>
-                                    </div>
+                                    <div class="col top5-item"><div class="rank-no">No.1</div><div class="rank-val">0</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.2</div><div class="rank-val">0</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.3</div><div class="rank-val">0</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.4</div><div class="rank-val">0</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.5</div><div class="rank-val">0</div><div class="rank-month">-</div></div>
                                 </div>
                             </div>
 
-                            <!-- BOTTOM: 3 CIRCULAR DONUT PROGRESS GAUGES -->
-                            <div class="row g-2 text-center pt-1">
-                                <!-- GAUGE 1: LULUS UJIAN -->
-                                <div class="col-4">
-                                    <div id="chartGaugeLulus" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-blue mt-1">
-                                        <div>Kelulusan Ujian UNAR</div>
-                                        <div><strong id="lblTotalLulus">0</strong> Peserta Lulus</div>
+                            <!-- PROGRESS BAR CAPAIAN & KELULUSAN -->
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="progress-metric-box">
+                                        <div class="progress-metric-header">
+                                            <span class="text-light fw-semibold"><i class="bi bi-check2-circle text-info me-1"></i>Kelulusan Ujian</span>
+                                            <span class="fw-bold text-info"><span id="lblPctLulusBar">0%</span> (<span id="lblTotalLulus">0</span>)</span>
+                                        </div>
+                                        <div class="progress-track-modern">
+                                            <div class="progress-fill-modern progress-fill-emerald" id="barProgressLulus" style="width: 0%;"></div>
+                                        </div>
                                     </div>
                                 </div>
-                                <!-- GAUGE 2: TIDAK LULUS -->
-                                <div class="col-4">
-                                    <div id="chartGaugeTidakLulus" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-coral mt-1">
-                                        <div>Peserta Tidak Lulus</div>
-                                        <div><strong id="lblTotalTidakLulus">0</strong> Peserta</div>
+                                <div class="col-md-6">
+                                    <div class="progress-metric-box">
+                                        <div class="progress-metric-header">
+                                            <span class="text-light fw-semibold"><i class="bi bi-person-check text-primary me-1"></i>Partisipasi Pendaftar</span>
+                                            <span class="fw-bold" style="color: #38bdf8;"><span id="lblPctPartisipasiBar">0%</span> (<span id="lblPartisipasiCount">0</span>)</span>
+                                        </div>
+                                        <div class="progress-track-modern">
+                                            <div class="progress-fill-modern progress-fill-cyan" id="barProgressPartisipasi" style="width: 0%;"></div>
+                                        </div>
                                     </div>
                                 </div>
-                                <!-- GAUGE 3: TIDAK LULUS ADM -->
-                                <div class="col-4">
-                                    <div id="chartGaugeTidakLulusAdm" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-amber mt-1">
-                                        <div>Tidak Lulus Administrasi</div>
-                                        <div><strong id="lblTotalTidakLulusAdm">0</strong> Pendaftar</div>
+                                <div class="col-md-6">
+                                    <div class="progress-metric-box">
+                                        <div class="progress-metric-header">
+                                            <span class="text-light fw-semibold"><i class="bi bi-x-circle text-danger me-1"></i>Tidak Lulus Ujian</span>
+                                            <span class="fw-bold" style="color: #fb7185;"><span id="lblPctTidakLulusBar">0%</span> (<span id="lblTotalTidakLulus">0</span>)</span>
+                                        </div>
+                                        <div class="progress-track-modern">
+                                            <div class="progress-fill-modern progress-fill-coral" id="barProgressTidakLulus" style="width: 0%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="progress-metric-box">
+                                        <div class="progress-metric-header">
+                                            <span class="text-light fw-semibold"><i class="bi bi-file-earmark-x text-warning me-1"></i>Tidak Lulus Adm</span>
+                                            <span class="fw-bold text-warning"><span id="lblPctTidakLulusAdmBar">0%</span> (<span id="lblTotalTidakLulusAdm">0</span>)</span>
+                                        </div>
+                                        <div class="progress-track-modern">
+                                            <div class="progress-fill-modern progress-fill-amber" id="barProgressTidakLulusAdm" style="width: 0%;"></div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-
                         </div>
+
+                        <!-- PANEL 2: LINE CHART TREN BULANAN -->
+                        <div class="cc-panel flex-fill">
+                            <div class="cc-panel-title mb-1">
+                                <span><i class="bi bi-graph-up-arrow text-info me-1"></i> Tren Garis Bulanan (Line Chart)</span>
+                                <span class="text-info fw-semibold" style="font-size: 0.7rem;">Pendaftar • Peserta • Lulus</span>
+                            </div>
+                            <div id="chartLineTrendUnar" style="min-height: 165px;"></div>
+                        </div>
+
                     </div>
 
                     <!-- KOLOM KANAN (3/12): 3 PANEL RINGKASAN -->
                     <div class="col-lg-3 d-flex flex-column gap-2">
                         
-                        <!-- PANEL 5: PELAKSANAAN TERAKHIR (LAST SESSION) -->
                         <div class="cc-panel">
                             <div class="cc-panel-title mb-1">
                                 <span>Terakhir</span>
@@ -740,7 +914,6 @@
                             </div>
                         </div>
 
-                        <!-- PANEL 6: STATUS KELULUSAN (DONUT RING) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>Status Kelulusan</span>
@@ -748,7 +921,6 @@
                             <div id="chartDonutStatus" style="min-height: 175px;"></div>
                         </div>
 
-                        <!-- PANEL 7: PERINGKAT TINGKAT AMATIR (HORIZONTAL RANK BARS) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title mb-2">
                                 <span>Peringkat Tingkat</span>
@@ -800,7 +972,7 @@
                 </div>
             </div>
 
-            <!-- TABEL RINCIAN UNAR (DIPERTAHANKAN) -->
+            <!-- TABEL RINCIAN UNAR -->
             <div class="table-card-wrapper p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold text-dark m-0"><i class="bi bi-table me-2 text-primary"></i>Tabel Pelaksanaan UNAR Per Bulan (<span id="lblTahunTabel">2026</span>)</h5>
@@ -856,11 +1028,10 @@
         }
         const database = firebase.database();
 
-        const bulanList = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
         const namaBulanFull = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        const namaBulanShort = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
         let currentSelectedYear = 2026;
         let activeFirebaseRef = null;
-
         let unarMonths = [];
 
         function getDefaultMonthsForYear(tahun) {
@@ -895,112 +1066,122 @@
             }));
         }
 
-        let chart3DUnarInstance = null;
+        let chartMainBarInstance = null;
+        let chartLineTrendInstance = null;
         let chartRadialTingkatInstance = null;
         let chartRadarKategoriInstance = null;
         let chartBarSamplingInstance = null;
-        let chartGaugeLulusInstance = null;
-        let chartGaugeTidakLulusInstance = null;
-        let chartGaugeTidakLulusAdmInstance = null;
         let chartDonutStatusInstance = null;
 
         document.addEventListener('DOMContentLoaded', () => {
             unarMonths = getDefaultMonthsForYear(currentSelectedYear);
-            init3DChart();
+            initMainCharts();
             initSecondaryCharts();
             loadUnarDataRealtime(currentSelectedYear);
         });
 
-        function init3DChart() {
-            const options = {
+        function initMainCharts() {
+            // BAR CHART UTAMA
+            chartMainBarInstance = new ApexCharts(document.getElementById('chartMainBarUnar'), {
                 series: [
-                    { name: "Pendaftar", data: [] },
-                    { name: "Peserta Ujian", data: [] }
+                    { name: "Total Pendaftar", data: [] },
+                    { name: "Peserta Ujian", data: [] },
+                    { name: "Lulus Ujian", data: [] }
                 ],
                 chart: {
-                    height: 205,
-                    type: 'area',
+                    height: 230,
+                    type: 'bar',
                     toolbar: { show: false },
                     background: 'transparent',
-                    dropShadow: { enabled: true, color: '#020617', top: 8, left: 0, blur: 6, opacity: 0.35 }
+                    animations: { enabled: true, easing: 'easeinout', speed: 550 }
                 },
-                colors: ['#1d9bf0', '#f97316'],
-                stroke: { curve: 'smooth', width: 3 },
+                colors: ['#38bdf8', '#fb923c', '#2dd4bf'],
+                plotOptions: {
+                    bar: {
+                        horizontal: false,
+                        columnWidth: '64%',
+                        borderRadius: 5,
+                        borderRadiusApplication: 'end'
+                    }
+                },
                 fill: {
                     type: 'gradient',
                     gradient: {
-                        shadeIntensity: 1,
-                        opacityFrom: 0.45,
-                        opacityTo: 0.05,
-                        stops: [0, 95, 100]
+                        shade: 'dark',
+                        type: 'vertical',
+                        shadeIntensity: 0.25,
+                        opacityFrom: 0.95,
+                        opacityTo: 0.65,
+                        stops: [0, 100]
                     }
                 },
+                stroke: { show: true, width: 2, colors: ['transparent'] },
+                dataLabels: { enabled: false },
                 xaxis: {
-                    categories: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
-                    labels: { style: { colors: '#7dd3fc', fontSize: '11px' } },
+                    categories: namaBulanShort,
+                    labels: { style: { colors: '#7dd3fc', fontSize: '10.5px', fontWeight: 600 } },
                     axisBorder: { show: false },
                     axisTicks: { show: false }
                 },
                 yaxis: {
-                    labels: { style: { colors: '#7dd3fc', fontSize: '11px' } }
+                    labels: { style: { colors: '#7dd3fc', fontSize: '10.5px' } }
                 },
-                grid: { borderColor: 'rgba(56, 189, 248, 0.14)', strokeDashArray: 0 },
-                dataLabels: { enabled: false },
-                tooltip: { theme: 'dark' },
-                legend: { show: false }
-            };
+                grid: { borderColor: 'rgba(56, 189, 248, 0.14)', strokeDashArray: 3 },
+                legend: { show: false },
+                tooltip: { theme: 'dark', shared: true, intersect: false }
+            });
+            chartMainBarInstance.render();
 
-            chart3DUnarInstance = new ApexCharts(document.getElementById('chart3DUnarTrend'), options);
-            chart3DUnarInstance.render();
-        }
-
-        function createGaugeOptions(colorHex, labelText) {
-            return {
-                series: [0],
+            // LINE CHART PENDUKUNG
+            chartLineTrendInstance = new ApexCharts(document.getElementById('chartLineTrendUnar'), {
+                series: [
+                    { name: "Total Pendaftar", data: [] },
+                    { name: "Peserta Ujian", data: [] },
+                    { name: "Lulus Ujian", data: [] }
+                ],
                 chart: {
-                    height: 130,
-                    type: 'radialBar',
-                    sparkline: { enabled: true }
+                    height: 165,
+                    type: 'line',
+                    toolbar: { show: false },
+                    background: 'transparent',
+                    animations: { enabled: true, easing: 'easeinout', speed: 550 }
                 },
-                colors: [colorHex],
-                plotOptions: {
-                    radialBar: {
-                        startAngle: -135,
-                        endAngle: 225,
-                        hollow: {
-                            size: '66%',
-                            background: 'transparent'
-                        },
-                        track: {
-                            background: '#15386e',
-                            strokeWidth: '100%'
-                        },
-                        dataLabels: {
-                            name: {
-                                show: true,
-                                offsetY: 16,
-                                color: '#e2e8f0',
-                                fontSize: '10px',
-                                fontWeight: 500
-                            },
-                            value: {
-                                show: true,
-                                offsetY: -8,
-                                color: colorHex,
-                                fontSize: '20px',
-                                fontWeight: 800,
-                                formatter: function(val) { return Math.round(val) + '%'; }
-                            }
-                        }
-                    }
+                colors: ['#38bdf8', '#fb923c', '#2dd4bf'],
+                stroke: {
+                    curve: 'smooth',
+                    width: [2.5, 2.5, 2.5],
+                    dashArray: [0, 0, 4]
                 },
-                stroke: { lineCap: 'round' },
-                labels: [labelText]
-            };
+                markers: {
+                    size: 3.5,
+                    strokeWidth: 0,
+                    hover: { size: 6 }
+                },
+                dataLabels: { enabled: false },
+                xaxis: {
+                    categories: namaBulanShort,
+                    labels: { style: { colors: '#93c5fd', fontSize: '10px' } },
+                    axisBorder: { show: false },
+                    axisTicks: { show: false }
+                },
+                yaxis: {
+                    labels: { style: { colors: '#93c5fd', fontSize: '10px' } }
+                },
+                grid: { borderColor: 'rgba(56, 189, 248, 0.12)', strokeDashArray: 3 },
+                legend: {
+                    show: true,
+                    position: 'top',
+                    horizontalAlign: 'right',
+                    fontSize: '10px',
+                    labels: { colors: '#cbd5e1' },
+                    markers: { width: 8, height: 8 }
+                },
+                tooltip: { theme: 'dark', shared: true, intersect: false }
+            });
+            chartLineTrendInstance.render();
         }
 
         function initSecondaryCharts() {
-            // 1. Radial Bar Concentric (Top-Left)
             chartRadialTingkatInstance = new ApexCharts(document.getElementById('chartRadialTingkat'), {
                 series: [0, 0, 0],
                 chart: { height: 155, type: 'radialBar', sparkline: { enabled: true } },
@@ -1017,7 +1198,6 @@
             });
             chartRadialTingkatInstance.render();
 
-            // 2. Radar Chart (Middle-Left)
             chartRadarKategoriInstance = new ApexCharts(document.getElementById('chartRadarKategori'), {
                 series: [
                     { name: 'Peserta', data: [0, 0, 0, 0, 0] },
@@ -1046,7 +1226,6 @@
             });
             chartRadarKategoriInstance.render();
 
-            // 3. Sampling Bar Chart (Bottom-Left)
             chartBarSamplingInstance = new ApexCharts(document.getElementById('chartBarSampling'), {
                 series: [{ name: 'Peserta', data: [] }],
                 chart: { height: 135, type: 'bar', toolbar: { show: false } },
@@ -1069,28 +1248,13 @@
             });
             chartBarSamplingInstance.render();
 
-            // 4. Three Gauges (Center Bottom)
-            chartGaugeLulusInstance = new ApexCharts(document.getElementById('chartGaugeLulus'), createGaugeOptions('#1d9bf0', 'Lulus'));
-            chartGaugeLulusInstance.render();
-
-            chartGaugeTidakLulusInstance = new ApexCharts(document.getElementById('chartGaugeTidakLulus'), createGaugeOptions('#fb7185', 'Tidak Lulus'));
-            chartGaugeTidakLulusInstance.render();
-
-            chartGaugeTidakLulusAdmInstance = new ApexCharts(document.getElementById('chartGaugeTidakLulusAdm'), createGaugeOptions('#fbbf24', 'Tdk Lulus Adm'));
-            chartGaugeTidakLulusAdmInstance.render();
-
-            // 5. Donut Status (Middle-Right)
             chartDonutStatusInstance = new ApexCharts(document.getElementById('chartDonutStatus'), {
                 series: [0, 0, 0],
                 chart: { height: 175, type: 'donut' },
                 labels: ['Lulus', 'Tidak Lulus', 'Tdk Lulus Adm'],
                 colors: ['#1d9bf0', '#2dd4bf', '#6366f1'],
                 stroke: { width: 0 },
-                plotOptions: {
-                    pie: {
-                        donut: { size: '62%' }
-                    }
-                },
+                plotOptions: { pie: { donut: { size: '62%' } } },
                 dataLabels: { enabled: false },
                 legend: {
                     position: 'bottom',
@@ -1133,14 +1297,12 @@
             if (evt) evt.preventDefault();
             currentSelectedYear = tahun;
 
-            // Update Teks Label di Seluruh Elemen Dasbor
             document.getElementById('lblTahunHeader').textContent = tahun;
             document.getElementById('lblTahunSelected').textContent = tahun;
             document.getElementById('lblTahunChart').textContent = tahun;
             document.getElementById('lblTahunTabel').textContent = tahun;
             document.getElementById('badgeTahunTabel').textContent = "Tahun " + tahun;
 
-            // Update Class Active pada Menu Dropdown
             document.querySelectorAll('.dropdown-menu-tahun .dropdown-item').forEach(item => {
                 item.classList.remove('active');
             });
@@ -1148,7 +1310,6 @@
                 element.classList.add('active');
             }
 
-            // Muat data dari Firebase sesuai tahun
             loadUnarDataRealtime(tahun);
         }
 
@@ -1205,12 +1366,7 @@
                     lastCompletedMonth = { ...m, peserta, idx: idx + 1 };
                 }
 
-                monthlySummary.push({
-                    bulan: m.bulan,
-                    peserta: peserta,
-                    pendaftar: pendaftar
-                });
-
+                monthlySummary.push({ bulan: m.bulan, peserta, pendaftar });
                 arrPendaftar.push(pendaftar);
                 arrPeserta.push(peserta);
                 arrLulus.push(lulusBulanIni);
@@ -1239,14 +1395,22 @@
                 `;
             });
 
-            // Update Nilai Utama
+            // Update 5 Kartu KPI Header
+            document.getElementById('cardTotalPendaftar').textContent = totalPendaftar;
+            document.getElementById('cardTotalPeserta').textContent = totalPeserta;
+            document.getElementById('cardTotalLulus').textContent = totalLulus;
+            document.getElementById('cardTotalTidakLulus').textContent = totalTidakLulus;
+            document.getElementById('cardTotalTidakLulusAdm').textContent = totalTidakLulusAdm;
+
+            // Update Nilai Utama di Bento Grid
             document.getElementById('lblTotalPendaftar').textContent = totalPendaftar;
             document.getElementById('lblTotalPeserta').textContent = totalPeserta;
             document.getElementById('lblTotalLulus').textContent = totalLulus;
+            document.getElementById('lblPartisipasiCount').textContent = totalPeserta;
             document.getElementById('lblTotalTidakLulus').textContent = totalTidakLulus;
             document.getElementById('lblTotalTidakLulusAdm').textContent = totalTidakLulusAdm;
 
-            // Update Pill Badges di Hero Panel
+            // Persentase untuk Badge & Progress Bar
             const pctPeserta = totalPendaftar > 0 ? Math.round((totalPeserta / totalPendaftar) * 100) : 0;
             const pctLulus = totalPeserta > 0 ? Math.round((totalLulus / totalPeserta) * 100) : 0;
             const pctTidakLulus = totalPeserta > 0 ? Math.round((totalTidakLulus / totalPeserta) * 100) : 0;
@@ -1255,7 +1419,20 @@
             document.getElementById('badgeTrendPendaftar').textContent = `${pctPeserta}% ↑`;
             document.getElementById('badgeTrendPeserta').textContent = `${pctLulus}% ↑`;
 
-            // Update Top 5 Ranking Strip (No.1 - No.5)
+            // Update Modern Progress Bars
+            document.getElementById('lblPctLulusBar').textContent = `${pctLulus}%`;
+            document.getElementById('barProgressLulus').style.width = `${pctLulus}%`;
+
+            document.getElementById('lblPctPartisipasiBar').textContent = `${pctPeserta}%`;
+            document.getElementById('barProgressPartisipasi').style.width = `${pctPeserta}%`;
+
+            document.getElementById('lblPctTidakLulusBar').textContent = `${pctTidakLulus}%`;
+            document.getElementById('barProgressTidakLulus').style.width = `${pctTidakLulus}%`;
+
+            document.getElementById('lblPctTidakLulusAdmBar').textContent = `${pctTidakLulusAdm}%`;
+            document.getElementById('barProgressTidakLulusAdm').style.width = `${pctTidakLulusAdm}%`;
+
+            // Update Top 5 Ranking Strip
             const sortedMonths = [...monthlySummary].sort((a, b) => b.peserta - a.peserta).slice(0, 5);
             const top5Container = document.getElementById('containerTop5Bulan');
             if (top5Container) {
@@ -1268,7 +1445,7 @@
                 `).join('');
             }
 
-            // Update Radial Arcs & Legend (Top-Left)
+            // Update Radial Arcs & Legend
             const pctSiaga = totalPeserta > 0 ? Math.round((totalSiaga / totalPeserta) * 100) : 0;
             const pctPenggalang = totalPeserta > 0 ? Math.round((totalPenggalang / totalPeserta) * 100) : 0;
             const pctPenegak = totalPeserta > 0 ? Math.round((totalPenegak / totalPeserta) * 100) : 0;
@@ -1281,7 +1458,7 @@
                 chartRadialTingkatInstance.updateSeries([pctSiaga, pctPenggalang, pctPenegak]);
             }
 
-            // Update Radar Chart (Middle-Left)
+            // Update Radar Chart
             if (chartRadarKategoriInstance) {
                 chartRadarKategoriInstance.updateSeries([
                     { name: 'Peserta', data: [totalSiaga, totalPenggalang, totalPenegak, totalReguler, totalNonReguler] },
@@ -1295,25 +1472,28 @@
                 ]);
             }
 
-            // Update Sampling Bar Chart (Bottom-Left: Jan - Jul)
+            // Update Sampling Bar Chart
             if (chartBarSamplingInstance) {
-                chartBarSamplingInstance.updateSeries([
-                    { name: 'Peserta', data: arrPeserta.slice(0, 7) }
+                chartBarSamplingInstance.updateSeries([{ name: 'Peserta', data: arrPeserta.slice(0, 7) }]);
+            }
+
+            // Update Main Bar Chart
+            if (chartMainBarInstance) {
+                chartMainBarInstance.updateSeries([
+                    { name: "Total Pendaftar", data: arrPendaftar },
+                    { name: "Peserta Ujian", data: arrPeserta },
+                    { name: "Lulus Ujian", data: arrLulus }
                 ]);
             }
 
-            // Update Main Wave Chart (Center)
-            if (chart3DUnarInstance) {
-                chart3DUnarInstance.updateSeries([
-                    { name: "Pendaftar", data: arrPendaftar },
-                    { name: "Peserta Ujian", data: arrPeserta }
+            // Update Line Chart
+            if (chartLineTrendInstance) {
+                chartLineTrendInstance.updateSeries([
+                    { name: "Total Pendaftar", data: arrPendaftar },
+                    { name: "Peserta Ujian", data: arrPeserta },
+                    { name: "Lulus Ujian", data: arrLulus }
                 ]);
             }
-
-            // Update Three Bottom Gauges (Center Bottom)
-            if (chartGaugeLulusInstance) chartGaugeLulusInstance.updateSeries([pctLulus]);
-            if (chartGaugeTidakLulusInstance) chartGaugeTidakLulusInstance.updateSeries([pctTidakLulus]);
-            if (chartGaugeTidakLulusAdmInstance) chartGaugeTidakLulusAdmInstance.updateSeries([pctTidakLulusAdm]);
 
             // Update Top-Right Last Session Card
             const activeSession = lastCompletedMonth || unarMonths[0];
@@ -1326,7 +1506,7 @@
                 document.getElementById('lblLastStatus').textContent = `Status: ${activeSession.status || 'Selesai'}`;
             }
 
-            // Update Middle-Right Donut Status
+            // Update Donut Status
             if (chartDonutStatusInstance) {
                 chartDonutStatusInstance.updateSeries([totalLulus, totalTidakLulus, totalTidakLulusAdm]);
             }
