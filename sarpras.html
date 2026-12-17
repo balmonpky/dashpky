@@ -239,21 +239,26 @@
             height: 100%;
             display: flex;
             flex-direction: column;
+            transition: box-shadow 0.2s ease;
+        }
+        .chart-card-enterprise:hover {
+            box-shadow: 0 8px 24px rgba(15, 76, 129, 0.07);
         }
         .chart-card-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1rem;
-            padding-bottom: 0.6rem;
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.65rem;
             border-bottom: 1px solid #f1f5f9;
+            gap: 8px;
         }
         .chart-card-title {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 800;
             color: var(--text-dark);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -268,6 +273,28 @@
             padding: 0.75rem;
             border: 1px solid #e2e8f0;
             margin-bottom: 1rem;
+        }
+
+        /* QUICK STAT SUB-CARD ROW 2 */
+        .summary-tile {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+        }
+        .summary-tile-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
         }
 
         .footer-custom {
@@ -418,11 +445,14 @@
                 </div>
 
                 <div class="col-6 col-md-4 col-lg-2">
-                    <div class="kpi-strip-card">
-                        <span class="kpi-strip-title">LAYANAN SOR</span>
-                        <div class="kpi-strip-value text-info" id="val_capaian_1">95.0%</div>
-                        <div class="kpi-strip-sub text-success" id="status_1">
-                            <i class="bi bi-arrow-up-right"></i> Target: <span id="val_target_1">90%</span>
+                    <div class="kpi-strip-card" id="card_sor_kpi" title="Gabungan: UNAR (Target 6), Bimtek SRC (Target 1), Bimtek IKRAN (Target 1), ISR MOTS (Target 4)">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="kpi-strip-title">LAYANAN SOR</span>
+                            <i class="bi bi-info-circle text-muted" style="font-size: 0.72rem;"></i>
+                        </div>
+                        <div class="kpi-strip-value text-info" id="val_capaian_1">0%</div>
+                        <div class="kpi-strip-sub text-muted" id="status_1" style="flex-wrap: wrap; line-height: 1.25;">
+                            <i class="bi bi-layers"></i> <span id="val_sor_detail">0/12 Kegiatan &amp; ISR</span>
                         </div>
                     </div>
                 </div>
@@ -520,56 +550,86 @@
                 </div>
             </div>
 
-            <!-- MAIN GRID ROW 2 -->
+            <!-- MAIN GRID ROW 2 (DIPERBAIKI: 4 KARTU SIMETRIS & PRESISI) -->
             <div class="row g-3 mb-4">
                 <!-- CHART 4: GAUGE IKM & IIPP -->
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-xl-3">
                     <div class="chart-card-enterprise">
                         <div class="chart-card-header">
                             <div class="chart-card-title">
                                 <i class="bi bi-speedometer2"></i>
                                 <span>IKM &amp; IIPP SATISFACTION</span>
                             </div>
+                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill" id="lblBadgeIippMini">IIPP 9.79</span>
                         </div>
-                        <div id="chartGaugeSatisfaction" style="min-height: 240px;"></div>
-                        <div class="text-center mt-auto">
-                            <span class="fw-bold text-dark fs-5" id="lblIkmScoreLarge">3.94 / 4.00</span>
-                            <small class="d-block text-muted" style="font-size:0.75rem;">Sangat Baik (Mutu Layanan A)</small>
+                        <div id="chartGaugeSatisfaction" style="min-height: 220px; display: flex; align-items: center; justify-content: center;"></div>
+                        <div class="text-center mt-auto pt-2 border-top border-light">
+                            <div class="fw-extrabold text-dark fs-5 lh-1 mb-1" id="lblIkmScoreLarge">3.94 / 4.00</div>
+                            <small class="text-success fw-semibold" id="lblIkmMutuDesc" style="font-size:0.75rem;">
+                                <i class="bi bi-patch-check-fill me-1"></i>Sangat Baik (Mutu Layanan A)
+                            </small>
                         </div>
                     </div>
                 </div>
 
-                <!-- STAT BOX 5: QUICK METRIC DISPLAY -->
-                <div class="col-md-6 col-lg-2">
-                    <div class="chart-card-enterprise justify-content-center text-center p-3">
-                        <span class="text-muted fw-bold mb-1" style="font-size: 0.72rem; letter-spacing:0.5px;">TOTAL REALISASI ANGGARAN</span>
-                        <h3 class="fw-extrabold text-primary mb-2" id="lblTotalRealisasiAnggaran">Rp 646,5 Juta</h3>
-                        <small class="badge bg-success-subtle text-success border border-success-subtle mb-3" id="lblSubBadgeRealisasi">79.8% dari Pagu Rp 810 Juta</small>
-                        
-                        <hr class="my-2 opacity-25">
+                <!-- STAT BOX 5: RINGKASAN ANGGARAN & UNAR -->
+                <div class="col-md-6 col-xl-3">
+                    <div class="chart-card-enterprise gap-3">
+                        <div class="chart-card-header mb-0">
+                            <div class="chart-card-title">
+                                <i class="bi bi-clipboard2-data-fill"></i>
+                                <span>RINGKASAN CAPAIAN</span>
+                            </div>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">Ringkas</span>
+                        </div>
 
-                        <span class="text-muted fw-bold mb-1" style="font-size: 0.72rem; letter-spacing:0.5px;">TOTAL PESERTA UNAR</span>
-                        <h4 class="fw-bold text-dark mb-0" id="lblTotalPesertaUnar">112 Peserta</h4>
-                        <small class="text-muted" style="font-size:0.75rem;">12 Sesi CAT</small>
+                        <div class="summary-tile">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <div class="summary-tile-icon bg-primary-subtle text-primary">
+                                    <i class="bi bi-wallet2"></i>
+                                </div>
+                                <div>
+                                    <span class="text-muted fw-bold d-block" style="font-size: 0.68rem; letter-spacing:0.5px;">TOTAL REALISASI ANGGARAN</span>
+                                    <h4 class="fw-extrabold text-primary mb-0 lh-sm" id="lblTotalRealisasiAnggaran">Rp 646,5 Juta</h4>
+                                </div>
+                            </div>
+                            <div class="progress mb-2" style="height: 8px; border-radius: 99px; background-color: #e2e8f0;">
+                                <div id="barTotalRealisasiAnggaran" class="progress-bar bg-success" role="progressbar" style="width: 79.8%; border-radius: 99px;"></div>
+                            </div>
+                            <small class="text-success fw-semibold" id="lblSubBadgeRealisasi" style="font-size: 0.72rem;">79.8% dari Pagu Rp 810 Juta</small>
+                        </div>
+
+                        <div class="summary-tile">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="summary-tile-icon bg-warning-subtle text-warning-emphasis">
+                                    <i class="bi bi-person-vcard-fill"></i>
+                                </div>
+                                <div>
+                                    <span class="text-muted fw-bold d-block" style="font-size: 0.68rem; letter-spacing:0.5px;">TOTAL PESERTA UNAR</span>
+                                    <h4 class="fw-extrabold text-dark mb-0 lh-sm" id="lblTotalPesertaUnar">112 Peserta</h4>
+                                    <small class="text-muted fw-medium" id="lblTotalSesiUnar" style="font-size:0.72rem;">0 Sesi Aktif s.d. Bulan Berjalan</small>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- CHART 6: ALOKASI PAGU ANGGARAN -->
-                <div class="col-md-6 col-lg-4">
+                <div class="col-md-6 col-xl-3">
                     <div class="chart-card-enterprise">
                         <div class="chart-card-header">
                             <div class="chart-card-title">
                                 <i class="bi bi-pie-chart"></i>
-                                <span>ALOKASI PAGU ANGGARAN 5 PROGRAM</span>
+                                <span>ALOKASI PAGU 5 PROGRAM</span>
                             </div>
                             <span class="badge bg-secondary-subtle text-secondary border rounded-pill">Pagu Rp</span>
                         </div>
-                        <div id="chartDonutBudget" style="min-height: 260px; flex-grow:1;"></div>
+                        <div id="chartDonutBudget" style="min-height: 260px; flex-grow:1; display:flex; align-items:center; justify-content:center;"></div>
                     </div>
                 </div>
 
                 <!-- CHART 7: TREN PESERTA UNAR -->
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-xl-3">
                     <div class="chart-card-enterprise">
                         <div class="chart-card-header">
                             <div class="chart-card-title">
@@ -779,6 +839,15 @@
         const bulanListEng = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
         const programIds = ["unar", "bhp", "transportable", "bimtek", "maritim"];
 
+        // Target Gabungan Layanan SOR
+        const SOR_TARGETS = {
+            unar: 6,      // Pelaksanaan Kegiatan UNAR (Target: 6 kali kegiatan)
+            src: 1,       // Pelaksanaan Bimtek SRC (Target: 1 kali kegiatan)
+            ikran: 1,     // Pelaksanaan Bimtek IKRAN (Target: 1 kali kegiatan)
+            isrMots: 4    // ISR dari menu MOTS (Target: 4 ISR)
+        };
+        const SOR_TOTAL_TARGET = SOR_TARGETS.unar + SOR_TARGETS.src + SOR_TARGETS.ikran + SOR_TARGETS.isrMots; // 12
+
         // 5 Subkomponen Realisasi Anggaran yang diambil dari Master Excel
         const ANGGARAN_TARGET_RULES = [
             {
@@ -971,7 +1040,6 @@
             return patterns.findIndex(re => re.test(s));
         }
 
-        // Helper khusus membaca nomor bulan 1..12 (mendukung angka 1-12 atau teks nama bulan)
         function parseMonthNumber(val) {
             if (val === null || val === undefined || val === '') return null;
             if (typeof val === 'number' && isFinite(val)) {
@@ -1010,6 +1078,86 @@
         function sheetToMatrix(workbook, sheetName) {
             if (!sheetName || !workbook.Sheets[sheetName]) return [];
             return XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { header: 1, raw: true, defval: '' });
+        }
+
+        // ==================== HITUNG NILAI GABUNGAN LAYANAN SOR ====================
+        function hitungLayananSOR(data) {
+            if (!data) {
+                return { unar: 0, src: 0, ikran: 0, isrMots: 0, total: 0, target: SOR_TOTAL_TARGET, persen: 0 };
+            }
+
+            // 1. Jumlah capaian Pelaksanaan Kegiatan UNAR s.d. bulan berjalan (Target: 6)
+            let unarKegiatan = 0;
+            if (data.unar_detail && Array.isArray(data.unar_detail.months)) {
+                data.unar_detail.months.forEach(m => {
+                    if (!m) return;
+                    const pendaftar = parseInt(m.pendaftar, 10) || 0;
+                    const peserta = parseInt(m.peserta, 10) || ((parseInt(m.siaga, 10) || 0) + (parseInt(m.penggalang, 10) || 0) + (parseInt(m.penegak, 10) || 0));
+                    if (m.status === 'Selesai' || pendaftar > 0 || peserta > 0) {
+                        unarKegiatan++;
+                    }
+                });
+            }
+
+            const mots = data.mots_detail || {};
+
+            // 2 & 3. Jumlah capaian Pelaksanaan Bimtek SRC (Target: 1) & IKRAN (Target: 1)
+            let srcKegiatan = 0;
+            let ikranKegiatan = 0;
+
+            if (mots.bimtek_src !== undefined && mots.bimtek_src !== null && mots.bimtek_src !== '') {
+                srcKegiatan = Math.round(toNumber(mots.bimtek_src, 0));
+            } else if (mots.capaian_src !== undefined && mots.capaian_src !== null && mots.capaian_src !== '') {
+                srcKegiatan = Math.round(toNumber(mots.capaian_src, 0));
+            }
+
+            if (mots.bimtek_ikran !== undefined && mots.bimtek_ikran !== null && mots.bimtek_ikran !== '') {
+                ikranKegiatan = Math.round(toNumber(mots.bimtek_ikran, 0));
+            } else if (mots.capaian_ikran !== undefined && mots.capaian_ikran !== null && mots.capaian_ikran !== '') {
+                ikranKegiatan = Math.round(toNumber(mots.capaian_ikran, 0));
+            }
+
+            // Fallback: deteksi dari daftar peserta_bimtek jika field jumlah kegiatan belum diset
+            if ((srcKegiatan === 0 || ikranKegiatan === 0) && Array.isArray(mots.peserta_bimtek) && mots.peserta_bimtek.length > 0) {
+                const srcSessions = new Set();
+                const ikranSessions = new Set();
+                mots.peserta_bimtek.forEach(p => {
+                    if (!p) return;
+                    const tipe = `${p.jenis || ''} ${p.kategori || ''} ${p.program || ''} ${p.kegiatan || ''} ${p.sertifikasi || ''}`.toUpperCase();
+                    const keySesi = cleanSingleLine(p.tgl || p.tanggal || p.bulan || p.angkatan || '1');
+                    if (srcKegiatan === 0 && tipe.includes('SRC')) {
+                        srcSessions.add(keySesi);
+                    }
+                    if (ikranKegiatan === 0 && tipe.includes('IKRAN')) {
+                        ikranSessions.add(keySesi);
+                    }
+                });
+                if (srcKegiatan === 0 && srcSessions.size > 0) srcKegiatan = srcSessions.size;
+                if (ikranKegiatan === 0 && ikranSessions.size > 0) ikranKegiatan = ikranSessions.size;
+            }
+
+            // 4. Jumlah capaian ISR dari menu MOTS s.d. bulan berjalan (Target: 4)
+            let isrMotsCount = 0;
+            if (Array.isArray(mots.isr_diterbitkan)) {
+                isrMotsCount = mots.isr_diterbitkan.length;
+            } else if (Array.isArray(mots.isr_bulanan)) {
+                isrMotsCount = mots.isr_bulanan.reduce((s, v) => s + (parseInt(v, 10) || 0), 0);
+            } else if (mots.isrMots) {
+                isrMotsCount = Math.round(toNumber(mots.isrMots, 0));
+            }
+
+            const totalCapaian = unarKegiatan + srcKegiatan + ikranKegiatan + isrMotsCount;
+            const persen = SOR_TOTAL_TARGET > 0 ? parseFloat(((totalCapaian / SOR_TOTAL_TARGET) * 100).toFixed(2)) : 0;
+
+            return {
+                unar: unarKegiatan,
+                src: srcKegiatan,
+                ikran: ikranKegiatan,
+                isrMots: isrMotsCount,
+                total: totalCapaian,
+                target: SOR_TOTAL_TARGET,
+                persen
+            };
         }
 
         // ==================== GRAFIK DASBOR ====================
@@ -1087,19 +1235,36 @@
 
             const optionsGauge = {
                 series: [98.5],
-                chart: { type: 'radialBar', height: 240 },
+                labels: ['IKM Score'],
+                chart: { type: 'radialBar', height: 230 },
                 plotOptions: {
                     radialBar: {
                         startAngle: -135,
                         endAngle: 135,
-                        hollow: { size: '70%' },
-                        track: { background: '#f1f5f9' },
+                        hollow: { size: '68%' },
+                        track: { background: '#e2e8f0', strokeWidth: '97%' },
                         dataLabels: {
-                            name: { show: true, label: 'IKM Score', color: '#64748b', fontSize: '12px' },
-                            value: { fontSize: '24px', fontWeight: 800, color: '#0f4c81', formatter: () => "3.94" }
+                            name: { show: true, offsetY: -10, color: '#64748b', fontSize: '12px', fontWeight: 700 },
+                            value: {
+                                offsetY: 6,
+                                fontSize: '26px',
+                                fontWeight: 800,
+                                color: '#0f4c81',
+                                formatter: () => "3.94"
+                            }
                         }
                     }
                 },
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shade: 'dark',
+                        type: 'horizontal',
+                        gradientToColors: ['#0284c7'],
+                        stops: [0, 100]
+                    }
+                },
+                stroke: { lineCap: 'round' },
                 colors: ['#0f4c81']
             };
             chartGaugeSatisfaction = new ApexCharts(document.querySelector("#chartGaugeSatisfaction"), optionsGauge);
@@ -1107,10 +1272,30 @@
 
             const optionsBudget = {
                 series: [150, 200, 180, 120, 160],
-                labels: ['UNAR (150 Jt)', 'BHP Frekuensi (200 Jt)', 'Transportable (180 Jt)', 'Bimtek IKRAN (120 Jt)', 'Maritim OTS (160 Jt)'],
+                labels: ['UNAR (150 Jt)', 'BHP (200 Jt)', 'Transportable (180 Jt)', 'Bimtek (120 Jt)', 'Maritim (160 Jt)'],
                 chart: { type: 'donut', height: 260 },
                 colors: ['#0f4c81', '#2563eb', '#10b981', '#8b5cf6', '#f59e0b'],
                 legend: { position: 'bottom', fontSize: '11px', fontWeight: 600 },
+                plotOptions: {
+                    pie: {
+                        donut: {
+                            size: '65%',
+                            labels: {
+                                show: true,
+                                total: {
+                                    show: true,
+                                    label: 'Total Pagu',
+                                    fontSize: '11px',
+                                    color: '#64748b',
+                                    formatter: (w) => {
+                                        const tot = w.globals.seriesTotals.reduce((a, b) => a + b, 0);
+                                        return `${tot.toFixed(1)} Jt`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
                 tooltip: { y: { formatter: (val) => `Rp ${val} Juta` } },
                 dataLabels: { enabled: false }
             };
@@ -1124,6 +1309,7 @@
                 stroke: { curve: 'smooth', width: 3 },
                 fill: { type: 'gradient', gradient: { opacityFrom: 0.5, opacityTo: 0.05 } },
                 xaxis: { categories: bulanList },
+                grid: { borderColor: '#f1f5f9' },
                 legend: { show: false }
             };
             chartWaveUnar = new ApexCharts(document.querySelector("#chartWaveUnar"), optionsWaveUnar);
@@ -1264,7 +1450,7 @@
                 sheetName,
                 title: 'UNAR',
                 warnings,
-                summary: `${totalPeserta} peserta (${totalPendaftar} pendaftar) • Lulus ${totalLulus} (${kelulusanPct}%) • Capaian ${capaianPct}% dari target ${targetPeserta}`,
+                summary: `${activeMonths} kegiatan • ${totalPeserta} peserta (${totalPendaftar} pendaftar) • Lulus ${totalLulus} (${kelulusanPct}%)`,
                 data: {
                     pendaftar: totalPendaftar,
                     peserta: totalPeserta,
@@ -1723,7 +1909,6 @@
         }
 
         // 5 & 6. GABUNGAN SHEET ASET PERANGKAT (Kolom I = Bulan) + FUNGSI MONITORING (Kolom K = Bulan)
-        // DIPERBAIKI: Dikelompokkan PER BULAN, bukan total keseluruhan baris sheet!
         function parseSheetsMonitoring(workbook, existing, targetYear) {
             const asetSheetName = findSheetName(workbook, ['ASET PERANGKAT', 'SLA PERANGKAT']);
             const monSheetName = findSheetName(workbook, ['FUNGSI MONITORING', 'MONITORING']);
@@ -1736,13 +1921,12 @@
             const asetByMonth = { ...(oldSla.aset_perangkat_by_month || {}) };
             const stasiunByMonth = { ...(oldSla.stasiun_by_month || {}) };
 
-            const importedAsetByMonth = {};     // { "1": [...], "2": [...] }
-            const importedStasiunByMonth = {};  // { "1": [...], "2": [...] }
+            const importedAsetByMonth = {};
+            const importedStasiunByMonth = {};
             const warnings = [];
             let totalAsetRows = 0;
             let totalStasiunRows = 0;
 
-            // 1. Baca Sheet ASET PERANGKAT -> Kelompokkan berdasarkan Kolom I (index 8 = Bulan)
             if (asetSheetName) {
                 const rows = sheetToMatrix(workbook, asetSheetName);
                 let headerIdx = -1;
@@ -1760,9 +1944,9 @@
                     const namaStasiun = cleanSingleLine(row[3]);
                     if (!namaBarang && !namaStasiun) continue;
 
-                    const bNum = parseMonthNumber(row[8]); // Kolom I (index 8) = Bulan
+                    const bNum = parseMonthNumber(row[8]);
                     const tNum = parseInt(row[9], 10) || targetYear;
-                    if (!bNum) continue; // Lewati baris tanpa bulan valid di Kolom I
+                    if (!bNum) continue;
 
                     const mKey = String(bNum);
                     if (!importedAsetByMonth[mKey]) importedAsetByMonth[mKey] = [];
@@ -1784,7 +1968,6 @@
                 warnings.push('Sheet "ASET PERANGKAT" tidak ditemukan.');
             }
 
-            // 2. Baca Sheet FUNGSI MONITORING -> Kelompokkan berdasarkan Kolom K (index 10 = Bulan)
             if (monSheetName) {
                 const rows = sheetToMatrix(workbook, monSheetName);
                 let headerIdx = -1;
@@ -1801,9 +1984,9 @@
                     const namaStasiun = cleanSingleLine(row[1]);
                     if (!namaStasiun) continue;
 
-                    const bNum = parseMonthNumber(row[10]); // Kolom K (index 10) = Bulan
+                    const bNum = parseMonthNumber(row[10]);
                     const tNum = parseInt(row[11], 10) || targetYear;
-                    if (!bNum) continue; // Lewati baris tanpa bulan valid di Kolom K
+                    if (!bNum) continue;
 
                     const mKey = String(bNum);
                     if (!importedStasiunByMonth[mKey]) importedStasiunByMonth[mKey] = [];
@@ -1827,7 +2010,6 @@
                 warnings.push('Sheet "FUNGSI MONITORING" tidak ditemukan.');
             }
 
-            // 3. Gabungkan bulan yang ada di Excel dengan data bulan existing di Firebase
             const months = bulanListEng.map((b, idx) => {
                 const old = oldMonths[idx] || {};
                 return {
@@ -1914,7 +2096,6 @@
                 };
             });
 
-            // 4. Hitung rata-rata capaian SLA dari seluruh bulan aktif (untuk KPI k3 di main header)
             let activeSlaTotalSum = 0, activeSlaTetapSum = 0, activeSlaBergSum = 0;
             let activeMonthCount = 0;
             months.forEach(mo => {
@@ -2418,16 +2599,26 @@
 
             if (checkedKeys.includes('unar') && parsedMasterResult.unar.found) {
                 dataUpdate.unar_detail = parsedMasterResult.unar.data;
-                const oldK1 = existing.k1 || { target: 90, capaian: 0, suffix: '%' };
-                dataUpdate.k1 = {
-                    target: oldK1.target !== undefined ? oldK1.target : 90,
-                    capaian: parsedMasterResult.unar.data.capaian_persen,
-                    suffix: '%'
-                };
             }
 
             if (checkedKeys.includes('mots') && parsedMasterResult.mots.found) {
                 dataUpdate.mots_detail = parsedMasterResult.mots.data;
+            }
+
+            // Perbarui KPI Layanan SOR (k1) berdasarkan gabungan 4 komponen
+            if (checkedKeys.includes('unar') || checkedKeys.includes('mots')) {
+                const mergedForSor = {
+                    ...existing,
+                    unar_detail: dataUpdate.unar_detail || existing.unar_detail,
+                    mots_detail: dataUpdate.mots_detail || existing.mots_detail
+                };
+                const sorRes = hitungLayananSOR(mergedForSor);
+                dataUpdate.k1 = {
+                    target: 100,
+                    capaian: sorRes.persen,
+                    suffix: '%',
+                    detail_sor: sorRes
+                };
             }
 
             if (checkedKeys.includes('bhp') && parsedMasterResult.bhp.found) {
@@ -2545,10 +2736,33 @@
             });
         }
 
+        function getMutuIkmLabel(skor) {
+            if (skor >= 3.53) return { text: 'Sangat Baik (Mutu Layanan A)', cls: 'text-success' };
+            if (skor >= 3.06) return { text: 'Baik (Mutu Layanan B)', cls: 'text-primary' };
+            if (skor >= 2.60) return { text: 'Kurang Baik (Mutu Layanan C)', cls: 'text-warning' };
+            return { text: 'Tidak Baik (Mutu Layanan D)', cls: 'text-danger' };
+        }
+
         function updateDashboardUI(data) {
             if (!data) return;
 
-            for (let i = 1; i <= 6; i++) {
+            // 1. Hitung & tampilkan Layanan SOR gabungan (k1)
+            const sor = hitungLayananSOR(data);
+            const elSorVal = document.getElementById('val_capaian_1');
+            const elSorStatus = document.getElementById('status_1');
+            const elSorCard = document.getElementById('card_sor_kpi');
+            if (elSorVal) elSorVal.innerText = `${sor.persen}%`;
+            if (elSorStatus) {
+                const isDone = sor.total >= sor.target;
+                elSorStatus.className = `kpi-strip-sub ${isDone ? 'text-success' : 'text-primary'}`;
+                elSorStatus.innerHTML = `<i class="bi bi-${isDone ? 'check-circle-fill' : 'layers'}"></i> <span>${sor.total}/${sor.target} (U:${sor.unar} S:${sor.src} I:${sor.ikran} M:${sor.isrMots})</span>`;
+            }
+            if (elSorCard) {
+                elSorCard.title = `Gabungan Layanan SOR:\n• UNAR: ${sor.unar}/${SOR_TARGETS.unar} kegiatan\n• Bimtek SRC: ${sor.src}/${SOR_TARGETS.src} kegiatan\n• Bimtek IKRAN: ${sor.ikran}/${SOR_TARGETS.ikran} kegiatan\n• ISR MOTS: ${sor.isrMots}/${SOR_TARGETS.isrMots} ISR\nTotal: ${sor.total}/${sor.target} (${sor.persen}%)`;
+            }
+
+            // 2. Update KPI Strip k2 - k6
+            for (let i = 2; i <= 6; i++) {
                 if (data['k' + i]) {
                     let t = parseFloat(data['k' + i].target) || 0;
                     let c = parseFloat(data['k' + i].capaian) || 0;
@@ -2577,27 +2791,59 @@
                 }
             }
 
-            if (data.perizinan_detail && data.perizinan_detail.months && chartWaveGrowth) {
-                let arrTotIzin = [], arrDistIzin = [], arrUnarPeserta = [];
-                let totalPesertaUnarAcc = 0;
+            // 3. Update Gauge IKM & Badge IIPP secara dinamis
+            const ikmVal = data.k5 && data.k5.capaian !== undefined ? parseFloat(data.k5.capaian) : 3.94;
+            const iippVal = data.k6 && data.k6.capaian !== undefined ? parseFloat(data.k6.capaian) : 9.79;
+            if (chartGaugeSatisfaction && isFinite(ikmVal)) {
+                const ikmPct = Math.min(100, Math.max(0, (ikmVal / 4.0) * 100));
+                chartGaugeSatisfaction.updateOptions({
+                    labels: ['IKM Score'],
+                    series: [parseFloat(ikmPct.toFixed(1))],
+                    plotOptions: {
+                        radialBar: {
+                            dataLabels: {
+                                value: {
+                                    formatter: () => ikmVal.toFixed(2)
+                                }
+                            }
+                        }
+                    }
+                });
+                const lblIkmLarge = document.getElementById('lblIkmScoreLarge');
+                if (lblIkmLarge) lblIkmLarge.innerText = `${ikmVal.toFixed(2)} / 4.00`;
+                const mutu = getMutuIkmLabel(ikmVal);
+                const lblMutu = document.getElementById('lblIkmMutuDesc');
+                if (lblMutu) {
+                    lblMutu.className = `${mutu.cls} fw-semibold`;
+                    lblMutu.innerHTML = `<i class="bi bi-patch-check-fill me-1"></i>${mutu.text}`;
+                }
+            }
+            const lblIippMini = document.getElementById('lblBadgeIippMini');
+            if (lblIippMini && isFinite(iippVal)) {
+                lblIippMini.innerText = `IIPP ${iippVal.toFixed(2)}`;
+            }
 
+            // 4. Update Chart Perizinan & UNAR
+            if (data.perizinan_detail && data.perizinan_detail.months && chartWaveGrowth) {
+                let arrTotIzin = [], arrDistIzin = [];
                 data.perizinan_detail.months.forEach((m) => {
                     arrTotIzin.push((parseInt(m.langsung) || 0) + (parseInt(m.online) || 0));
                     arrDistIzin.push(parseInt(m.terdistribusi) || 0);
                 });
-
-                if (data.unar_detail && data.unar_detail.months) {
-                    data.unar_detail.months.forEach(m => {
-                        const pes = (parseInt(m.siaga) || 0) + (parseInt(m.penggalang) || 0) + (parseInt(m.penegak) || 0);
-                        arrUnarPeserta.push(pes);
-                        totalPesertaUnarAcc += pes;
-                    });
-                }
-
                 chartWaveGrowth.updateSeries([
                     { name: "Total Konsultasi ISR", data: arrTotIzin },
                     { name: "ISR Terdistribusi", data: arrDistIzin }
                 ]);
+            }
+
+            if (data.unar_detail && data.unar_detail.months) {
+                let arrUnarPeserta = [];
+                let totalPesertaUnarAcc = 0;
+                data.unar_detail.months.forEach(m => {
+                    const pes = (parseInt(m.siaga) || 0) + (parseInt(m.penggalang) || 0) + (parseInt(m.penegak) || 0);
+                    arrUnarPeserta.push(pes);
+                    totalPesertaUnarAcc += pes;
+                });
 
                 if (chartWaveUnar) {
                     chartWaveUnar.updateSeries([{ name: "Peserta UNAR", data: arrUnarPeserta }]);
@@ -2605,8 +2851,12 @@
 
                 const elTotalPeserta = document.getElementById('lblTotalPesertaUnar');
                 if (elTotalPeserta) elTotalPeserta.innerText = `${totalPesertaUnarAcc} Peserta`;
+
+                const elTotalSesi = document.getElementById('lblTotalSesiUnar');
+                if (elTotalSesi) elTotalSesi.innerText = `${sor.unar} Kegiatan Aktif (Target ${SOR_TARGETS.unar})`;
             }
 
+            // 5. Update Donut BHP
             if (data.bhp_detail && chartDonutBhp) {
                 const ann = data.bhp_detail.annual !== undefined ? (parseInt(data.bhp_detail.annual) || 0) : 16;
                 const ren = data.bhp_detail.renewal !== undefined ? (parseInt(data.bhp_detail.renewal) || 0) : 2;
@@ -2617,6 +2867,7 @@
                 if (lblSurat) lblSurat.innerText = `${ann + ren + nww + rem} Surat SPP`;
             }
 
+            // 6. Update Anggaran
             if (data.realisasi_anggaran) {
                 const listAngg = Array.isArray(data.realisasi_anggaran)
                     ? data.realisasi_anggaran
@@ -2661,12 +2912,16 @@
 
                 const elTotalRealisasi = document.getElementById('lblTotalRealisasiAnggaran');
                 const elSubBadgeRealisasi = document.getElementById('lblSubBadgeRealisasi');
+                const elBarRealisasi = document.getElementById('barTotalRealisasiAnggaran');
 
                 if (elTotalRealisasi) {
                     elTotalRealisasi.innerText = `Rp ${totalRealisasiJuta} Juta`;
                 }
                 if (elSubBadgeRealisasi) {
                     elSubBadgeRealisasi.innerText = `${totalSerapanPct}% dari Pagu Rp ${totalPaguJuta} Juta`;
+                }
+                if (elBarRealisasi) {
+                    elBarRealisasi.style.width = `${Math.min(100, totalSerapanPct)}%`;
                 }
             }
         }
