@@ -594,8 +594,8 @@
               <div class="formula-box mt-3">
                 <div class="fw-bold text-info mb-1"><i class="bi bi-link-45deg me-1"></i>Aturan Integrasi dengan <code>sarpras.html</code></div>
                 <div class="small text-secondary">
-                  Data dibaca langsung dari <code>sla_monitoring</code> (node <code>kinerja_sarpras</code> untuk 2026 atau <code>kinerja_sarpras_by_year/{tahun}</code> untuk tahun lain).
-                  Perubahan kondisi aset di sini (setelah login admin) otomatis menyinkronkan ulang <strong>KPI k3 (System Uptime SLA)</strong> di <code>sarpras.html</code>.
+                  Data dibaca langsung dari <code>sla_monitoring</code> per bulan (<code>aset_perangkat_by_month</code> &amp; <code>stasiun_by_month</code>).
+                  Perubahan kondisi aset di sini (setelah login admin) otomatis menyinkronkan ulang rata-rata <strong>KPI k3 (System Uptime SLA)</strong> di <code>sarpras.html</code>.
                 </div>
               </div>
             </div>
@@ -810,7 +810,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // === KONFIGURASI FIREBASE (IDENTIK DENGAN sarpras (3)_3.html) ===
+    // === KONFIGURASI FIREBASE (IDENTIK DENGAN sarpras.html) ===
     const firebaseConfig = {
       apiKey: "AIzaSyCrpoMXX9fpjQvpYhwsRnnEsj0JNE-jQzw",
       authDomain: "smfr-database.firebaseapp.com",
@@ -837,9 +837,9 @@
       tahun: 2026,
       bulan: 10,
       targetPk: 95,
-      slaData: {},         // Isi penuh node sla_monitoring dari Firebase
-      assets: [],          // Array aset bulan aktif (skema sarpras: namaBarang, merk, namaStasiun, jenisStasiun, jenisPerangkat, kondisi, upt)
-      stations: [],        // Array stasiun bulan aktif (skema sarpras: namaStasiun, jenisStasiun, totalAset, asetBaik, asetRusak, okupansi, statusStasiun, slaValue)
+      slaData: {},
+      assets: [],          // Array aset KHUSUS bulan yang dipilih
+      stations: [],        // Array stasiun KHUSUS bulan yang dipilih
       months: [],          // Array 12 bulan ringkasan sla_monitoring.months
       activeListenerRef: null,
       charts: { trend: null, kondisi: null, stasiun: null },
@@ -882,7 +882,6 @@
       return 'pill-rusak';
     }
 
-    // Rule Path Identik dengan sarpras (3)_3.html
     function getRootPath(tahun) {
       return String(tahun) === '2026' ? 'kinerja_sarpras' : `kinerja_sarpras_by_year/${tahun}`;
     }
@@ -909,7 +908,6 @@
       ref.on('value', (snap) => {
         const val = snap.val();
         if (!val && String(state.tahun) !== '2026') {
-          // Fallback ke node utama jika tahun tsb belum pernah diimport
           db.ref('kinerja_sarpras').once('value', (fbSnap) => {
             applyFirebasePayload(fbSnap.val() || {}, true);
           });
@@ -928,7 +926,6 @@
       state.slaData = sla;
       state.months = Array.isArray(sla.months) ? sla.months : Object.values(sla.months || {});
 
-      // Jika user belum ganti bulan secara manual dan Firebase punya bulan_aktif, ikuti bulan_aktif
       if (!state._manualMonth && sla.bulan_aktif) {
         state.bulan = Number(sla.bulan_aktif);
         document.getElementById('selectBulan').value = String(state.bulan);
@@ -940,6 +937,7 @@
       renderAll();
     }
 
+    // Ambil data KHUSUS bulan yang dipilih (mengacu pada key bulan di *_by_month)
     function loadMonthSlices() {
       const sla = state.slaData || {};
       const mKey = String(state.bulan);
@@ -947,8 +945,6 @@
       const asetByMonth = sla.aset_perangkat_by_month || {};
       if (asetByMonth[mKey]) {
         state.assets = Array.isArray(asetByMonth[mKey]) ? asetByMonth[mKey].filter(Boolean) : Object.values(asetByMonth[mKey]);
-      } else if (Number(sla.bulan_aktif) === state.bulan && sla.aset_perangkat) {
-        state.assets = Array.isArray(sla.aset_perangkat) ? sla.aset_perangkat.filter(Boolean) : Object.values(sla.aset_perangkat);
       } else {
         state.assets = [];
       }
@@ -956,8 +952,6 @@
       const stByMonth = sla.stasiun_by_month || {};
       if (stByMonth[mKey]) {
         state.stations = Array.isArray(stByMonth[mKey]) ? stByMonth[mKey].filter(Boolean) : Object.values(stByMonth[mKey]);
-      } else if (Number(sla.bulan_aktif) === state.bulan && sla.stasiun_list) {
-        state.stations = Array.isArray(sla.stasiun_list) ? sla.stasiun_list.filter(Boolean) : Object.values(sla.stasiun_list);
       } else {
         state.stations = [];
       }
@@ -980,7 +974,7 @@
       }
     }
 
-    // === KALKULASI SLA (SELARAS DENGAN parseSheetsMonitoring di sarpras) ===
+    // === KALKULASI SLA BERDASARKAN BULAN YANG DIPILIH ===
     function computeMetrics() {
       const stMap = {};
       state.assets.forEach(a => {
@@ -1058,14 +1052,16 @@
       document.getElementById('kpiBaikPct').textContent = m.totAset ? `${((m.totBaik / m.totAset) * 100).toFixed(1)}% dari total` : '0%';
       document.getElementById('kpiRusak').textContent = m.totRusak;
       const rusakSt = m.displayStations.filter(s => s.asetRusak > 0).map(s => s.namaStasiun);
-      document.getElementById('kpiRusakList').textContent = rusakSt.length ? rusakSt.join(', ') : 'Semua perangkat baik';
+      document.getElementById('kpiRusakList').textContent = rusakSt.length ? rusakSt.join(', ') : (m.totAset > 0 ? 'Semua perangkat baik' : '-');
 
       document.getElementById('kpiSlaTotal').textContent = `${m.slaTotal.toFixed(2)}%`;
       document.getElementById('kpiSlaTetap').textContent = `${m.slaTetap.toFixed(2)}%`;
       document.getElementById('kpiSlaBergerak').textContent = `${m.slaBergerak.toFixed(2)}%`;
-      document.getElementById('kpiTargetBadge').innerHTML = m.slaTotal >= state.targetPk
-        ? `<span class="text-success fw-semibold"><i class="bi bi-check-circle me-1"></i>Tercapai (Target ${state.targetPk}%)</span>`
-        : `<span class="text-danger fw-semibold"><i class="bi bi-exclamation-circle me-1"></i>Di bawah ${state.targetPk}%</span>`;
+      document.getElementById('kpiTargetBadge').innerHTML = m.totAset === 0
+        ? `<span class="text-secondary">Belum ada data bulan ini</span>`
+        : m.slaTotal >= state.targetPk
+          ? `<span class="text-success fw-semibold"><i class="bi bi-check-circle me-1"></i>Tercapai (Target ${state.targetPk}%)</span>`
+          : `<span class="text-danger fw-semibold"><i class="bi bi-exclamation-circle me-1"></i>Di bawah ${state.targetPk}%</span>`;
 
       document.getElementById('barSubtitle').textContent = `Periode ${periodeTxt}`;
       document.getElementById('lblKondisiSubtitle').textContent = `Periode ${periodeTxt} (${state.assets.length} unit tercatat)`;
@@ -1226,7 +1222,7 @@
 
       const tbody = document.getElementById('tbodyAssets');
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="text-center text-secondary py-4">Tidak ada perangkat untuk filter / bulan ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center text-secondary py-4">Tidak ada perangkat untuk filter / bulan ${MONTH_NAMES[state.bulan]} ${state.tahun}.</td></tr>`;
         return;
       }
 
@@ -1283,7 +1279,7 @@
       }).join('');
     }
 
-    // === SIMPAN KE FIREBASE (SINKRON DENGAN sarpras.html & KPI k3) ===
+    // === SIMPAN KE FIREBASE (SINKRON DENGAN sarpras.html & RATA-RATA KPI k3) ===
     function persistAssetsToFirebase() {
       if (!state.currentUser) {
         showToast('Silakan login admin terlebih dahulu untuk menyimpan perubahan.', 'warn');
@@ -1292,7 +1288,6 @@
       const mIdx = state.bulan - 1;
       const mKey = String(state.bulan);
 
-      // Hitung ulang ringkasan stasiun & SLA dari aset yang diperbarui
       let totAset = 0, totBaik = 0, totRusak = 0;
       let tetapTot = 0, tetapBaik = 0, bergTot = 0, bergBaik = 0;
       state.assets.forEach(a => {
@@ -1320,17 +1315,30 @@
         sla_bergerak: slaBergNum.toFixed(2) + '%'
       };
 
+      // Hitung rata-rata SLA dari semua bulan aktif
+      let sumSla = 0, activeCnt = 0;
+      updatedMonths.forEach(mo => {
+        if (!mo) return;
+        const sTot = toNum(mo.sla_total, 0);
+        if (toNum(mo.total_aset, 0) > 0 || sTot > 0) {
+          sumSla += sTot;
+          activeCnt++;
+        }
+      });
+      const avgSlaTotal = activeCnt > 0 ? parseFloat((sumSla / activeCnt).toFixed(2)) : 0;
+
       const updates = {
         [`sla_monitoring/aset_perangkat_by_month/${mKey}`]: state.assets,
         [`sla_monitoring/months`]: updatedMonths,
-        [`sla_monitoring/terakhir_update`]: new Date().toLocaleDateString('id-ID')
+        [`sla_monitoring/sla_avg_total`]: avgSlaTotal.toFixed(2) + '%',
+        [`sla_monitoring/terakhir_update`]: new Date().toLocaleDateString('id-ID'),
+        [`k3/capaian`]: avgSlaTotal,
+        [`k3/target`]: state.targetPk,
+        [`k3/suffix`]: '%'
       };
 
       if (Number(state.slaData.bulan_aktif) === state.bulan || !state.slaData.bulan_aktif) {
         updates[`sla_monitoring/aset_perangkat`] = state.assets;
-        updates[`k3/capaian`] = parseFloat(slaTotalNum.toFixed(2));
-        updates[`k3/target`] = state.targetPk;
-        updates[`k3/suffix`] = '%';
       }
 
       const promises = [db.ref(`kinerja_sarpras_by_year/${state.tahun}`).update(updates)];
@@ -1339,7 +1347,7 @@
       }
 
       Promise.all(promises)
-        .then(() => showToast('Perubahan tersimpan & tersinkron ke sarpras.html!', 'success'))
+        .then(() => showToast('Perubahan tersimpan & rata-rata SLA tersinkron ke sarpras.html!', 'success'))
         .catch(err => showToast(`Gagal menyimpan: ${err.message}`, 'error'));
     }
 
@@ -1371,7 +1379,6 @@
 
     // === EVENT LISTENERS ===
     document.addEventListener('DOMContentLoaded', () => {
-      // Tab switching
       document.querySelectorAll('[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
           const target = btn.dataset.tab;
@@ -1380,7 +1387,6 @@
         });
       });
 
-      // Sidebar pin & mobile menu
       document.getElementById('btnPinSidebar').addEventListener('click', () => {
         document.getElementById('sidebar').classList.toggle('pinned');
         document.body.classList.toggle('sidebar-pinned');
@@ -1389,7 +1395,6 @@
       document.getElementById('btnMobileMenu').addEventListener('click', toggleMobile);
       document.getElementById('mbBtnMenu').addEventListener('click', toggleMobile);
 
-      // Filter Tahun & Bulan
       document.getElementById('selectTahun').addEventListener('change', (e) => {
         subscribeYear(e.target.value);
       });
@@ -1400,13 +1405,11 @@
         renderAll();
       });
 
-      // Filter Tabel Aset
       ['filterAssetSearch', 'filterAssetStasiun', 'filterAssetJenisStasiun', 'filterAssetJenis', 'filterAssetKondisi'].forEach(id => {
         document.getElementById(id).addEventListener('input', renderAssetTable);
         document.getElementById(id).addEventListener('change', renderAssetTable);
       });
 
-      // Tambah / Edit Aset
       document.getElementById('btnAddAsset').addEventListener('click', () => {
         document.getElementById('modalAssetTitle').textContent = 'Tambah Aset Perangkat SMFR';
         document.getElementById('assetEditIdx').value = '-1';
@@ -1436,7 +1439,6 @@
         persistAssetsToFirebase();
       });
 
-      // Export Excel
       document.getElementById('btnExportActive').addEventListener('click', () => {
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.assets), 'ASET PERANGKAT');
@@ -1444,7 +1446,6 @@
         XLSX.writeFile(wb, `Monitoring_SMFR_${MONTH_NAMES[state.bulan]}_${state.tahun}.xlsx`);
       });
 
-      // Auth Modal
       const modalAuth = new bootstrap.Modal(document.getElementById('modalAuth'));
       document.getElementById('btnOpenAuth').addEventListener('click', () => modalAuth.show());
 
@@ -1483,7 +1484,6 @@
         updateAdminButtons();
       });
 
-      // Mulai listener Firebase tahun default (2026)
       subscribeYear(2026);
     });
   </script>
