@@ -1330,7 +1330,7 @@
             };
         }
 
-        // 3. SHEET BHP
+        // 3. SHEET BHP (UPDATED: Kolom K = TGL TERBIT acuan line chart bulanan, Kolom M = Type Invoice dengan grouping Reminder)
         function parseSheetBhp(workbook) {
             const sheetName = findSheetName(workbook, ['BHP']);
             if (!sheetName) return { found: false, title: 'Penagihan BHP', warnings: ['Sheet "BHP" tidak ditemukan.'] };
@@ -1362,9 +1362,9 @@
             const cPeriode = colIdx('PERIODE AWAL INVOICE', 7);
             const cNilai = colIdx('NILAI INVOICE', 8);
             const cStatus = colIdx('STATUS INVOICE', 9);
-            const cTerbit = colIdx('TGL TERBIT', 10);
+            const cTerbit = colIdx('TGL TERBIT', 10);       // Kolom K (index 10) -> acuan bulan line chart
             const cJatuhTempo = colIdx('TGL JATUH TEMPO', 11);
-            const cTipe = colIdx('TIPE INVOICE', 12);
+            const cTipe = colIdx('TIPE INVOICE', 12);        // Kolom M (index 12) -> Type Invoice
             const cMetode = colIdx('METODE PENYAMPAIAN', 13);
             const cDetail = colIdx('DETAIL PENYAMPAIAN', 14);
             const cTglSampai = colIdx('TGL PENYAMPAIAN', 15);
@@ -1378,6 +1378,14 @@
             let annualCount = 0, renewalCount = 0, newCount = 0, reminderCount = 0;
             let paidCount = 0, notPaidCount = 0, totalNilai = 0;
 
+            // Array agregasi bulanan (index 0 = Jan .. 11 = Des) berdasarkan Kolom K (TGL TERBIT)
+            const bulananTotal = Array(12).fill(0);
+            const bulananAnnual = Array(12).fill(0);
+            const bulananRenewal = Array(12).fill(0);
+            const bulananNew = Array(12).fill(0);
+            const bulananReminder = Array(12).fill(0);
+            const bulananNilai = Array(12).fill(0);
+
             for (let r = headerIdx + 1; r < rows.length; r++) {
                 const row = rows[r];
                 if (!row) continue;
@@ -1390,11 +1398,35 @@
                 const noInvoice = cleanSingleLine(row[cNoInv]);
                 if (!namaPemegangIzin && !noInvoice) continue;
 
-                const tipeInvoice = (cleanSingleLine(row[cTipe]) || 'ANNUAL').toUpperCase();
-                if (tipeInvoice.includes('RENEWAL')) renewalCount++;
-                else if (tipeInvoice.includes('NEW')) newCount++;
-                else if (tipeInvoice.includes('REMINDER')) reminderCount++;
-                else annualCount++;
+                // Kolom M (Type Invoice): Annual, Renewal, New, Reminder (termasuk Reminder 1, Reminder 2, dst / typo Remider)
+                const rawTipe = cleanSingleLine(row[cTipe]) || 'ANNUAL';
+                const tipeUpper = rawTipe.toUpperCase();
+                let tipeKategori = 'ANNUAL';
+
+                if (tipeUpper.includes('REMINDER') || tipeUpper.includes('REMIDER')) {
+                    tipeKategori = 'REMINDER';
+                    reminderCount++;
+                } else if (tipeUpper.includes('RENEWAL')) {
+                    tipeKategori = 'RENEWAL';
+                    renewalCount++;
+                } else if (tipeUpper.includes('NEW')) {
+                    tipeKategori = 'NEW';
+                    newCount++;
+                } else {
+                    tipeKategori = 'ANNUAL';
+                    annualCount++;
+                }
+
+                // Kolom K (TGL TERBIT): acuan bulan untuk line chart capaian BHP setiap bulan
+                const rawTerbit = row[cTerbit];
+                const terbitParts = excelDateToParts(rawTerbit);
+                let bulanTerbitIdx = -1;
+                if (terbitParts && terbitParts.m >= 0 && terbitParts.m < 12) {
+                    bulanTerbitIdx = terbitParts.m;
+                } else {
+                    const fallbackIdx = monthNameToIndex(cleanSingleLine(rawTerbit));
+                    if (fallbackIdx >= 0 && fallbackIdx < 12) bulanTerbitIdx = fallbackIdx;
+                }
 
                 const statusInvoice = (cleanSingleLine(row[cStatus]) || 'NOT PAID').toUpperCase();
                 if (statusInvoice === 'PAID' || statusInvoice === 'LUNAS') paidCount++;
@@ -1402,6 +1434,15 @@
 
                 const nilai = toNumber(row[cNilai], 0);
                 totalNilai += nilai;
+
+                if (bulanTerbitIdx >= 0) {
+                    bulananTotal[bulanTerbitIdx]++;
+                    bulananNilai[bulanTerbitIdx] += nilai;
+                    if (tipeKategori === 'REMINDER') bulananReminder[bulanTerbitIdx]++;
+                    else if (tipeKategori === 'RENEWAL') bulananRenewal[bulanTerbitIdx]++;
+                    else if (tipeKategori === 'NEW') bulananNew[bulanTerbitIdx]++;
+                    else bulananAnnual[bulanTerbitIdx]++;
+                }
 
                 list.push({
                     no: parseInt(row[cNo], 10) || (list.length + 1),
@@ -1414,9 +1455,12 @@
                     periodeAwalInvoice: formatDateDisplay(row[cPeriode]),
                     nilaiInvoice: nilai,
                     statusInvoice,
-                    tglTerbit: formatDateDisplay(row[cTerbit]),
+                    tglTerbit: formatDateDisplay(rawTerbit),
+                    bulanTerbitIdx,
+                    bulanTerbit: bulanTerbitIdx >= 0 ? bulanListFull[bulanTerbitIdx] : '-',
                     tglJatuhTempo: formatDateDisplay(row[cJatuhTempo]),
-                    tipeInvoice,
+                    tipeInvoice: tipeUpper,
+                    tipeKategori,
                     metodePenyampaian: cleanSingleLine(row[cMetode]) || '-',
                     detailPenyampaian: cleanSingleLine(row[cDetail]) || '-',
                     tglPenyampaian: formatDateDisplay(row[cTglSampai]),
@@ -1428,6 +1472,8 @@
                 });
             }
 
+            const bulanAktifCount = bulananTotal.filter(v => v > 0).length;
+
             return {
                 found: list.length > 0,
                 sheetName,
@@ -1435,7 +1481,7 @@
                 warnings: [
                     `KPI atas "Penerimaan BHP (%)" tidak ditimpa otomatis (sheet ini hanya log tagihan SPP: ${paidCount}/${list.length} PAID).`
                 ],
-                summary: `${list.length} invoice (${formatRupiah(totalNilai)}) • Annual: ${annualCount}, Renewal: ${renewalCount}, New: ${newCount}, Reminder: ${reminderCount} • PAID: ${paidCount}, NOT PAID: ${notPaidCount}`,
+                summary: `${list.length} invoice (${formatRupiah(totalNilai)}) • ${bulanAktifCount} bulan aktif (Tgl Terbit Kol. K) • Annual: ${annualCount}, Renewal: ${renewalCount}, New: ${newCount}, Reminder: ${reminderCount} • PAID: ${paidCount}, NOT PAID: ${notPaidCount}`,
                 data: {
                     annual: annualCount,
                     renewal: renewalCount,
@@ -1444,12 +1490,18 @@
                     paid_count: paidCount,
                     not_paid_count: notPaidCount,
                     total_nilai: totalNilai,
+                    bulanan_total: bulananTotal,
+                    bulanan_annual: bulananAnnual,
+                    bulanan_renewal: bulananRenewal,
+                    bulanan_new: bulananNew,
+                    bulanan_reminder: bulananReminder,
+                    bulanan_nilai: bulananNilai,
                     tagihan_list: list
                 }
             };
         }
 
-        // 4. SHEET PELAYANAN & PERIZINAN + DISTRIBUSI ISR (UPDATED)
+        // 4. SHEET PELAYANAN & PERIZINAN + DISTRIBUSI ISR
         function parseSheetPerizinan(workbook, existing, targetYear) {
             const sheetName = findSheetName(workbook, ['PELAYANAN & PERIZINAN', 'PELAYANAN DAN PERIZINAN', 'PELAYANAN', 'PERIZINAN']);
             const distSheetName = findSheetName(workbook, ['DISTRIBUSI ISR', 'DISTRIBUSI']);
@@ -1543,7 +1595,6 @@
 
             if (distSheetName) {
                 const dRows = sheetToMatrix(workbook, distSheetName);
-                // Deteksi header dari baris ke-4 (index 3) atau baris terakhir non-kosong sebelum index 4
                 let hRowIdx = 3;
                 if (!dRows[hRowIdx] || dRows[hRowIdx].every(c => cleanSingleLine(c) === '')) {
                     for (let i = Math.min(3, dRows.length - 1); i >= 0; i--) {
@@ -1556,7 +1607,6 @@
 
                 const rawHeaders = dRows[hRowIdx] || [];
                 let maxCol = 0;
-                // Tentukan lebar kolom aktif dari header & isi mulai baris ke-5 (index 4)
                 for (let r = hRowIdx; r < dRows.length; r++) {
                     const row = dRows[r];
                     if (!row) continue;
@@ -1574,7 +1624,6 @@
                     distHeaders.push(hName || `Kolom ${c + 1}`);
                 }
 
-                // Loop mulai dari baris ke-5 (index 4)
                 for (let r = 4; r < dRows.length; r++) {
                     const row = dRows[r];
                     if (!row) continue;
@@ -1591,7 +1640,6 @@
                         const rawVal = row[c];
                         const hdrLower = (distHeaders[c] || '').toLowerCase();
 
-                        // Format nilai tanggal jika header menunjukkan tanggal atau angka serial Excel valid
                         if (rawVal instanceof Date || (typeof rawVal === 'number' && rawVal > 30000 && rawVal < 70000 && (hdrLower.includes('tgl') || hdrLower.includes('tanggal') || hdrLower.includes('date')))) {
                             const dp = excelDateToParts(rawVal);
                             if (dp && detectedMonthIdx === -1) detectedMonthIdx = dp.m;
@@ -1617,7 +1665,6 @@
                     }
                 }
 
-                // Jika tidak ada kolom bulan yang terdeteksi di baris distribusi ISR, catat ke bulan aktif terakhir yang ada layanan atau bulan berjalan
                 const sumMonthlyDist = months.reduce((s, m) => s + (parseInt(m.terdistribusi, 10) || 0), 0);
                 if (totalTerdistribusi > 0 && sumMonthlyDist === 0) {
                     let fallbackIdx = -1;
