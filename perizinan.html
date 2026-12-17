@@ -258,7 +258,7 @@
             margin-top: 4px;
         }
 
-        /* COMMAND CENTER DARK NAVY BENTO PANELS (SERAGAM DENGAN DASHBOARD SEBELUMNYA) */
+        /* COMMAND CENTER DARK NAVY BENTO PANELS */
         .cc-grid-wrapper {
             background: #081e40;
             border: 1px solid #1e4b8f;
@@ -292,7 +292,6 @@
             justify-content: space-between;
         }
 
-        /* HERO KPI METRICS IN CENTER PANEL */
         .hero-metric-val {
             font-size: 2.05rem;
             font-weight: 700;
@@ -323,7 +322,6 @@
             gap: 2px;
         }
 
-        /* DOTS INDICATOR UNDER MAIN CHART */
         .cc-dots {
             display: flex;
             justify-content: center;
@@ -343,7 +341,6 @@
             background: #93c5fd;
         }
 
-        /* TOP 5 RANKING STRIP (No.1 - No.5) */
         .top5-strip {
             border-top: 1px solid rgba(56, 189, 248, 0.15);
             border-bottom: 1px solid rgba(56, 189, 248, 0.15);
@@ -366,7 +363,6 @@
             color: #93c5fd;
         }
 
-        /* GAUGE CAPTION STYLING */
         .gauge-caption-blue {
             font-size: 0.72rem;
             color: #38bdf8;
@@ -386,7 +382,6 @@
             font-weight: 500;
         }
 
-        /* TOP-RIGHT LAST SESSION CARD */
         .last-session-highlight {
             display: flex;
             align-items: stretch;
@@ -400,7 +395,6 @@
             flex-shrink: 0;
         }
 
-        /* BOTTOM-RIGHT HORIZONTAL RANK BARS */
         .rank-bar-item {
             margin-bottom: 11px;
         }
@@ -429,7 +423,6 @@
             transition: width 0.6s ease;
         }
 
-        /* RADIAL LEGEND ITEMS */
         .radial-legend-item {
             margin-bottom: 8px;
         }
@@ -437,7 +430,7 @@
             margin-bottom: 0;
         }
 
-        /* TABEL REKAPITULASI (DIPERTAHANKAN) */
+        /* TABEL REKAPITULASI & DISTRIBUSI ISR */
         .table-card-wrapper {
             background: #ffffff;
             color: #334155;
@@ -452,13 +445,13 @@
             vertical-align: middle;
             text-transform: uppercase;
             letter-spacing: 0.3px;
-            padding: 0.75rem 0.35rem;
+            padding: 0.75rem 0.5rem;
             line-height: 1.25;
         }
         .table-custom td {
             font-size: 0.83rem;
             vertical-align: middle;
-            padding: 0.55rem 0.35rem;
+            padding: 0.55rem 0.5rem;
         }
 
         @media (max-width: 768px) {
@@ -589,7 +582,7 @@
                     <div class="stat-card" style="border-left: 5px solid #1b75bc;">
                         <div class="title text-primary"><i class="bi bi-laptop me-1"></i> Konsultasi Online</div>
                         <div class="value text-primary" id="lblTotalOnline">0</div>
-                        <small class="text-muted fw-semibold" id="lblSubOnline">Virtual & Layanan Digital</small>
+                        <small class="text-muted fw-semibold" id="lblSubOnline">Konsultasi Via WA / Daring</small>
                     </div>
                 </div>
                 <div class="col">
@@ -603,19 +596,17 @@
                     <div class="stat-card" style="border-left: 5px solid #d97706;">
                         <div class="title text-warning"><i class="bi bi-file-earmark-check-fill me-1"></i> ISR Terdistribusi</div>
                         <div class="value text-warning" id="lblTotalTerdistribusi">0</div>
-                        <small class="text-muted fw-semibold" id="lblSubTerdistribusi">Sertifikat Terbit/Tercetak</small>
+                        <small class="text-muted fw-semibold" id="lblSubTerdistribusi">Jumlah Baris Sheet Distribusi ISR</small>
                     </div>
                 </div>
             </div>
 
-            <!-- DASHBOARD VISUALIZATION BENTO GRID (GAYA SERAGAM DENGAN DASHBOARD SEBELUMNYA) -->
+            <!-- DASHBOARD VISUALIZATION BENTO GRID -->
             <div class="cc-grid-wrapper mb-4">
                 <div class="row g-2 align-items-stretch">
                     
-                    <!-- KOLOM KIRI (3/12): 3 PANEL GRAFIK -->
+                    <!-- KOLOM KIRI (3/12) -->
                     <div class="col-lg-3 d-flex flex-column gap-2">
-                        
-                        <!-- PANEL 1: DISTRIBUSI KONSULTASI ISR (RADIAL CONCENTRIC ARCS) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>Distribusi Konsultasi ISR</span>
@@ -644,7 +635,6 @@
                             </div>
                         </div>
 
-                        <!-- PANEL 2: SEBARAN LAYANAN MITRA (RADAR CHART) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>Sebaran Layanan Mitra</span>
@@ -652,7 +642,6 @@
                             <div id="chartRadarPerizinan" style="min-height: 185px;"></div>
                         </div>
 
-                        <!-- PANEL 3: GRAFIK ISR TERDISTRIBUSI PER BULAN (MEMPERTAHANKAN #chartBarIsrTerdistribusi) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>ISR Terdistribusi Bulanan</span>
@@ -661,14 +650,11 @@
                                 <canvas id="chartBarIsrTerdistribusi"></canvas>
                             </div>
                         </div>
-
                     </div>
 
-                    <!-- KOLOM TENGAH (6/12): PANEL HERO TREN KONSULTASI ISR MITRA -->
+                    <!-- KOLOM TENGAH (6/12) -->
                     <div class="col-lg-6 d-flex flex-column">
                         <div class="cc-panel h-100 d-flex flex-column justify-content-between">
-                            
-                            <!-- HEADER & TOP DUAL METRICS -->
                             <div>
                                 <div class="cc-panel-title mb-2">
                                     <span>Tren Konsultasi ISR Mitra Per Bulan <span id="lblTahunChartPerizinan" class="text-info">2026</span></span>
@@ -698,12 +684,10 @@
                                     </div>
                                 </div>
 
-                                <!-- MAIN CHART.JS LINE CHART (MEMPERTAHANKAN ID #chartLineIsrKonsultasi) -->
                                 <div style="height: 215px; position: relative;">
                                     <canvas id="chartLineIsrKonsultasi"></canvas>
                                 </div>
 
-                                <!-- PAGINATION DOTS -->
                                 <div class="cc-dots">
                                     <span class="active"></span>
                                     <span></span>
@@ -711,40 +695,17 @@
                                 </div>
                             </div>
 
-                            <!-- MIDDLE-BOTTOM: TOP 5 BULAN KONSULTASI TERBANYAK (No.1 - No.5) -->
                             <div class="top5-strip">
                                 <div class="row row-cols-5 g-2 text-center" id="containerTop5Perizinan">
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.1</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">-</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.2</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">-</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.3</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">-</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.4</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">-</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.5</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">-</div>
-                                    </div>
+                                    <div class="col top5-item"><div class="rank-no">No.1</div><div class="rank-val">0</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.2</div><div class="rank-val">0</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.3</div><div class="rank-val">0</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.4</div><div class="rank-val">0</div><div class="rank-month">-</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.5</div><div class="rank-val">0</div><div class="rank-month">-</div></div>
                                 </div>
                             </div>
 
-                            <!-- BOTTOM: 3 CIRCULAR PROGRESS GAUGES -->
                             <div class="row g-2 text-center pt-1">
-                                <!-- GAUGE 1: KONSULTASI LANGSUNG -->
                                 <div class="col-4">
                                     <div id="chartGaugeLangsung" style="min-height: 125px;"></div>
                                     <div class="gauge-caption-blue mt-1">
@@ -752,7 +713,6 @@
                                         <div><strong id="lblGaugeValLangsung">0</strong> Mitra di Kantor</div>
                                     </div>
                                 </div>
-                                <!-- GAUGE 2: KONSULTASI ONLINE -->
                                 <div class="col-4">
                                     <div id="chartGaugeOnline" style="min-height: 125px;"></div>
                                     <div class="gauge-caption-coral mt-1">
@@ -760,7 +720,6 @@
                                         <div><strong id="lblGaugeValOnline">0</strong> Layanan Digital</div>
                                     </div>
                                 </div>
-                                <!-- GAUGE 3: DISTRIBUSI ISR -->
                                 <div class="col-4">
                                     <div id="chartGaugeDistribusi" style="min-height: 125px;"></div>
                                     <div class="gauge-caption-amber mt-1">
@@ -769,31 +728,27 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
 
-                    <!-- KOLOM KANAN (3/12): 3 PANEL RINGKASAN -->
+                    <!-- KOLOM KANAN (3/12) -->
                     <div class="col-lg-3 d-flex flex-column gap-2">
-                        
-                        <!-- PANEL 5: AKTIVITAS TERAKHIR -->
                         <div class="cc-panel">
                             <div class="cc-panel-title mb-1">
                                 <span>Terakhir</span>
-                                <span class="text-info fw-semibold" style="font-size: 0.74rem;" id="lblLastPerizinanPeriode">2026-09</span>
+                                <span class="text-info fw-semibold" style="font-size: 0.74rem;" id="lblLastPerizinanPeriode">2026-01</span>
                             </div>
                             <div class="last-session-highlight">
                                 <div class="last-session-bar"></div>
                                 <div>
                                     <div class="text-light opacity-75" style="font-size: 0.72rem;">Rekap Pelayanan Bulanan</div>
-                                    <div class="fw-bold text-info" style="font-size: 0.92rem; line-height: 1.25;" id="lblLastPerizinanBulan">September</div>
-                                    <div class="fw-semibold" style="color: #60a5fa !important; font-size: 0.84rem;" id="lblLastPerizinanDetail">45 Langsung • 70 Online</div>
-                                    <div class="text-light opacity-50 mt-1" style="font-size: 0.7rem;" id="lblLastPerizinanDist">ISR Terdistribusi: 88 Dokumen</div>
+                                    <div class="fw-bold text-info" style="font-size: 0.92rem; line-height: 1.25;" id="lblLastPerizinanBulan">Januari</div>
+                                    <div class="fw-semibold" style="color: #60a5fa !important; font-size: 0.84rem;" id="lblLastPerizinanDetail">0 Langsung • 0 Online</div>
+                                    <div class="text-light opacity-50 mt-1" style="font-size: 0.7rem;" id="lblLastPerizinanDist">ISR Terdistribusi: 0 Dokumen</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- PANEL 6: PROPORSI PELAYANAN ISR (DONUT RING) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>Proporsi Pelayanan ISR</span>
@@ -801,12 +756,10 @@
                             <div id="chartDonutPerizinan" style="min-height: 175px;"></div>
                         </div>
 
-                        <!-- PANEL 7: CAPAIAN PELAYANAN ISR (HORIZONTAL RANK BARS) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title mb-2">
                                 <span>Peringkat Capaian</span>
                             </div>
-                            
                             <div class="rank-bar-item">
                                 <div class="rank-bar-label">
                                     <span>Konsultasi Online</span>
@@ -816,7 +769,6 @@
                                     <div class="rank-bar-fill" id="barRankOnline" style="width: 0%;"></div>
                                 </div>
                             </div>
-
                             <div class="rank-bar-item">
                                 <div class="rank-bar-label">
                                     <span>Konsultasi Langsung</span>
@@ -826,7 +778,6 @@
                                     <div class="rank-bar-fill" id="barRankLangsung" style="width: 0%;"></div>
                                 </div>
                             </div>
-
                             <div class="rank-bar-item">
                                 <div class="rank-bar-label">
                                     <span>ISR Terdistribusi</span>
@@ -836,7 +787,6 @@
                                     <div class="rank-bar-fill" id="barRankDistribusi" style="width: 0%;"></div>
                                 </div>
                             </div>
-
                             <div class="rank-bar-item">
                                 <div class="rank-bar-label">
                                     <span>Total Konsultasi</span>
@@ -847,15 +797,14 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
 
                 </div>
             </div>
 
-            <!-- TABEL RINCIAN BULANAN (DIPERTAHANKAN) -->
-            <div class="table-card-wrapper p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
+            <!-- TABEL RINCIAN BULANAN -->
+            <div class="table-card-wrapper p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                     <h5 class="fw-bold text-dark m-0"><i class="bi bi-table me-2 text-primary"></i>Tabel Rekapitulasi Pelayanan & Distribusi ISR (<span id="lblTahunTabel">2026</span>)</h5>
                     <span class="badge bg-primary px-3 py-2" id="badgeTahunTabel">Tahun 2026</span>
                 </div>
@@ -873,6 +822,36 @@
                             </tr>
                         </thead>
                         <tbody id="tblBodyPerizinan"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TABEL DATA DISTRIBUSI ISR (BARU: DARI SHEET DISTRIBUSI ISR SARPRAS) -->
+            <div class="table-card-wrapper p-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div>
+                        <h5 class="fw-bold text-dark m-0">
+                            <i class="bi bi-file-earmark-spreadsheet-fill me-2 text-warning"></i>Data Distribusi ISR (<span id="lblTahunDistribusi">2026</span>)
+                        </h5>
+                        <small class="text-muted">Otomatis tersinkronisasi dari sheet <strong>DISTRIBUSI ISR</strong> yang diupload melalui menu Edit Data di Sarpras (dihitung mulai baris ke-5).</small>
+                    </div>
+                    <span class="badge bg-warning text-dark px-3 py-2 fw-bold" id="badgeTotalDistribusiRows">0 Baris Data</span>
+                </div>
+                <div class="table-responsive" style="max-height: 460px; overflow-y: auto;">
+                    <table class="table table-hover table-bordered table-striped table-custom align-middle mb-0 text-center">
+                        <thead id="tblHeadDistribusiIsr" style="position: sticky; top: 0; z-index: 2;">
+                            <tr>
+                                <th style="width: 50px;">No</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tblBodyDistribusiIsr">
+                            <tr>
+                                <td colspan="2" class="text-muted py-4">
+                                    <i class="bi bi-info-circle me-1"></i>Belum ada data Distribusi ISR yang diupload dari menu Sarpras.
+                                </td>
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -907,24 +886,22 @@
         let activeFirebaseRef = null;
 
         let perizinanMonths = [];
+        let perizinanMeta = {
+            totalTerdistribusiOverride: null,
+            distribusiHeaders: [],
+            distribusiList: []
+        };
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
         function getDefaultMonthsForYear(tahun) {
-            if (String(tahun) === '2026') {
-                return [
-                    { id: 1, bulan: "Januari", langsung: 28, online: 35, terdistribusi: 42 },
-                    { id: 2, bulan: "Februari", langsung: 32, online: 40, terdistribusi: 50 },
-                    { id: 3, bulan: "Maret", langsung: 25, online: 48, terdistribusi: 55 },
-                    { id: 4, bulan: "April", langsung: 42, online: 65, terdistribusi: 78 },
-                    { id: 5, bulan: "Mei", langsung: 30, online: 52, terdistribusi: 60 },
-                    { id: 6, bulan: "Juni", langsung: 35, online: 58, terdistribusi: 68 },
-                    { id: 7, bulan: "Juli", langsung: 38, online: 60, terdistribusi: 72 },
-                    { id: 8, bulan: "Agustus", langsung: 40, online: 64, terdistribusi: 80 },
-                    { id: 9, bulan: "September", langsung: 45, online: 70, terdistribusi: 88 },
-                    { id: 10, bulan: "Oktober", langsung: 0, online: 0, terdistribusi: 0 },
-                    { id: 11, bulan: "November", langsung: 0, online: 0, terdistribusi: 0 },
-                    { id: 12, bulan: "Desember", langsung: 0, online: 0, terdistribusi: 0 }
-                ];
-            }
             return Array.from({ length: 12 }, (_, i) => ({
                 id: i + 1,
                 bulan: bulanList[i],
@@ -936,8 +913,6 @@
 
         let lineChartInstance = null;
         let barChartInstance = null;
-
-        // GRAFIK BENTO COMMAND CENTER
         let radialPerizinanInstance = null;
         let radarPerizinanInstance = null;
         let gaugeLangsungInstance = null;
@@ -965,16 +940,28 @@
 
             activeFirebaseRef.on('value', (snapshot) => {
                 const data = snapshot.val();
-                if (data && data.months && Array.isArray(data.months)) {
-                    perizinanMonths = data.months;
+                if (data) {
+                    perizinanMonths = (data.months && Array.isArray(data.months))
+                        ? data.months
+                        : getDefaultMonthsForYear(tahun);
+
+                    perizinanMeta.distribusiHeaders = Array.isArray(data.distribusi_headers) ? data.distribusi_headers : [];
+                    perizinanMeta.distribusiList = Array.isArray(data.distribusi_list) ? data.distribusi_list : [];
+                    perizinanMeta.totalTerdistribusiOverride = (data.total_terdistribusi !== undefined && data.total_terdistribusi !== null)
+                        ? (parseInt(data.total_terdistribusi, 10) || 0)
+                        : null;
                 } else {
                     perizinanMonths = getDefaultMonthsForYear(tahun);
+                    perizinanMeta = { totalTerdistribusiOverride: null, distribusiHeaders: [], distribusiList: [] };
                 }
                 updateDashboard();
+                renderDistribusiIsrTable();
             }, (err) => {
                 console.warn("Error pemuatan data:", err.message);
                 perizinanMonths = getDefaultMonthsForYear(tahun);
+                perizinanMeta = { totalTerdistribusiOverride: null, distribusiHeaders: [], distribusiList: [] };
                 updateDashboard();
+                renderDistribusiIsrTable();
             });
         }
 
@@ -986,6 +973,7 @@
             document.getElementById('lblTahunSelected').textContent = tahun;
             document.getElementById('lblTahunChartPerizinan').textContent = tahun;
             document.getElementById('lblTahunTabel').textContent = tahun;
+            document.getElementById('lblTahunDistribusi').textContent = tahun;
             document.getElementById('badgeTahunTabel').textContent = "Tahun " + tahun;
 
             document.querySelectorAll('.dropdown-menu-tahun .dropdown-item').forEach(item => {
@@ -1029,7 +1017,7 @@
                             pointHoverRadius: 7
                         },
                         {
-                            label: 'Konsultasi Online (Virtual)',
+                            label: 'Konsultasi Online (WA)',
                             data: [],
                             borderColor: '#2dd4bf',
                             backgroundColor: gradOnline,
@@ -1148,7 +1136,6 @@
         }
 
         function initBentoSecondaryCharts() {
-            // 1. Radial Concentric (Top-Left)
             radialPerizinanInstance = new ApexCharts(document.getElementById('chartRadialPerizinan'), {
                 series: [0, 0, 0],
                 chart: { height: 155, type: 'radialBar', sparkline: { enabled: true } },
@@ -1165,11 +1152,10 @@
             });
             radialPerizinanInstance.render();
 
-            // 2. Radar Chart (Middle-Left)
             radarPerizinanInstance = new ApexCharts(document.getElementById('chartRadarPerizinan'), {
                 series: [
-                    { name: 'Triwulan I-II', data: [0, 0, 0, 0, 0] },
-                    { name: 'Triwulan III-IV', data: [0, 0, 0, 0, 0] }
+                    { name: 'Semester I', data: [0, 0, 0, 0, 0] },
+                    { name: 'Semester II', data: [0, 0, 0, 0, 0] }
                 ],
                 chart: { height: 185, type: 'radar', toolbar: { show: false } },
                 colors: ['#1d9bf0', '#2dd4bf'],
@@ -1194,7 +1180,6 @@
             });
             radarPerizinanInstance.render();
 
-            // 3. Three Bottom Gauges
             gaugeLangsungInstance = new ApexCharts(document.getElementById('chartGaugeLangsung'), createBentoGaugeOptions('#1d9bf0', 'Langsung'));
             gaugeLangsungInstance.render();
 
@@ -1204,7 +1189,6 @@
             gaugeDistribusiInstance = new ApexCharts(document.getElementById('chartGaugeDistribusi'), createBentoGaugeOptions('#fbbf24', 'Rasio ISR'));
             gaugeDistribusiInstance.render();
 
-            // 4. Donut Status (Middle-Right)
             donutPerizinanInstance = new ApexCharts(document.getElementById('chartDonutPerizinan'), {
                 series: [0, 0, 0],
                 chart: { height: 175, type: 'donut' },
@@ -1281,7 +1265,7 @@
                 tbody.innerHTML += `
                     <tr>
                         <td class="fw-bold">${idx + 1}</td>
-                        <td class="fw-bold text-dark">${m.bulan}</td>
+                        <td class="fw-bold text-dark">${escapeHtml(m.bulan)}</td>
                         <td class="fw-bold" style="color: #0f4c81;">${lng}</td>
                         <td class="fw-bold text-primary">${onl}</td>
                         <td class="fw-bold text-success bg-light">${totalKonsul}</td>
@@ -1292,12 +1276,16 @@
             });
 
             const totalKonsultasiAll = totLangsung + totOnline;
+            // Jika ada nilai total_terdistribusi dari sheet DISTRIBUSI ISR (jumlah baris mulai baris ke-5), gunakan itu di header utama
+            const finalTotalTerdistribusi = (perizinanMeta.distribusiList.length > 0)
+                ? perizinanMeta.distribusiList.length
+                : (perizinanMeta.totalTerdistribusiOverride !== null ? perizinanMeta.totalTerdistribusiOverride : totTerdistribusi);
 
-            // Update Top Cards
+            // Update Top 4 Header Stat Cards
             document.getElementById('lblTotalLangsung').textContent = totLangsung;
             document.getElementById('lblTotalOnline').textContent = totOnline;
             document.getElementById('lblTotalKonsultasi').textContent = totalKonsultasiAll;
-            document.getElementById('lblTotalTerdistribusi').textContent = totTerdistribusi;
+            document.getElementById('lblTotalTerdistribusi').textContent = finalTotalTerdistribusi;
 
             // Update Charts Utama
             lineChartInstance.data.datasets[0].data = arrLangsung;
@@ -1308,7 +1296,41 @@
             barChartInstance.update();
 
             // Sinkronisasi Bento Grid Visuals
-            syncBentoPerizinanVisuals(totLangsung, totOnline, totalKonsultasiAll, totTerdistribusi, monthlyStats, lastActiveMonth);
+            syncBentoPerizinanVisuals(totLangsung, totOnline, totalKonsultasiAll, finalTotalTerdistribusi, monthlyStats, lastActiveMonth);
+        }
+
+        function renderDistribusiIsrTable() {
+            const thead = document.getElementById('tblHeadDistribusiIsr');
+            const tbody = document.getElementById('tblBodyDistribusiIsr');
+            const badge = document.getElementById('badgeTotalDistribusiRows');
+
+            const headers = perizinanMeta.distribusiHeaders || [];
+            const rows = perizinanMeta.distribusiList || [];
+
+            badge.textContent = `${rows.length} Baris Data`;
+
+            if (rows.length === 0) {
+                thead.innerHTML = `<tr><th style="width: 50px;">No</th><th>Data Distribusi ISR</th></tr>`;
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="2" class="text-muted py-4">
+                            <i class="bi bi-info-circle me-1"></i>Belum ada data Distribusi ISR yang diupload dari menu Edit Data Sarpras (Sheet <strong>DISTRIBUSI ISR</strong> mulai baris ke-5).
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            const colCount = headers.length > 0 ? headers.length : (Array.isArray(rows[0]) ? rows[0].length : 0);
+            const finalHeaders = Array.from({ length: colCount }, (_, i) => headers[i] || `Kolom ${i + 1}`);
+
+            thead.innerHTML = `<tr><th style="width: 50px;">No</th>${finalHeaders.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr>`;
+            tbody.innerHTML = rows.map((r, idx) => {
+                const cells = Array.isArray(r) ? r : Object.values(r || {});
+                return `<tr>
+                    <td class="fw-bold">${idx + 1}</td>
+                    ${finalHeaders.map((_, cIdx) => `<td class="text-start">${escapeHtml(cells[cIdx] ?? '-')}</td>`).join('')}
+                </tr>`;
+            }).join('');
         }
 
         function syncBentoPerizinanVisuals(totLangsung, totOnline, totalKonsultasiAll, totTerdistribusi, monthlyStats, lastActiveMonth) {
@@ -1317,13 +1339,11 @@
             const totalAllService = totalKonsultasiAll + totTerdistribusi;
             const pctDistRatio = totalAllService > 0 ? Math.min(100, Math.round((totTerdistribusi / totalAllService) * 100)) : 0;
 
-            // Update Hero Metrics di Panel Tengah
             document.getElementById('lblHeroKonsultasi').textContent = totalKonsultasiAll;
             document.getElementById('badgeHeroLangsung').textContent = `${pctLangsungNum}% Langsung`;
             document.getElementById('lblHeroTerdistribusi').textContent = totTerdistribusi;
             document.getElementById('badgeHeroOnline').textContent = `${pctOnlineNum}% Online`;
 
-            // Update Top 5 Bulan Konsultasi Terbanyak Strip (No.1 - No.5)
             const top5 = [...monthlyStats].sort((a, b) => b.totalKonsul - a.totalKonsul).slice(0, 5);
             const top5Container = document.getElementById('containerTop5Perizinan');
             if (top5Container) {
@@ -1331,12 +1351,11 @@
                     <div class="col top5-item">
                         <div class="rank-no">No.${i + 1}</div>
                         <div class="rank-val">${m.totalKonsul}</div>
-                        <div class="rank-month">${m.bulan}</div>
+                        <div class="rank-month">${escapeHtml(m.bulan)}</div>
                     </div>
                 `).join('');
             }
 
-            // Update Radial Arcs & Legend (Top-Left)
             document.getElementById('lblPctLangsung').textContent = `${pctLangsungNum}%`;
             document.getElementById('lblPctOnline').textContent = `${pctOnlineNum}%`;
             document.getElementById('lblPctDistRatio').textContent = `${pctDistRatio}%`;
@@ -1344,7 +1363,6 @@
                 radialPerizinanInstance.updateSeries([pctLangsungNum, pctOnlineNum, pctDistRatio]);
             }
 
-            // Update Radar Chart (Middle-Left: Semester 1 vs Semester 2)
             const sem1 = monthlyStats.slice(0, 6);
             const sem2 = monthlyStats.slice(6, 12);
             const sumField = (arr, field) => arr.reduce((a, b) => a + (b[field] || 0), 0);
@@ -1358,7 +1376,6 @@
                 ]);
             }
 
-            // Update 3 Bottom Gauges
             document.getElementById('lblGaugeValLangsung').textContent = totLangsung;
             document.getElementById('lblGaugeValOnline').textContent = totOnline;
             document.getElementById('lblGaugeValDistribusi').textContent = totTerdistribusi;
@@ -1367,7 +1384,6 @@
             if (gaugeOnlineInstance) gaugeOnlineInstance.updateSeries([pctOnlineNum]);
             if (gaugeDistribusiInstance) gaugeDistribusiInstance.updateSeries([pctDistRatio]);
 
-            // Update Panel "Terakhir" (Top-Right)
             const activeInfo = lastActiveMonth || monthlyStats[0];
             if (activeInfo) {
                 const blnPad = String(activeInfo.id || 1).padStart(2, '0');
@@ -1377,12 +1393,10 @@
                 document.getElementById('lblLastPerizinanDist').textContent = `ISR Terdistribusi: ${activeInfo.terdistribusi} Dokumen`;
             }
 
-            // Update Donut Chart (Middle-Right)
             if (donutPerizinanInstance) {
                 donutPerizinanInstance.updateSeries([totLangsung, totOnline, totTerdistribusi]);
             }
 
-            // Update Horizontal Rank Bars (Bottom-Right)
             const maxVal = Math.max(totLangsung, totOnline, totTerdistribusi, totalKonsultasiAll, 1);
             document.getElementById('lblRankOnline').textContent = totOnline;
             document.getElementById('barRankOnline').style.width = `${Math.round((totOnline / maxVal) * 100)}%`;
