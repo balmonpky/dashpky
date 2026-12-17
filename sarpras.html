@@ -300,7 +300,7 @@
                     <img src="Logo Balmon Palangkaraya fix.png" alt="Logo Balmon" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/94/Logo_Kementerian_Komunikasi_dan_Informatika_Republik_Indonesia.png'">
                 </div>
                 <div class="d-none d-sm-block">
-                    <span class="text-white d-block fs-6 tracking-wide">ENTERPRISE KPI DASHBOARD SARPRAS & LAYANAN</span>
+                    <span class="text-white d-block fs-6 tracking-wide">ENTERPRISE KPI DASHBOARD SARPRAS &amp; LAYANAN</span>
                     <small class="text-warning fw-semibold" style="font-size: 0.75rem;">BALMON SFR KELAS II PALANGKARAYA</small>
                 </div>
             </a>
@@ -316,7 +316,7 @@
     <!-- SIDEBAR AUTO-HIDE -->
     <aside class="sidebar-autohide">
         <div class="sidebar-header">
-            <span>LAYANAN & PERIZINAN</span>
+            <span>LAYANAN &amp; PERIZINAN</span>
         </div>
         <ul class="sidebar-menu">
             <li class="menu-item">
@@ -344,9 +344,9 @@
                 </a>
             </li>
             <li class="menu-item">
-                <a href="perizinan.html" class="menu-link" title="Pelayanan & Perizinan">
+                <a href="perizinan.html" class="menu-link" title="Pelayanan &amp; Perizinan">
                     <span class="menu-icon" style="color: #c084fc;"><i class="bi bi-award-fill"></i></span>
-                    <span class="menu-text">Pelayanan & Perizinan</span>
+                    <span class="menu-text">Pelayanan &amp; Perizinan</span>
                 </a>
             </li>
             <li class="menu-item">
@@ -356,15 +356,15 @@
                 </a>
             </li>
             <li class="menu-item">
-                <a href="fungsi_monitoring.html" class="menu-link" title="Operasional & Monitoring">
+                <a href="fungsi_monitoring.html" class="menu-link" title="Operasional &amp; Monitoring">
                     <span class="menu-icon" style="color: #38bdf8;"><i class="bi bi-display"></i></span>
                     <span class="menu-text">Fungsi Monitoring</span>
                 </a>
             </li>
             <li class="menu-item">
-                <a href="ikm.html" class="menu-link" title="IKM & IIPP">
+                <a href="ikm.html" class="menu-link" title="IKM &amp; IIPP">
                     <span class="menu-icon" style="color: #fbbf24;"><i class="bi bi-star-fill"></i></span>
-                    <span class="menu-text">IKM & IIPP</span>
+                    <span class="menu-text">IKM &amp; IIPP</span>
                 </a>
             </li>
         </ul>
@@ -378,7 +378,7 @@
             <div class="dashboard-top-bar">
                 <div class="dashboard-title">
                     <h2>EXECUTIVE PERFORMANCE MONITOR</h2>
-                    <p>Tim Kerja Sarana Prasarana, Monitoring Spectrum & Layanan Publik</p>
+                    <p>Tim Kerja Sarana Prasarana, Monitoring Spectrum &amp; Layanan Publik</p>
                 </div>
                 
                 <div class="d-flex align-items-center gap-2">
@@ -476,7 +476,7 @@
                         <div class="chart-card-header">
                             <div class="chart-card-title">
                                 <i class="bi bi-graph-up-arrow"></i>
-                                <span>SERVICE & REVENUE GROWTH (<span id="lblChartLineTahun">2026</span>)</span>
+                                <span>SERVICE &amp; REVENUE GROWTH (<span id="lblChartLineTahun">2026</span>)</span>
                             </div>
                             <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">Realtime Sync</span>
                         </div>
@@ -528,7 +528,7 @@
                         <div class="chart-card-header">
                             <div class="chart-card-title">
                                 <i class="bi bi-speedometer2"></i>
-                                <span>IKM & IIPP SATISFACTION</span>
+                                <span>IKM &amp; IIPP SATISFACTION</span>
                             </div>
                         </div>
                         <div id="chartGaugeSatisfaction" style="min-height: 240px;"></div>
@@ -589,7 +589,7 @@
     <!-- FOOTER -->
     <footer class="footer-custom">
         <div class="container fw-medium">
-            &copy; <script>document.write(new Date().getFullYear())</script> Enterprise KPI Dashboard - Tim Kerja Sarpras & Layanan Balmon Palangka Raya.
+            &copy; <script>document.write(new Date().getFullYear())</script> Enterprise KPI Dashboard - Tim Kerja Sarpras &amp; Layanan Balmon Palangka Raya.
         </div>
     </footer>
 
@@ -609,7 +609,7 @@
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 pb-3 border-bottom">
                         <div>
                             <div class="fw-bold text-dark fs-6">Satu Menu Import untuk Seluruh Dashboard Sarpras</div>
-                            <small class="text-muted">Unggah file <strong>MASTER DATA CAPAIAN SARPEL (.xlsx / .xls)</strong> setiap bulan. Sistem otomatis membaca 9 sheet (termasuk <code>PELAYANAN &amp; PERIZINAN</code> + <code>DISTRIBUSI ISR</code>), menggabungkan Aset + Fungsi Monitoring, dan memfilter 5 subkomponen Realisasi Anggaran.</small>
+                            <small class="text-muted">Unggah file <strong>MASTER DATA CAPAIAN SARPEL (.xlsx / .xls)</strong> setiap bulan. Sistem otomatis membaca 9 sheet (termasuk <code>PELAYANAN &amp; PERIZINAN</code> + <code>DISTRIBUSI ISR</code>), mengelompokkan <code>ASET PERANGKAT</code> per Kolom I (Bulan) dan <code>FUNGSI MONITORING</code> per Kolom K (Bulan), serta memfilter 5 subkomponen Realisasi Anggaran.</small>
                         </div>
                         <div class="d-flex align-items-center gap-2 bg-white px-3 py-1.5 rounded-3 border shadow-sm">
                             <i class="bi bi-calendar3 text-primary fw-bold"></i>
@@ -971,6 +971,27 @@
             return patterns.findIndex(re => re.test(s));
         }
 
+        // Helper khusus membaca nomor bulan 1..12 (mendukung angka 1-12 atau teks nama bulan)
+        function parseMonthNumber(val) {
+            if (val === null || val === undefined || val === '') return null;
+            if (typeof val === 'number' && isFinite(val)) {
+                const n = Math.round(val);
+                if (n >= 1 && n <= 12) return n;
+                if (n > 20000 && n < 80000) {
+                    const dp = excelDateToParts(n);
+                    return dp ? dp.m + 1 : null;
+                }
+            }
+            const s = cleanSingleLine(val);
+            if (!s) return null;
+            if (/^\d{1,2}$/.test(s)) {
+                const n = parseInt(s, 10);
+                if (n >= 1 && n <= 12) return n;
+            }
+            const mIdx = monthNameToIndex(s);
+            return mIdx >= 0 ? mIdx + 1 : null;
+        }
+
         function findSheetName(workbook, aliases) {
             const names = workbook.SheetNames || [];
             for (const alias of aliases) {
@@ -1330,7 +1351,7 @@
             };
         }
 
-        // 3. SHEET BHP (UPDATED: Kolom K = TGL TERBIT acuan line chart bulanan, Kolom M = Type Invoice dengan grouping Reminder)
+        // 3. SHEET BHP
         function parseSheetBhp(workbook) {
             const sheetName = findSheetName(workbook, ['BHP']);
             if (!sheetName) return { found: false, title: 'Penagihan BHP', warnings: ['Sheet "BHP" tidak ditemukan.'] };
@@ -1362,9 +1383,9 @@
             const cPeriode = colIdx('PERIODE AWAL INVOICE', 7);
             const cNilai = colIdx('NILAI INVOICE', 8);
             const cStatus = colIdx('STATUS INVOICE', 9);
-            const cTerbit = colIdx('TGL TERBIT', 10);       // Kolom K (index 10) -> acuan bulan line chart
+            const cTerbit = colIdx('TGL TERBIT', 10);
             const cJatuhTempo = colIdx('TGL JATUH TEMPO', 11);
-            const cTipe = colIdx('TIPE INVOICE', 12);        // Kolom M (index 12) -> Type Invoice
+            const cTipe = colIdx('TIPE INVOICE', 12);
             const cMetode = colIdx('METODE PENYAMPAIAN', 13);
             const cDetail = colIdx('DETAIL PENYAMPAIAN', 14);
             const cTglSampai = colIdx('TGL PENYAMPAIAN', 15);
@@ -1378,7 +1399,6 @@
             let annualCount = 0, renewalCount = 0, newCount = 0, reminderCount = 0;
             let paidCount = 0, notPaidCount = 0, totalNilai = 0;
 
-            // Array agregasi bulanan (index 0 = Jan .. 11 = Des) berdasarkan Kolom K (TGL TERBIT)
             const bulananTotal = Array(12).fill(0);
             const bulananAnnual = Array(12).fill(0);
             const bulananRenewal = Array(12).fill(0);
@@ -1398,7 +1418,6 @@
                 const noInvoice = cleanSingleLine(row[cNoInv]);
                 if (!namaPemegangIzin && !noInvoice) continue;
 
-                // Kolom M (Type Invoice): Annual, Renewal, New, Reminder (termasuk Reminder 1, Reminder 2, dst / typo Remider)
                 const rawTipe = cleanSingleLine(row[cTipe]) || 'ANNUAL';
                 const tipeUpper = rawTipe.toUpperCase();
                 let tipeKategori = 'ANNUAL';
@@ -1417,7 +1436,6 @@
                     annualCount++;
                 }
 
-                // Kolom K (TGL TERBIT): acuan bulan untuk line chart capaian BHP setiap bulan
                 const rawTerbit = row[cTerbit];
                 const terbitParts = excelDateToParts(rawTerbit);
                 let bulanTerbitIdx = -1;
@@ -1527,7 +1545,6 @@
             let totalOnline = 0;
             const warnings = [];
 
-            // --- BACA SHEET PELAYANAN & PERIZINAN ---
             if (sheetName) {
                 const rows = sheetToMatrix(workbook, sheetName);
                 let headerIdx = -1;
@@ -1549,7 +1566,7 @@
 
                     const dParts = excelDateToParts(row[1]);
                     const perusahaan = cleanSingleLine(row[4]);
-                    const metodeClean = cleanSingleLine(row[8]); // Kolom I (Metode)
+                    const metodeClean = cleanSingleLine(row[8]);
                     if (!dParts && !perusahaan && !metodeClean) continue;
                     if (dParts && targetYear && dParts.y !== targetYear) continue;
 
@@ -1588,7 +1605,6 @@
                 warnings.push('Sheet "PELAYANAN & PERIZINAN" tidak ditemukan.');
             }
 
-            // --- BACA SHEET DISTRIBUSI ISR (Mulai baris ke-5 / index 4) ---
             let distHeaders = [];
             let distList = [];
             let totalTerdistribusi = 0;
@@ -1706,7 +1722,8 @@
             };
         }
 
-        // 5 & 6. GABUNGAN SHEET ASET PERANGKAT + FUNGSI MONITORING
+        // 5 & 6. GABUNGAN SHEET ASET PERANGKAT (Kolom I = Bulan) + FUNGSI MONITORING (Kolom K = Bulan)
+        // DIPERBAIKI: Dikelompokkan PER BULAN, bukan total keseluruhan baris sheet!
         function parseSheetsMonitoring(workbook, existing, targetYear) {
             const asetSheetName = findSheetName(workbook, ['ASET PERANGKAT', 'SLA PERANGKAT']);
             const monSheetName = findSheetName(workbook, ['FUNGSI MONITORING', 'MONITORING']);
@@ -1714,12 +1731,18 @@
                 return { found: false, title: 'Fungsi Monitoring & Aset', warnings: ['Sheet "ASET PERANGKAT" dan "FUNGSI MONITORING" tidak ditemukan.'] };
             }
 
-            const asetList = [];
-            const stasiunList = [];
-            const warnings = [];
-            let detectedBulan = null;
-            let detectedTahun = targetYear;
+            const oldSla = (existing && existing.sla_monitoring) ? existing.sla_monitoring : {};
+            const oldMonths = Array.isArray(oldSla.months) ? oldSla.months : defaultSlaMonths;
+            const asetByMonth = { ...(oldSla.aset_perangkat_by_month || {}) };
+            const stasiunByMonth = { ...(oldSla.stasiun_by_month || {}) };
 
+            const importedAsetByMonth = {};     // { "1": [...], "2": [...] }
+            const importedStasiunByMonth = {};  // { "1": [...], "2": [...] }
+            const warnings = [];
+            let totalAsetRows = 0;
+            let totalStasiunRows = 0;
+
+            // 1. Baca Sheet ASET PERANGKAT -> Kelompokkan berdasarkan Kolom I (index 8 = Bulan)
             if (asetSheetName) {
                 const rows = sheetToMatrix(workbook, asetSheetName);
                 let headerIdx = -1;
@@ -1736,12 +1759,15 @@
                     const namaBarang = cleanSingleLine(row[1]);
                     const namaStasiun = cleanSingleLine(row[3]);
                     if (!namaBarang && !namaStasiun) continue;
-                    const bNum = parseInt(row[8], 10) || null;
+
+                    const bNum = parseMonthNumber(row[8]); // Kolom I (index 8) = Bulan
                     const tNum = parseInt(row[9], 10) || targetYear;
-                    if (bNum && !detectedBulan) detectedBulan = bNum;
-                    if (tNum) detectedTahun = tNum;
-                    asetList.push({
-                        no: Math.round(toNumber(row[0], asetList.length + 1)),
+                    if (!bNum) continue; // Lewati baris tanpa bulan valid di Kolom I
+
+                    const mKey = String(bNum);
+                    if (!importedAsetByMonth[mKey]) importedAsetByMonth[mKey] = [];
+                    importedAsetByMonth[mKey].push({
+                        no: importedAsetByMonth[mKey].length + 1,
                         namaBarang,
                         merk: cleanSingleLine(row[2]),
                         namaStasiun,
@@ -1752,11 +1778,13 @@
                         bulan: bNum,
                         tahun: tNum
                     });
+                    totalAsetRows++;
                 }
             } else {
                 warnings.push('Sheet "ASET PERANGKAT" tidak ditemukan.');
             }
 
+            // 2. Baca Sheet FUNGSI MONITORING -> Kelompokkan berdasarkan Kolom K (index 10 = Bulan)
             if (monSheetName) {
                 const rows = sheetToMatrix(workbook, monSheetName);
                 let headerIdx = -1;
@@ -1772,12 +1800,15 @@
                     if (!row) continue;
                     const namaStasiun = cleanSingleLine(row[1]);
                     if (!namaStasiun) continue;
-                    const bNum = parseInt(row[10], 10) || detectedBulan;
-                    const tNum = parseInt(row[11], 10) || detectedTahun;
-                    if (bNum) detectedBulan = bNum;
-                    if (tNum) detectedTahun = tNum;
-                    stasiunList.push({
-                        no: Math.round(toNumber(row[0], stasiunList.length + 1)),
+
+                    const bNum = parseMonthNumber(row[10]); // Kolom K (index 10) = Bulan
+                    const tNum = parseInt(row[11], 10) || targetYear;
+                    if (!bNum) continue; // Lewati baris tanpa bulan valid di Kolom K
+
+                    const mKey = String(bNum);
+                    if (!importedStasiunByMonth[mKey]) importedStasiunByMonth[mKey] = [];
+                    importedStasiunByMonth[mKey].push({
+                        no: importedStasiunByMonth[mKey].length + 1,
                         namaStasiun,
                         jenisStasiun: cleanSingleLine(row[2]),
                         totalAset: Math.round(toNumber(row[3], 0)),
@@ -1790,13 +1821,13 @@
                         bulan: bNum,
                         tahun: tNum
                     });
+                    totalStasiunRows++;
                 }
             } else {
                 warnings.push('Sheet "FUNGSI MONITORING" tidak ditemukan.');
             }
 
-            const oldSla = (existing && existing.sla_monitoring) ? existing.sla_monitoring : {};
-            const oldMonths = Array.isArray(oldSla.months) ? oldSla.months : defaultSlaMonths;
+            // 3. Gabungkan bulan yang ada di Excel dengan data bulan existing di Firebase
             const months = bulanListEng.map((b, idx) => {
                 const old = oldMonths[idx] || {};
                 return {
@@ -1812,81 +1843,120 @@
                 };
             });
 
-            const targetBulan = detectedBulan || (new Date().getMonth() + 1);
-            const mIdx = Math.max(0, Math.min(11, targetBulan - 1));
+            const importedMonthNums = [...new Set([
+                ...Object.keys(importedAsetByMonth).map(Number),
+                ...Object.keys(importedStasiunByMonth).map(Number)
+            ])].filter(n => n >= 1 && n <= 12).sort((a, b) => a - b);
 
-            let totAset = 0, totBaik = 0, totRusak = 0;
-            let tetapTot = 0, tetapBaik = 0, bergTot = 0, bergBaik = 0;
-            let sumSlaStation = 0;
+            importedMonthNums.forEach(bNum => {
+                const mKey = String(bNum);
+                const mIdx = bNum - 1;
 
-            if (stasiunList.length > 0) {
-                stasiunList.forEach(st => {
-                    totAset += st.totalAset;
-                    totBaik += st.asetBaik;
-                    totRusak += st.asetRusak;
-                    sumSlaStation += toNumber(st.slaValue, 0);
-                    if (/bergerak|mobile/i.test(st.jenisStasiun)) {
-                        bergTot += st.totalAset;
-                        bergBaik += st.asetBaik;
-                    } else {
-                        tetapTot += st.totalAset;
-                        tetapBaik += st.asetBaik;
-                    }
-                });
-            } else if (asetList.length > 0) {
-                asetList.forEach(a => {
-                    const isBaik = a.kondisi === 'BAIK';
-                    totAset++;
-                    if (isBaik) totBaik++; else totRusak++;
-                    if (/bergerak|mobile/i.test(a.jenisStasiun)) {
-                        bergTot++;
-                        if (isBaik) bergBaik++;
-                    } else {
-                        tetapTot++;
-                        if (isBaik) tetapBaik++;
-                    }
-                });
-            }
+                if (importedAsetByMonth[mKey] && importedAsetByMonth[mKey].length > 0) {
+                    asetByMonth[mKey] = importedAsetByMonth[mKey];
+                }
+                if (importedStasiunByMonth[mKey] && importedStasiunByMonth[mKey].length > 0) {
+                    stasiunByMonth[mKey] = importedStasiunByMonth[mKey];
+                }
 
-            const slaTotalNum = totAset > 0 ? (totBaik / totAset) * 100 : 0;
-            const slaTetapNum = tetapTot > 0 ? (tetapBaik / tetapTot) * 100 : 0;
-            const slaBergNum = bergTot > 0 ? (bergBaik / bergTot) * 100 : 0;
-            const slaRataStasiun = stasiunList.length > 0 ? (sumSlaStation / stasiunList.length) : slaTotalNum;
+                const mAset = importedAsetByMonth[mKey] || asetByMonth[mKey] || [];
+                const mStasiun = importedStasiunByMonth[mKey] || stasiunByMonth[mKey] || [];
 
-            months[mIdx] = {
-                id: mIdx + 1,
-                bulan: `${bulanListEng[mIdx]} ${detectedTahun}`,
-                total_aset: totAset,
-                baik: totBaik,
-                rusak: totRusak,
-                sla_total: slaTotalNum.toFixed(2) + '%',
-                sla_tetap: slaTetapNum.toFixed(2) + '%',
-                sla_bergerak: slaBergNum.toFixed(2) + '%',
-                sla_rata_stasiun: slaRataStasiun.toFixed(2) + '%',
-                status_kunci: months[mIdx].status_kunci || 'TERKUNCI'
-            };
+                let totAset = 0, totBaik = 0, totRusak = 0;
+                let tetapTot = 0, tetapBaik = 0, bergTot = 0, bergBaik = 0;
+                let sumSlaStation = 0;
 
-            const asetByMonth = { ...(oldSla.aset_perangkat_by_month || {}) };
-            const stasiunByMonth = { ...(oldSla.stasiun_by_month || {}) };
-            if (asetList.length > 0) asetByMonth[String(targetBulan)] = asetList;
-            if (stasiunList.length > 0) stasiunByMonth[String(targetBulan)] = stasiunList;
+                if (mStasiun.length > 0) {
+                    mStasiun.forEach(st => {
+                        totAset += st.totalAset;
+                        totBaik += st.asetBaik;
+                        totRusak += st.asetRusak;
+                        sumSlaStation += toNumber(st.slaValue, 0);
+                        if (/bergerak|mobile/i.test(st.jenisStasiun)) {
+                            bergTot += st.totalAset;
+                            bergBaik += st.asetBaik;
+                        } else {
+                            tetapTot += st.totalAset;
+                            tetapBaik += st.asetBaik;
+                        }
+                    });
+                } else if (mAset.length > 0) {
+                    mAset.forEach(a => {
+                        const isBaik = a.kondisi === 'BAIK';
+                        totAset++;
+                        if (isBaik) totBaik++; else totRusak++;
+                        if (/bergerak|mobile/i.test(a.jenisStasiun)) {
+                            bergTot++;
+                            if (isBaik) bergBaik++;
+                        } else {
+                            tetapTot++;
+                            if (isBaik) tetapBaik++;
+                        }
+                    });
+                }
 
-            warnings.push(`Data Excel memuat Bulan ${bulanListFull[mIdx]} ${detectedTahun}; data bulan lain di Firebase tetap dipertahankan.`);
+                const slaTotalNum = totAset > 0 ? (totBaik / totAset) * 100 : 0;
+                const slaTetapNum = tetapTot > 0 ? (tetapBaik / tetapTot) * 100 : 0;
+                const slaBergNum = bergTot > 0 ? (bergBaik / bergTot) * 100 : 0;
+                const slaRataStasiun = mStasiun.length > 0 ? (sumSlaStation / mStasiun.length) : slaTotalNum;
+
+                months[mIdx] = {
+                    id: bNum,
+                    bulan: `${bulanListEng[mIdx]} ${targetYear}`,
+                    total_aset: totAset,
+                    baik: totBaik,
+                    rusak: totRusak,
+                    sla_total: slaTotalNum.toFixed(2) + '%',
+                    sla_tetap: slaTetapNum.toFixed(2) + '%',
+                    sla_bergerak: slaBergNum.toFixed(2) + '%',
+                    sla_rata_stasiun: slaRataStasiun.toFixed(2) + '%',
+                    status_kunci: months[mIdx].status_kunci || 'TERKUNCI'
+                };
+            });
+
+            // 4. Hitung rata-rata capaian SLA dari seluruh bulan aktif (untuk KPI k3 di main header)
+            let activeSlaTotalSum = 0, activeSlaTetapSum = 0, activeSlaBergSum = 0;
+            let activeMonthCount = 0;
+            months.forEach(mo => {
+                if (!mo) return;
+                const tAset = parseInt(mo.total_aset, 10) || 0;
+                const sTot = toNumber(mo.sla_total, 0);
+                if (tAset > 0 || sTot > 0) {
+                    activeSlaTotalSum += sTot;
+                    activeSlaTetapSum += toNumber(mo.sla_tetap, 0);
+                    activeSlaBergSum += toNumber(mo.sla_bergerak, 0);
+                    activeMonthCount++;
+                }
+            });
+
+            const avgSlaTotal = activeMonthCount > 0 ? parseFloat((activeSlaTotalSum / activeMonthCount).toFixed(2)) : 0;
+            const avgSlaTetap = activeMonthCount > 0 ? parseFloat((activeSlaTetapSum / activeMonthCount).toFixed(2)) : 0;
+            const avgSlaBerg = activeMonthCount > 0 ? parseFloat((activeSlaBergSum / activeMonthCount).toFixed(2)) : 0;
+
+            const latestBulan = importedMonthNums.length > 0
+                ? importedMonthNums[importedMonthNums.length - 1]
+                : (oldSla.bulan_aktif || (new Date().getMonth() + 1));
+            const latestKey = String(latestBulan);
+
+            const bulanNamesText = importedMonthNums.map(b => bulanListFull[b - 1]).join(', ');
+            warnings.push(`Data dikelompokkan per bulan (Kol. I Aset & Kol. K Monitoring): ${bulanNamesText || '-'}. Bulan lain yang sudah ada di Firebase tetap dipertahankan.`);
 
             return {
-                found: asetList.length > 0 || stasiunList.length > 0,
+                found: importedMonthNums.length > 0,
                 sheetName: [asetSheetName, monSheetName].filter(Boolean).join(' + '),
                 title: 'Fungsi Monitoring & Aset',
                 warnings,
-                kpiSlaNum: parseFloat(slaTotalNum.toFixed(2)),
-                summary: `${bulanListFull[mIdx]} ${detectedTahun} • ${stasiunList.length} stasiun, ${totAset} aset (${totBaik} baik, ${totRusak} rusak) • SLA Aset: ${slaTotalNum.toFixed(2)}% (Tetap/Transp: ${slaTetapNum.toFixed(2)}%, Bergerak: ${slaBergNum.toFixed(2)}%) • Rata-rata stasiun: ${slaRataStasiun.toFixed(2)}%`,
+                kpiSlaNum: avgSlaTotal,
+                summary: `${importedMonthNums.length} bulan terbaca (${bulanNamesText || '-'}) • ${totalStasiunRows} baris stasiun, ${totalAsetRows} baris aset • Rata-rata SLA Tahunan: ${avgSlaTotal.toFixed(2)}% (Tetap/Transp: ${avgSlaTetap.toFixed(2)}%, Bergerak: ${avgSlaBerg.toFixed(2)}%)`,
                 data: {
                     months,
-                    bulan_aktif: targetBulan,
-                    tahun_aktif: detectedTahun,
-                    sla_rata_stasiun: slaRataStasiun.toFixed(2) + '%',
-                    aset_perangkat: asetList.length > 0 ? asetList : (oldSla.aset_perangkat || []),
-                    stasiun_list: stasiunList.length > 0 ? stasiunList : (oldSla.stasiun_list || []),
+                    bulan_aktif: latestBulan,
+                    tahun_aktif: targetYear,
+                    sla_avg_total: avgSlaTotal.toFixed(2) + '%',
+                    sla_avg_tetap: avgSlaTetap.toFixed(2) + '%',
+                    sla_avg_bergerak: avgSlaBerg.toFixed(2) + '%',
+                    aset_perangkat: asetByMonth[latestKey] || oldSla.aset_perangkat || [],
+                    stasiun_list: stasiunByMonth[latestKey] || oldSla.stasiun_list || [],
                     aset_perangkat_by_month: asetByMonth,
                     stasiun_by_month: stasiunByMonth,
                     terakhir_update: new Date().toLocaleDateString('id-ID')
