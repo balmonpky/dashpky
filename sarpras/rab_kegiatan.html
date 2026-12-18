@@ -196,6 +196,40 @@
             margin: 1rem 0 0.75rem 0;
         }
 
+        /* TABEL SISA ANGGARAN */
+        .table-sisa-wrapper {
+            max-height: 290px;
+            overflow-y: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .table-sisa {
+            margin-bottom: 0;
+            font-size: 0.78rem;
+            color: #e2e8f0;
+        }
+        .table-sisa thead th {
+            position: sticky;
+            top: 0;
+            background: #071936;
+            color: #93c5fd;
+            z-index: 2;
+            border-bottom: 1px solid #1d4ed8;
+            white-space: nowrap;
+        }
+        .table-sisa tbody tr {
+            background-color: rgba(7, 25, 54, 0.55);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        .table-sisa tbody tr:hover {
+            background-color: rgba(56, 189, 248, 0.14);
+        }
+        .table-sisa tbody tr.row-kegiatan {
+            background-color: rgba(30, 58, 138, 0.45);
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
         /* LAMPIRAN RAB FORMAL (PREVIEW KERTAS A4) */
         .rab-paper-wrapper {
             background: #e2e8f0;
@@ -396,14 +430,20 @@
             <div class="header-banner mb-4 no-print">
                 <div>
                     <h3 class="fw-bold mb-1">RENCANA ANGGARAN BIAYA (RAB) KEGIATAN</h3>
-                    <h6 class="fw-light mb-0 text-white-50">Terintegrasi otomatis dengan Firebase &bull; Cetak/Download Lampiran RAB Formal (A4)</h6>
+                    <h6 class="fw-light mb-0 text-white-50">Terintegrasi otomatis dengan seluruh sheet Realisasi Anggaran dari Sarpras &amp; Firebase</h6>
                 </div>
                 <div class="d-flex flex-wrap gap-2 align-items-center">
                     <select id="selTahun" class="form-select form-select-sm fw-bold rounded-pill px-3" style="width: auto;" onchange="loadAnggaranFromFirebase()">
                         <option value="2025">TA. 2025</option>
                         <option value="2026" selected>TA. 2026</option>
                         <option value="2027">TA. 2027</option>
+                        <option value="2028">TA. 2028</option>
+                        <option value="2029">TA. 2029</option>
+                        <option value="2030">TA. 2030</option>
                     </select>
+                    <button class="btn btn-outline-light btn-sm fw-bold rounded-pill px-3" onclick="loadAnggaranFromFirebase()" title="Muat ulang data terbaru dari Firebase">
+                        <i class="bi bi-arrow-clockwise me-1"></i> Sync DB
+                    </button>
                     <button class="btn btn-light btn-sm fw-bold rounded-pill px-3 text-primary" onclick="window.print()">
                         <i class="bi bi-printer-fill me-1"></i> Cetak / Download PDF
                     </button>
@@ -430,14 +470,79 @@
                     <div class="card-kpi kpi-emerald">
                         <span class="small fw-bold text-secondary text-uppercase">Sisa Akun Akomodasi</span>
                         <h4 class="fw-bold text-success mb-0 mt-1" id="kpiSisaAkomodasi">Rp 0</h4>
-                        <small class="text-muted" id="kpiAkunAkomodasiLabel">Akun: 524111</small>
+                        <small class="text-muted d-block" id="kpiAkunAkomodasiLabel">Akun: 524111</small>
+                        <small class="fw-semibold" id="kpiSisaAkhirAkomodasi">Setelah RAB: Rp 0</small>
                     </div>
                 </div>
                 <div class="col-6 col-lg-3">
                     <div class="card-kpi kpi-purple">
                         <span class="small fw-bold text-secondary text-uppercase">Sisa Akun Kendaraan</span>
                         <h4 class="fw-bold mb-0 mt-1" style="color:#7c3aed;" id="kpiSisaKendaraan">Rp 0</h4>
-                        <small class="text-muted" id="kpiAkunKendaraanLabel">Akun: 521219</small>
+                        <small class="text-muted d-block" id="kpiAkunKendaraanLabel">Akun: 521219</small>
+                        <small class="fw-semibold" id="kpiSisaAkhirKendaraan">Setelah RAB: Rp 0</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL MONITORING & PENGGUNAAN SISA ANGGARAN (SELURUH SHEET REALISASI) -->
+            <div class="cc-panel mb-4 no-print">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div>
+                        <h6 class="fw-bold text-white mb-0">
+                            <i class="bi bi-wallet2 text-success me-2"></i>Pemantauan Sisa Anggaran Tersedia (Sheet Realisasi Anggaran)
+                        </h6>
+                        <small class="text-white-50" id="lblSumberSheetInfo">Menarik seluruh kegiatan &amp; kode akun dari Firebase...</small>
+                    </div>
+                    <div class="d-flex gap-2 align-items-center flex-wrap">
+                        <div class="input-group input-group-sm" style="width: 240px;">
+                            <span class="input-group-text bg-dark border-primary text-info"><i class="bi bi-search"></i></span>
+                            <input type="text" id="inpCariAnggaran" class="form-control" placeholder="Cari kegiatan / kode akun..." oninput="renderTabelSisaAnggaran()">
+                        </div>
+                        <button class="btn btn-outline-info btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTabelSisa" aria-expanded="true">
+                            <i class="bi bi-chevron-expand me-1"></i> Tampilkan / Sembunyikan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="collapse show" id="collapseTabelSisa">
+                    <div class="row g-2 mb-2 small">
+                        <div class="col-md-4">
+                            <div class="p-2 rounded border border-primary border-opacity-25 bg-dark bg-opacity-50">
+                                <span class="text-white-50">Total Pagu Seluruh Sheet:</span>
+                                <strong class="text-info float-end" id="monTotalPaguAll">Rp 0</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-2 rounded border border-warning border-opacity-25 bg-dark bg-opacity-50">
+                                <span class="text-white-50">Total Realisasi s.d. Periode:</span>
+                                <strong class="text-warning float-end" id="monTotalRealAll">Rp 0</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-2 rounded border border-success border-opacity-25 bg-dark bg-opacity-50">
+                                <span class="text-white-50">Total Sisa Anggaran Tersedia:</span>
+                                <strong class="text-success float-end" id="monTotalSisaAll">Rp 0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-sisa-wrapper">
+                        <table class="table table-sm table-hover align-middle table-sisa">
+                            <thead>
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Nama Kegiatan / Uraian Akun</th>
+                                    <th class="text-end">Pagu (Rp)</th>
+                                    <th class="text-end">Realisasi (Rp)</th>
+                                    <th class="text-end">Sisa Anggaran (Rp)</th>
+                                    <th class="text-center">% Serap</th>
+                                    <th class="text-center">Gunakan ke RAB</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodySisaAnggaran">
+                                <tr><td colspan="7" class="text-center text-white-50 py-3">Memuat data Realisasi Anggaran dari Firebase...</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -458,6 +563,12 @@
                         <!-- INFORMASI KEGIATAN -->
                         <div class="section-divider">1. Informasi Umum Kegiatan</div>
                         <div class="row g-2">
+                            <div class="col-12">
+                                <label>Pilih Kegiatan / Subkomponen dari Realisasi Anggaran (Otomatis)</label>
+                                <select id="selKegiatan" class="form-select" onchange="applyKegiatanTerpilih()">
+                                    <option value="">-- Tampilkan Semua / Pilih Kegiatan --</option>
+                                </select>
+                            </div>
                             <div class="col-12">
                                 <label>Judul Kegiatan</label>
                                 <input type="text" id="inpJudul" class="form-control" value="Inspeksi Perangkat Transportable Site Pangkalan Bun" oninput="onFormChange()">
@@ -636,6 +747,11 @@ Driver</textarea>
                                     <td class="rp-col">Rp.</td>
                                     <td class="num-col" id="prRencanaAkomodasi">5.760.000</td>
                                 </tr>
+                                <tr>
+                                    <td>Sisa Anggaran Setelah Kegiatan</td>
+                                    <td class="rp-col">Rp.</td>
+                                    <td class="num-col" id="prSisaAkhirAkomodasi">5.520.000</td>
+                                </tr>
                             </table>
 
                             <!-- RINGKASAN BIAYA KENDARAAN DINAS -->
@@ -660,6 +776,11 @@ Driver</textarea>
                                     <td>Rencana Biaya Kegiatan</td>
                                     <td class="rp-col">Rp.</td>
                                     <td class="num-col" id="prRencanaKendaraan">2.608.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Sisa Anggaran Setelah Kegiatan</td>
+                                    <td class="rp-col">Rp.</td>
+                                    <td class="num-col" id="prSisaAkhirKendaraan">3.021.000</td>
                                 </tr>
                             </table>
 
@@ -801,11 +922,21 @@ Driver</textarea>
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const database = firebase.database();
 
-        let akunList = [];
+        let kegiatanList = []; // Seluruh subkomponen/kegiatan dari sheet REALISASI ANGGARAN
+        let akunList = [];     // Flat list seluruh akun dari seluruh kegiatan
         let autoSaveTimer = null;
 
         function fmt(num) {
-            return (Number(num) || 0).toLocaleString('id-ID');
+            return Math.round(Number(num) || 0).toLocaleString('id-ID');
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         function onFormChange() {
@@ -915,48 +1046,124 @@ Driver</textarea>
             updatePreview();
         }
 
+        // ==================== TARIK SELURUH DATA SHEET REALISASI ANGGARAN ====================
         function loadAnggaranFromFirebase() {
             const tahun = document.getElementById('selTahun').value;
             const pathNode = (tahun === '2026') ? 'kinerja_sarpras' : `kinerja_sarpras_by_year/${tahun}`;
             const badge = document.getElementById('badgeStatusDb');
+            const infoEl = document.getElementById('lblSumberSheetInfo');
             badge.textContent = 'Memuat DB...';
 
             database.ref(pathNode).once('value').then(snap => {
                 const data = snap.val() || {};
-                const rawArr = (data.realisasi_anggaran && (data.realisasi_anggaran.list || data.realisasi_anggaran.items || data.realisasi_anggaran)) || [];
-                const rows = Array.isArray(rawArr) ? rawArr : Object.values(rawArr);
+                kegiatanList = [];
+                akunList = [];
 
-                const mapAkun = {};
-                rows.forEach(r => {
-                    if (!r || typeof r !== 'object') return;
-                    const kode = String(r.kodeAkun || r.kode || r['KODE AKUN'] || r['AKUN'] || '').trim();
-                    if (!kode) return;
-                    const uraian = String(r.uraian || r.namaAkun || r['URAIAN'] || r['NAMA AKUN'] || '').trim();
-                    const pagu = parseFloat(String(r.pagu || r['PAGU'] || 0).replace(/[^0-9.-]/g, '')) || 0;
-                    const realisasi = parseFloat(String(r.realisasi || r['REALISASI'] || 0).replace(/[^0-9.-]/g, '')) || 0;
-                    if (!mapAkun[kode]) mapAkun[kode] = { kode, uraian, pagu: 0, realisasi: 0 };
-                    mapAkun[kode].pagu += pagu;
-                    mapAkun[kode].realisasi += realisasi;
-                });
+                // Prioritas 1: seluruh sheet REALISASI ANGGARAN (realisasi_anggaran_full)
+                if (data.realisasi_anggaran_full && Array.isArray(data.realisasi_anggaran_full.kegiatan_list) && data.realisasi_anggaran_full.kegiatan_list.length > 0) {
+                    const full = data.realisasi_anggaran_full;
+                    kegiatanList = full.kegiatan_list;
+                    kegiatanList.forEach((keg, kIdx) => {
+                        const arrAkun = Array.isArray(keg.akun_list) ? keg.akun_list : [];
+                        arrAkun.forEach((a, aIdx) => {
+                            const pagu = Number(a.pagu) || 0;
+                            const realisasi = Number(a.realisasi) || 0;
+                            const sisa = a.sisa !== undefined ? Number(a.sisa) : (pagu - realisasi);
+                            akunList.push({
+                                uid: `${kIdx}_${aIdx}`,
+                                kegKode: keg.kode_subkomponen || '',
+                                kegNama: keg.nama || '',
+                                kode: a.kode || '',
+                                uraian: a.uraian || 'Mata Anggaran',
+                                pagu,
+                                realisasi,
+                                sisa
+                            });
+                        });
+                    });
+                    infoEl.textContent = `Sumber: Seluruh Sheet Realisasi Anggaran • Periode: ${full.periode_bulan || '-'} • ${kegiatanList.length} Kegiatan & ${akunList.length} Akun`;
+                } else {
+                    // Fallback: 5 subkomponen (realisasi_anggaran)
+                    const rawArr = Array.isArray(data.realisasi_anggaran)
+                        ? data.realisasi_anggaran
+                        : Object.values(data.realisasi_anggaran || {});
+                    rawArr.forEach((keg, kIdx) => {
+                        if (!keg || typeof keg !== 'object') return;
+                        kegiatanList.push(keg);
+                        const arrAkun = Array.isArray(keg.akun_list) ? keg.akun_list : [];
+                        arrAkun.forEach((a, aIdx) => {
+                            const pagu = Number(a.pagu) || 0;
+                            const realisasi = Number(a.realisasi) || 0;
+                            const sisa = a.sisa !== undefined ? Number(a.sisa) : (pagu - realisasi);
+                            akunList.push({
+                                uid: `${kIdx}_${aIdx}`,
+                                kegKode: keg.kode_subkomponen || '',
+                                kegNama: keg.nama || '',
+                                kode: a.kode || '',
+                                uraian: a.uraian || 'Mata Anggaran',
+                                pagu,
+                                realisasi,
+                                sisa
+                            });
+                        });
+                    });
+                    infoEl.textContent = kegiatanList.length > 0
+                        ? `Sumber: 5 Subkomponen Utama (${kegiatanList.length} Kegiatan & ${akunList.length} Akun) • Upload ulang di Sarpras untuk menampilkan seluruh sheet.`
+                        : 'Data Realisasi Anggaran belum tersedia di Firebase untuk tahun ini.';
+                }
 
-                akunList = Object.values(mapAkun);
-                populateDropdownAkun();
-                badge.textContent = akunList.length > 0 ? `${akunList.length} Akun Terhubung` : 'Mode Manual (DB Kosong)';
+                populateDropdownKegiatan();
+                populateDropdownAkun(akunList);
+                renderTabelSisaAnggaran();
+
+                badge.textContent = akunList.length > 0
+                    ? `${kegiatanList.length} Keg / ${akunList.length} Akun`
+                    : (kegiatanList.length > 0 ? `${kegiatanList.length} Kegiatan` : 'Mode Manual (DB Kosong)');
+
                 loadDraftTerakhir(tahun);
                 loadRiwayatRab(tahun);
             }).catch(() => {
                 badge.textContent = 'Offline / Manual';
+                infoEl.textContent = 'Gagal terhubung ke Firebase. Anda tetap dapat mengisi manual.';
             });
         }
 
-        function populateDropdownAkun() {
+        function populateDropdownKegiatan() {
+            const el = document.getElementById('selKegiatan');
+            el.innerHTML = '<option value="">-- Tampilkan Semua / Pilih Kegiatan --</option>';
+            kegiatanList.forEach((k, idx) => {
+                const pagu = Number(k.pagu) || 0;
+                const real = Number(k.realisasi) || 0;
+                const sisa = k.sisa !== undefined ? Number(k.sisa) : (pagu - real);
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.textContent = `${k.kode_subkomponen ? k.kode_subkomponen + ' - ' : ''}${k.nama || 'Kegiatan'} (Sisa: Rp ${fmt(sisa)})`;
+                el.appendChild(opt);
+            });
+        }
+
+        function applyKegiatanTerpilih() {
+            const val = document.getElementById('selKegiatan').value;
+            if (val === '') {
+                populateDropdownAkun(akunList);
+                return;
+            }
+            const keg = kegiatanList[Number(val)];
+            if (!keg) return;
+            document.getElementById('inpJudul').value = keg.nama || '';
+            const filteredAkun = akunList.filter(a => a.kegKode === keg.kode_subkomponen && a.kegNama === keg.nama);
+            populateDropdownAkun(filteredAkun.length > 0 ? filteredAkun : akunList);
+            onFormChange();
+        }
+
+        function populateDropdownAkun(list) {
             ['selAkunAkomodasi', 'selAkunKendaraan'].forEach(id => {
                 const el = document.getElementById(id);
                 el.innerHTML = '<option value="">-- Pilih / Input Manual --</option>';
-                akunList.forEach(a => {
+                list.forEach(a => {
                     const opt = document.createElement('option');
-                    opt.value = a.kode;
-                    opt.textContent = `${a.kode} - ${a.uraian || 'Mata Anggaran'} (Sisa: Rp ${fmt(a.pagu - a.realisasi)})`;
+                    opt.value = a.uid;
+                    opt.textContent = `[${a.kegKode || '-'}] ${a.kode} - ${a.uraian} (Sisa: Rp ${fmt(a.sisa)})`;
                     el.appendChild(opt);
                 });
             });
@@ -964,19 +1171,108 @@ Driver</textarea>
 
         function applyAkunTerpilih(tipe) {
             const selId = tipe === 'akomodasi' ? 'selAkunAkomodasi' : 'selAkunKendaraan';
-            const kode = document.getElementById(selId).value;
-            const found = akunList.find(a => a.kode === kode);
+            const uid = document.getElementById(selId).value;
+            const found = akunList.find(a => a.uid === uid);
             if (!found) return;
+            pakaiAkunKeForm(tipe, found);
+        }
+
+        function pakaiAkunKeForm(tipe, a) {
             if (tipe === 'akomodasi') {
-                document.getElementById('inpKodeAkomodasi').value = found.kode;
-                document.getElementById('inpPaguAkomodasi').value = found.pagu;
-                document.getElementById('inpRealAkomodasi').value = found.realisasi;
+                document.getElementById('inpKodeAkomodasi').value = a.kode || '';
+                document.getElementById('inpPaguAkomodasi').value = Number(a.pagu) || 0;
+                document.getElementById('inpRealAkomodasi').value = Number(a.realisasi) || 0;
+                if (a.kegNama) document.getElementById('inpJudul').value = a.kegNama;
             } else {
-                document.getElementById('inpKodeKendaraan').value = found.kode;
-                document.getElementById('inpPaguKendaraan').value = found.pagu;
-                document.getElementById('inpRealKendaraan').value = found.realisasi;
+                document.getElementById('inpKodeKendaraan').value = a.kode || '';
+                document.getElementById('inpPaguKendaraan').value = Number(a.pagu) || 0;
+                document.getElementById('inpRealKendaraan').value = Number(a.realisasi) || 0;
             }
             onFormChange();
+        }
+
+        function pakaiDariTabel(tipe, uid) {
+            const found = akunList.find(a => a.uid === uid);
+            if (!found) return;
+            pakaiAkunKeForm(tipe, found);
+            document.getElementById('inpJudul').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ==================== RENDER TABEL MONITORING SISA ANGGARAN ====================
+        function renderTabelSisaAnggaran() {
+            const tbody = document.getElementById('tbodySisaAnggaran');
+            const keyword = (document.getElementById('inpCariAnggaran').value || '').toLowerCase().trim();
+
+            if (!kegiatanList.length) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center text-white-50 py-3">Belum ada data Realisasi Anggaran di Firebase untuk tahun ini.</td></tr>';
+                document.getElementById('monTotalPaguAll').textContent = 'Rp 0';
+                document.getElementById('monTotalRealAll').textContent = 'Rp 0';
+                document.getElementById('monTotalSisaAll').textContent = 'Rp 0';
+                return;
+            }
+
+            let sumPagu = 0, sumReal = 0, sumSisa = 0;
+            let html = '';
+
+            kegiatanList.forEach((keg, kIdx) => {
+                const kPagu = Number(keg.pagu) || 0;
+                const kReal = Number(keg.realisasi) || 0;
+                const kSisa = keg.sisa !== undefined ? Number(keg.sisa) : (kPagu - kReal);
+                const kPct = kPagu > 0 ? ((kReal / kPagu) * 100).toFixed(1) : '0.0';
+
+                sumPagu += kPagu;
+                sumReal += kReal;
+                sumSisa += kSisa;
+
+                const matchKeg = !keyword ||
+                    (keg.kode_subkomponen || '').toLowerCase().includes(keyword) ||
+                    (keg.nama || '').toLowerCase().includes(keyword);
+
+                const akunRows = akunList.filter(a => a.kegKode === keg.kode_subkomponen && a.kegNama === keg.nama);
+                const matchingAkun = akunRows.filter(a =>
+                    !keyword ||
+                    matchKeg ||
+                    (a.kode || '').toLowerCase().includes(keyword) ||
+                    (a.uraian || '').toLowerCase().includes(keyword)
+                );
+
+                if (matchKeg || matchingAkun.length > 0) {
+                    html += `
+                        <tr class="row-kegiatan">
+                            <td class="text-nowrap text-info">${escapeHtml(keg.kode_subkomponen || '-')}</td>
+                            <td>${escapeHtml(keg.nama || '-')}</td>
+                            <td class="text-end text-nowrap">${fmt(kPagu)}</td>
+                            <td class="text-end text-nowrap">${fmt(kReal)}</td>
+                            <td class="text-end text-nowrap ${kSisa >= 0 ? 'text-success' : 'text-danger'}">${fmt(kSisa)}</td>
+                            <td class="text-center text-nowrap">${kPct}%</td>
+                            <td class="text-center text-nowrap">
+                                <span class="badge bg-primary bg-opacity-50">Subkomponen</span>
+                            </td>
+                        </tr>`;
+
+                    matchingAkun.forEach(a => {
+                        const aPct = a.pagu > 0 ? ((a.realisasi / a.pagu) * 100).toFixed(1) : '0.0';
+                        html += `
+                            <tr>
+                                <td class="text-nowrap ps-3 text-white-50">${escapeHtml(a.kode)}</td>
+                                <td class="ps-3">${escapeHtml(a.uraian)}</td>
+                                <td class="text-end text-nowrap">${fmt(a.pagu)}</td>
+                                <td class="text-end text-nowrap">${fmt(a.realisasi)}</td>
+                                <td class="text-end text-nowrap fw-semibold ${a.sisa >= 0 ? 'text-success' : 'text-danger'}">${fmt(a.sisa)}</td>
+                                <td class="text-center text-nowrap">${aPct}%</td>
+                                <td class="text-center text-nowrap">
+                                    <button class="btn btn-outline-success btn-sm py-0 px-2 me-1" onclick="pakaiDariTabel('akomodasi','${a.uid}')" title="Gunakan sebagai Biaya Akomodasi">Akom</button>
+                                    <button class="btn btn-outline-info btn-sm py-0 px-2" onclick="pakaiDariTabel('kendaraan','${a.uid}')" title="Gunakan sebagai Biaya Kendaraan/BBM">Kend</button>
+                                </td>
+                            </tr>`;
+                    });
+                }
+            });
+
+            tbody.innerHTML = html || '<tr><td colspan="7" class="text-center text-white-50 py-3">Tidak ada data yang cocok dengan pencarian.</td></tr>';
+            document.getElementById('monTotalPaguAll').textContent = 'Rp ' + fmt(sumPagu);
+            document.getElementById('monTotalRealAll').textContent = 'Rp ' + fmt(sumReal);
+            document.getElementById('monTotalSisaAll').textContent = 'Rp ' + fmt(sumSisa);
         }
 
         function updatePreview() {
@@ -1003,6 +1299,7 @@ Driver</textarea>
             const inapTotal = inapKamar * inapHr * inapTarif;
 
             const rencanaAko = lumpTotal + inapTotal;
+            const sisaAkhirAko = sisaAko - rencanaAko;
 
             const kodeKen = document.getElementById('inpKodeKendaraan').value;
             const paguKen = Number(document.getElementById('inpPaguKendaraan').value) || 0;
@@ -1014,14 +1311,27 @@ Driver</textarea>
             const bbmLiter = Number(document.getElementById('inpBbmLiter').value) || 0;
             const bbmHarga = Number(document.getElementById('inpBbmHarga').value) || 0;
             const bbmTotal = bbmUnit * bbmLiter * bbmHarga;
+            const sisaAkhirKen = sisaKen - bbmTotal;
 
             // Update KPI
             document.getElementById('kpiTotalPagu').textContent = 'Rp ' + fmt(paguAko + paguKen);
             document.getElementById('kpiTotalRencana').textContent = 'Rp ' + fmt(rencanaAko + bbmTotal);
+
             document.getElementById('kpiSisaAkomodasi').textContent = 'Rp ' + fmt(sisaAko);
             document.getElementById('kpiAkunAkomodasiLabel').textContent = 'Akun: ' + kodeAko;
+            const elAkhirAko = document.getElementById('kpiSisaAkhirAkomodasi');
+            elAkhirAko.textContent = sisaAkhirAko >= 0
+                ? `Setelah RAB: Rp ${fmt(sisaAkhirAko)}`
+                : `Melebihi Sisa: -Rp ${fmt(Math.abs(sisaAkhirAko))}`;
+            elAkhirAko.className = sisaAkhirAko >= 0 ? 'fw-semibold text-success' : 'fw-bold text-danger';
+
             document.getElementById('kpiSisaKendaraan').textContent = 'Rp ' + fmt(sisaKen);
             document.getElementById('kpiAkunKendaraanLabel').textContent = 'Akun: ' + kodeKen;
+            const elAkhirKen = document.getElementById('kpiSisaAkhirKendaraan');
+            elAkhirKen.textContent = sisaAkhirKen >= 0
+                ? `Setelah RAB: Rp ${fmt(sisaAkhirKen)}`
+                : `Melebihi Sisa: -Rp ${fmt(Math.abs(sisaAkhirKen))}`;
+            elAkhirKen.className = sisaAkhirKen >= 0 ? 'fw-semibold text-success' : 'fw-bold text-danger';
 
             // Update Preview Kertas
             document.getElementById('prTahun').textContent = tahun;
@@ -1036,6 +1346,7 @@ Driver</textarea>
             document.getElementById('prRealAkomodasi').textContent = fmt(realAko);
             document.getElementById('prSisaAkomodasi').textContent = fmt(sisaAko);
             document.getElementById('prRencanaAkomodasi').textContent = fmt(rencanaAko);
+            document.getElementById('prSisaAkhirAkomodasi').textContent = fmt(sisaAkhirAko);
             document.getElementById('prSubtotalAkomodasiTop').textContent = fmt(rencanaAko);
 
             document.getElementById('prLumpOrg').textContent = lumpOrg;
@@ -1053,6 +1364,7 @@ Driver</textarea>
             document.getElementById('prRealKendaraan').textContent = fmt(realKen);
             document.getElementById('prSisaKendaraan').textContent = fmt(sisaKen);
             document.getElementById('prRencanaKendaraan').textContent = fmt(bbmTotal);
+            document.getElementById('prSisaAkhirKendaraan').textContent = fmt(sisaAkhirKen);
             document.getElementById('prBbmTotalTop').textContent = fmt(bbmTotal);
 
             document.getElementById('prRuteBbm').textContent = ruteBbm;
@@ -1062,7 +1374,7 @@ Driver</textarea>
             document.getElementById('prBbmTotal').textContent = fmt(bbmTotal);
 
             const pelLines = document.getElementById('inpPelaksana').value.split('\n').map(s => s.trim()).filter(Boolean);
-            document.getElementById('prPelaksana').innerHTML = pelLines.map(p => `<li>${p}</li>`).join('');
+            document.getElementById('prPelaksana').innerHTML = pelLines.map(p => `<li>${escapeHtml(p)}</li>`).join('');
 
             document.getElementById('prKepalaBalai').textContent = document.getElementById('inpKepalaBalai').value;
             document.getElementById('prKetuaTim').textContent = document.getElementById('inpKetuaTim').value;
@@ -1077,7 +1389,7 @@ Driver</textarea>
                 const entries = Object.entries(val).reverse();
                 box.innerHTML = entries.map(([key, item]) => `
                     <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary border-opacity-25">
-                        <span class="text-light text-truncate me-2">${item.judul}</span>
+                        <span class="text-light text-truncate me-2">${escapeHtml(item.judul)}</span>
                         <button class="btn btn-outline-info btn-sm py-0 px-2" onclick='muatRab("${tahun}","${key}")'>Buka</button>
                     </div>
                 `).join('');
