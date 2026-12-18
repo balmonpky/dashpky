@@ -2389,6 +2389,127 @@
             };
         }
 
+        // 7B. PARSER SELURUH SHEET REALISASI ANGGARAN UNTUK RAB KEGIATAN
+        function parseAllRealisasiAnggaranForRab(workbook) {
+            const sheetName = findSheetName(workbook, ['REALISASI ANGGARAN', 'ANGGARAN']);
+            if (!sheetName) return { found: false, periode_bulan: '-', kegiatan_list: [] };
+            const rows = sheetToMatrix(workbook, sheetName);
+
+            let periodeLabel = '';
+            for (let r = 0; r < Math.min(rows.length, 12); r++) {
+                const line = rows[r].map(c => cleanSingleLine(c)).join(' ');
+                const pm = line.match(/periode\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)\s*(20\d{2})?/i);
+                if (pm) {
+                    periodeLabel = `${pm[1]}${pm[2] ? ' ' + pm[2] : ''}`;
+                    break;
+                }
+            }
+            if (!periodeLabel) {
+                periodeLabel = bulanListFull[new Date().getMonth()];
+            }
+
+            const kegiatanList = [];
+            for (let r = 0; r < rows.length; r++) {
+                const row = rows[r];
+                if (!row || row.length < 18) continue;
+
+                const codeCells = row.slice(0, 10).map(v => cleanSingleLine(v));
+                const subKode = codeCells.find(c => /^\d{3}\.\d[A-Z]$/i.test(c));
+                if (!subKode) continue;
+
+                const namaKegiatan = cleanSingleLine(row.slice(10, 16).filter(Boolean).join(' '))
+                    || cleanSingleLine(row.slice(0, 16).filter(Boolean).join(' '));
+
+                const nums = [];
+                for (let c = 16; c < row.length; c++) {
+                    const v = row[c];
+                    if (typeof v === 'number' && isFinite(v)) {
+                        nums.push(v);
+                    } else if (typeof v === 'string' && v.trim() !== '' && /^[-0-9.,%]+$/.test(v.trim())) {
+                        nums.push(toNumber(v, 0));
+                    }
+                }
+
+                const paguRevisi = nums[0] ?? 0;
+                const lockPagu = nums[1] ?? 0;
+                const periodeLalu = nums[2] ?? 0;
+                const periodeIni = nums[3] ?? 0;
+                const sdPeriode = nums[4] !== undefined ? nums[4] : (periodeLalu + periodeIni);
+                const sisaAnggaran = nums[6] !== undefined ? nums[6] : Math.max(0, paguRevisi - sdPeriode);
+                const pct = paguRevisi > 0 ? parseFloat(((sdPeriode / paguRevisi) * 100).toFixed(2)) : 0;
+
+                const akunList = [];
+                let currentAkun = null;
+                for (let rr = r + 1; rr < rows.length; rr++) {
+                    const sRow = rows[rr];
+                    if (!sRow) continue;
+                    const sCodes = sRow.slice(0, 10).map(v => cleanSingleLine(v));
+                    const sText = sRow.slice(0, 16).map(v => cleanSingleLine(v)).filter(Boolean).join(' ');
+
+                    if (/^\*?\s*lock\s+pagu/i.test(sText) || /hal\s+\d+\s+dari/i.test(sText) || /laporan\s+ketersediaan/i.test(sText)) {
+                        continue;
+                    }
+                    if (sCodes.some(c => /^\d{3}\.\d[A-Z]$/i.test(c) || /^\d{3}$/.test(c) || /^[A-Z]{2,4}(\.\d{3})?$/.test(c))) {
+                        break;
+                    }
+
+                    const akunCode = sCodes.find(c => /^\d{6}$/.test(c));
+                    const sNums = [];
+                    for (let c = 16; c < sRow.length; c++) {
+                        if (typeof sRow[c] === 'number' && isFinite(sRow[c])) sNums.push(sRow[c]);
+                    }
+
+                    if (akunCode) {
+                        const aPagu = sNums[0] ?? 0;
+                        const aReal = sNums[4] ?? ((sNums[2] ?? 0) + (sNums[3] ?? 0));
+                        currentAkun = {
+                            kode: akunCode,
+                            uraian: cleanSingleLine(sRow.slice(10, 16).filter(Boolean).join(' ')),
+                            pagu: aPagu,
+                            realisasi: aReal,
+                            sisa: sNums[6] ?? Math.max(0, aPagu - aReal),
+                            items: []
+                        };
+                        akunList.push(currentAkun);
+                    } else if (currentAkun) {
+                        const uraianItem = cleanSingleLine(sRow.slice(10, 16).filter(Boolean).join(' '));
+                        if (!uraianItem) continue;
+                        if (/^\d{6}\./.test(uraianItem)) {
+                            const iPagu = sNums[0] ?? 0;
+                            const iReal = sNums[4] ?? ((sNums[2] ?? 0) + (sNums[3] ?? 0));
+                            currentAkun.items.push({
+                                uraian: uraianItem,
+                                pagu: iPagu,
+                                realisasi: iReal,
+                                sisa: sNums[6] ?? Math.max(0, iPagu - iReal)
+                            });
+                        } else if (currentAkun.items.length > 0) {
+                            currentAkun.items[currentAkun.items.length - 1].uraian += ' ' + uraianItem;
+                        }
+                    }
+                }
+
+                kegiatanList.push({
+                    kode_subkomponen: subKode.toUpperCase(),
+                    nama: namaKegiatan,
+                    pagu: paguRevisi,
+                    lock_pagu: lockPagu,
+                    periode_lalu: periodeLalu,
+                    periode_ini: periodeIni,
+                    realisasi: sdPeriode,
+                    sisa: sisaAnggaran,
+                    persen: pct,
+                    akun_list: akunList
+                });
+            }
+
+            return {
+                found: kegiatanList.length > 0,
+                periode_bulan: periodeLabel,
+                kegiatan_list: kegiatanList
+            };
+        }
+
         // 8. SHEET IKM & IIPP
         function parseSheetIkmIipp(workbook, targetYear) {
             const sheetName = findSheetName(workbook, ['IKM & IIPP', 'IKM', 'IIPP', 'SKM']);
@@ -2537,7 +2658,10 @@
 
         function prosesAnalisisMasterExcel() {
             const fileInput = document.getElementById('masterExcelFile');
-            if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+            anggaran: parseSheetRealisasiAnggaran(workbook, existing),
+                        anggaranFull: parseAllRealisasiAnggaranForRab(workbook),
+                        ikm: parseSheetIkmIipp(workbook, targetYear)
+            if (!fileInput || !fileInput.files || fileInput.files.length === 0){
                 Swal.fire('Perhatian', 'Silakan pilih file Master Data Excel (.xlsx / .xls) terlebih dahulu.', 'warning');
                 return;
             }
@@ -2726,6 +2850,16 @@
 
             if (checkedKeys.includes('anggaran') && parsedMasterResult.anggaran.found) {
                 dataUpdate.realisasi_anggaran = parsedMasterResult.anggaran.data;
+                if (checkedKeys.includes('anggaran') && parsedMasterResult.anggaran.found) {
+                dataUpdate.realisasi_anggaran = parsedMasterResult.anggaran.data;
+                if (parsedMasterResult.anggaranFull && parsedMasterResult.anggaranFull.found) {
+                    dataUpdate.realisasi_anggaran_full = {
+                        periode_bulan: parsedMasterResult.anggaranFull.periode_bulan,
+                        kegiatan_list: parsedMasterResult.anggaranFull.kegiatan_list,
+                        updated_at: new Date().toISOString()
+                    };
+                }
+            }
             }
 
             if (checkedKeys.includes('ikm') && parsedMasterResult.ikm.found) {
