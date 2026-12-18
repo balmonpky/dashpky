@@ -2656,46 +2656,44 @@
             if (btnSave) btnSave.disabled = !anyChecked;
         }
 
-        function prosesAnalisisMasterExcel() {
-            const fileInput = document.getElementById('masterExcelFile');
-            anggaran: parseSheetRealisasiAnggaran(workbook, existing),
-                        anggaranFull: parseAllRealisasiAnggaranForRab(workbook),
-                        ikm: parseSheetIkmIipp(workbook, targetYear)
-            if (!fileInput || !fileInput.files || fileInput.files.length === 0){
-                Swal.fire('Perhatian', 'Silakan pilih file Master Data Excel (.xlsx / .xls) terlebih dahulu.', 'warning');
-                return;
-            }
+       function prosesAnalisisMasterExcel() {
+    const fileInput = document.getElementById('masterExcelFile');
+    if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+        Swal.fire('Perhatian', 'Silakan pilih file Master Data Excel (.xlsx / .xls) terlebih dahulu.', 'warning');
+        return;
+    }
 
-            const file = fileInput.files[0];
-            const targetYear = parseInt(selectedTahunEditor, 10) || 2026;
-            const reader = new FileReader();
+    const file = fileInput.files[0];
+    const targetYear = parseInt(selectedTahunEditor, 10) || 2026;
+    const reader = new FileReader();
 
-            reader.onload = function(e) {
-                try {
-                    const data = new Uint8Array(e.target.result);
-                    const workbook = XLSX.read(data, { type: 'array', cellDates: false });
-                    const existing = existingFirebaseDataCache || {};
+    reader.onload = function(e) {
+        try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array', cellDates: false });
+            const existing = existingFirebaseDataCache || {};
 
-                    parsedMasterResult = {
-                        fileName: file.name,
-                        year: targetYear,
-                        unar: parseSheetUnar(workbook, existing),
-                        mots: parseSheetMots(workbook, existing),
-                        bhp: parseSheetBhp(workbook),
-                        perizinan: parseSheetPerizinan(workbook, existing, targetYear),
-                        monitoring: parseSheetsMonitoring(workbook, existing, targetYear),
-                        anggaran: parseSheetRealisasiAnggaran(workbook, existing),
-                        ikm: parseSheetIkmIipp(workbook, targetYear)
-                    };
-
-                    renderMasterPreview(parsedMasterResult);
-                } catch (err) {
-                    console.error(err);
-                    Swal.fire('Error Import', 'Gagal membaca file Excel: ' + err.message, 'error');
-                }
+            parsedMasterResult = {
+                fileName: file.name,
+                year: targetYear,
+                unar: parseSheetUnar(workbook, existing),
+                mots: parseSheetMots(workbook, existing),
+                bhp: parseSheetBhp(workbook),
+                perizinan: parseSheetPerizinan(workbook, existing, targetYear),
+                monitoring: parseSheetsMonitoring(workbook, existing, targetYear),
+                anggaran: parseSheetRealisasiAnggaran(workbook, existing),
+                anggaranFull: parseAllRealisasiAnggaranForRab(workbook), // <-- Dipindah ke sini
+                ikm: parseSheetIkmIipp(workbook, targetYear)
             };
-            reader.readAsArrayBuffer(file);
+
+            renderMasterPreview(parsedMasterResult);
+        } catch (err) {
+            console.error(err);
+            Swal.fire('Error Import', 'Gagal membaca file Excel: ' + err.message, 'error');
         }
+    };
+    reader.readAsArrayBuffer(file);
+}
 
         function renderMasterPreview(res) {
             const modules = [
@@ -2850,17 +2848,14 @@
 
             if (checkedKeys.includes('anggaran') && parsedMasterResult.anggaran.found) {
                 dataUpdate.realisasi_anggaran = parsedMasterResult.anggaran.data;
-                if (checkedKeys.includes('anggaran') && parsedMasterResult.anggaran.found) {
-                dataUpdate.realisasi_anggaran = parsedMasterResult.anggaran.data;
                 if (parsedMasterResult.anggaranFull && parsedMasterResult.anggaranFull.found) {
-                    dataUpdate.realisasi_anggaran_full = {
-                        periode_bulan: parsedMasterResult.anggaranFull.periode_bulan,
-                        kegiatan_list: parsedMasterResult.anggaranFull.kegiatan_list,
-                        updated_at: new Date().toISOString()
-                    };
-                }
+                dataUpdate.realisasi_anggaran_full = {
+                periode_bulan: parsedMasterResult.anggaranFull.periode_bulan,
+                kegiatan_list: parsedMasterResult.anggaranFull.kegiatan_list,
+                updated_at: new Date().toISOString()
+                };
             }
-            }
+        }
 
             if (checkedKeys.includes('ikm') && parsedMasterResult.ikm.found) {
                 dataUpdate.ikm_iipp_detail = parsedMasterResult.ikm.data;
