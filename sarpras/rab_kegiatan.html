@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAB KEGIATAN - DASHBOARD SARPRAS BALMON PALANGKARAYA</title>
+
+    <!-- Favicon & Google Font Inter -->
+    <link rel="icon" type="image/png" href="../Logo Balmon Palangkaraya fix.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-navy: #0f4c81;
+            --accent-blue: #2563eb;
+            --accent-amber: #f59e0b;
+            --accent-teal: #0d9488;
+            --accent-emerald: #10b981;
+            --bg-light: #071936;
+            --panel-bg: #0c2752;
+            --panel-border: #1d4ed8;
+            --cyan-glow: #38bdf8;
+            --sidebar-collapsed-width: 68px;
+            --sidebar-expanded-width: 280px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            background-image: 
+                radial-gradient(at 100% 0%, rgba(29, 155, 240, 0.16) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(37, 99, 235, 0.18) 0px, transparent 50%),
+                linear-gradient(180deg, #071936 0%, #0a2246 100%);
+            background-attachment: fixed;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR HEADER */
+        .navbar-custom {
+            background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 50%, #3b82f6 100%);
+            padding: 0.85rem 2rem;
+            box-shadow: 0 4px 25px rgba(15, 76, 129, 0.25);
+            z-index: 1050;
+        }
+        .logo-container {
+            width: 46px;
+            height: 46px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+        .logo-container img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+        }
+
+        /* SIDEBAR AUTO-HIDE */
+        .sidebar-autohide {
+            position: fixed;
+            top: 68px;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-collapsed-width);
+            background: linear-gradient(180deg, #0f4c81 0%, #1e3a8a 60%, #091e42 100%);
+            box-shadow: 4px 0 25px rgba(15, 76, 129, 0.25);
+            z-index: 1040;
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            padding-top: 1rem;
+            padding-bottom: 1.5rem;
+        }
+        .sidebar-autohide:hover { width: var(--sidebar-expanded-width); }
+        .sidebar-header {
+            padding: 0.5rem 1.25rem 1rem 1.25rem;
+            color: #93c5fd;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 0.5rem;
+        }
+        .sidebar-autohide:hover .sidebar-header { opacity: 1; }
+        .sidebar-menu { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+        .sidebar-menu .menu-link {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1.25rem;
+            color: rgba(255, 255, 255, 0.82);
+            text-decoration: none;
+            border-left: 4px solid transparent;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .sidebar-menu .menu-link:hover {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 100%);
+            color: #ffffff;
+            border-left-color: #38bdf8;
+        }
+        .sidebar-menu .menu-link.active {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.25) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+            color: #ffffff !important;
+            border-left-color: #38bdf8 !important;
+            font-weight: 700;
+        }
+        .sidebar-menu .menu-icon { font-size: 1.4rem; min-width: 32px; display: flex; align-items: center; justify-content: center; }
+        .sidebar-menu .menu-text { margin-left: 12px; font-size: 0.88rem; font-weight: 600; opacity: 0; transition: opacity 0.25s ease; }
+        .sidebar-autohide:hover .menu-text { opacity: 1; }
+
+        /* MAIN WRAPPER */
+        .main-wrapper {
+            margin-left: var(--sidebar-collapsed-width);
+            flex-grow: 1;
+            padding: 1.75rem 2rem;
+            transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* HEADER BANNER */
+        .header-banner {
+            background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 40%, #0284c7 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 1.6rem 2.2rem;
+            box-shadow: 0 20px 40px rgba(8, 28, 66, 0.45);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* KPI CARDS */
+        .card-kpi {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: 0 12px 28px rgba(4, 15, 36, 0.28);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+        .card-kpi::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 5px; }
+        .kpi-blue::before { background: #2563eb; }
+        .kpi-amber::before { background: #f59e0b; }
+        .kpi-emerald::before { background: #10b981; }
+        .kpi-purple::before { background: #8b5cf6; }
+
+        /* FORM PANEL DARK NAVY */
+        .cc-panel {
+            background: linear-gradient(180deg, #0d2b59 0%, #0a2247 100%);
+            border: 1px solid #1d4ed8;
+            border-radius: 14px;
+            padding: 1.25rem;
+            box-shadow: 0 18px 35px rgba(3, 12, 30, 0.45);
+        }
+        .cc-panel label { font-size: 0.78rem; font-weight: 600; color: #93c5fd; margin-bottom: 0.25rem; }
+        .cc-panel .form-control, .cc-panel .form-select {
+            background-color: #071936;
+            border: 1px solid #1e4b8f;
+            color: #f1f5f9;
+            font-size: 0.84rem;
+        }
+        .cc-panel .form-control:focus, .cc-panel .form-select:focus {
+            background-color: #081e40;
+            border-color: #38bdf8;
+            color: #fff;
+            box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2);
+        }
+        .section-divider {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #38bdf8;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+            padding-bottom: 0.35rem;
+            margin: 1rem 0 0.75rem 0;
+        }
+
+        /* LAMPIRAN RAB FORMAL (PREVIEW KERTAS A4) */
+        .rab-paper-wrapper {
+            background: #e2e8f0;
+            padding: 1rem;
+            border-radius: 14px;
+            box-shadow: 0 18px 40px rgba(3, 12, 30, 0.5);
+            overflow-x: auto;
+        }
+        .rab-paper {
+            background: #ffffff;
+            color: #000000;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 14mm 15mm;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+            font-size: 11pt;
+            line-height: 1.35;
+        }
+        .rab-title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 13pt;
+            margin-bottom: 14px;
+        }
+        .rab-summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 10.5pt;
+        }
+        .rab-summary-table td {
+            padding: 2px 4px;
+            vertical-align: top;
+        }
+        .rab-summary-table .rp-col { width: 35px; text-align: left; }
+        .rab-summary-table .num-col { width: 130px; text-align: right; }
+        .rab-detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10.5pt;
+            margin-top: 8px;
+        }
+        .rab-detail-table th, .rab-detail-table td {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            vertical-align: top;
+        }
+        .rab-detail-table .no-border-v {
+            border-top: none !important;
+            border-bottom: none !important;
+        }
+        .rab-pelaksana-box {
+            margin-top: 12px;
+            padding-left: 36px;
+            font-size: 10.5pt;
+        }
+        .rab-ttd-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 28px;
+            font-size: 10.5pt;
+            text-align: center;
+        }
+        .rab-ttd-table td { width: 50%; vertical-align: top; padding: 0 10px; }
+        .rab-catatan {
+            margin-top: 20px;
+            border-top: 1px solid #000;
+            padding-top: 6px;
+            font-size: 10pt;
+        }
+
+        .footer-custom {
+            background: #071936;
+            color: #93c5fd;
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        @media (max-width: 768px) {
+            .main-wrapper { margin-left: 0; padding: 1rem; }
+            .sidebar-autohide { display: none; }
+            .footer-custom { margin-left: 0; }
+        }
+
+        /* KHUSUS CETAK / DOWNLOAD PDF FORMAL */
+        @media print {
+            body { background: #fff !important; color: #000 !important; }
+            .navbar-custom, .sidebar-autohide, .header-banner, .no-print, .footer-custom { display: none !important; }
+            .main-wrapper { margin: 0 !important; padding: 0 !important; }
+            .rab-paper-wrapper { background: transparent !important; padding: 0 !important; box-shadow: none !important; }
+            .rab-paper {
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 100% !important;
+                min-height: auto !important;
+                padding: 8mm 10mm !important;
+            }
+            @page { size: A4 portrait; margin: 10mm; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR HEADER -->
+    <nav class="navbar navbar-dark navbar-custom sticky-top no-print">
+        <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold" href="sarpras.html">
+                <div class="logo-container me-3">
+                    <img src="../Logo Balmon Palangkaraya fix.png" alt="Logo Balmon" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/94/Logo_Kementerian_Komunikasi_dan_Informatika_Republik_Indonesia.png'">
+                </div>
+                <div>
+                    <span class="text-white d-block fs-6">RAB KEGIATAN &amp; LAMPIRAN FORMAL</span>
+                    <small class="text-warning fw-semibold" style="font-size: 0.75rem;">TIM KERJA SARPRAS &amp; LAYANAN</small>
+                </div>
+            </a>
+            <a href="sarpras.html" class="btn btn-outline-light btn-sm fw-bold rounded-pill px-3 shadow-sm">
+                <i class="bi bi-arrow-left-circle me-1"></i> Dashboard Sarpras
+            </a>
+        </div>
+    </nav>
+
+    <!-- SIDEBAR AUTO-HIDE TERPADU -->
+    <aside class="sidebar-autohide no-print">
+        <div class="sidebar-header">
+            <span>LAYANAN &amp; PERIZINAN</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="menu-item">
+                <a href="sarpras.html" class="menu-link" title="Dashboard Utama Sarpras">
+                    <span class="menu-icon text-warning"><i class="bi bi-speedometer2"></i></span>
+                    <span class="menu-text">Dashboard Sarpras</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="../smfr/smfr.html" class="menu-link" title="Aplikasi SMFR">
+                    <span class="menu-icon text-info"><i class="bi bi-hdd-network-fill"></i></span>
+                    <span class="menu-text">Aplikasi SMFR</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="unar.html" class="menu-link" title="UNAR">
+                    <span class="menu-icon text-success"><i class="bi bi-person-vcard-fill"></i></span>
+                    <span class="menu-text">UNAR</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="mots.html" class="menu-link" title="MOTS">
+                    <span class="menu-icon text-warning"><i class="bi bi-truck-front-fill"></i></span>
+                    <span class="menu-text">MOTS &amp; Bimtek</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="bhp.html" class="menu-link" title="BHP">
+                    <span class="menu-icon text-danger"><i class="bi bi-receipt"></i></span>
+                    <span class="menu-text">BHP Frekuensi</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="perizinan.html" class="menu-link" title="Pelayanan &amp; Perizinan">
+                    <span class="menu-icon" style="color: #c084fc;"><i class="bi bi-award-fill"></i></span>
+                    <span class="menu-text">Pelayanan &amp; Perizinan</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="realisasi_anggaran.html" class="menu-link" title="Realisasi Anggaran">
+                    <span class="menu-icon" style="color: #34d399;"><i class="bi bi-cash-stack"></i></span>
+                    <span class="menu-text">Realisasi Anggaran</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="rab_kegiatan.html" class="menu-link active" title="RAB Kegiatan">
+                    <span class="menu-icon" style="color: #f472b6;"><i class="bi bi-file-earmark-spreadsheet-fill"></i></span>
+                    <span class="menu-text">RAB Kegiatan</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="fungsi_monitoring.html" class="menu-link" title="Operasional &amp; Monitoring">
+                    <span class="menu-icon" style="color: #38bdf8;"><i class="bi bi-display"></i></span>
+                    <span class="menu-text">Fungsi Monitoring</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="ikm.html" class="menu-link" title="IKM &amp; IIPP">
+                    <span class="menu-icon" style="color: #fbbf24;"><i class="bi bi-star-fill"></i></span>
+                    <span class="menu-text">IKM &amp; IIPP</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+        <div class="container-fluid">
+
+            <!-- HEADER BANNER -->
+            <div class="header-banner mb-4 no-print">
+                <div>
+                    <h3 class="fw-bold mb-1">RENCANA ANGGARAN BIAYA (RAB) KEGIATAN</h3>
+                    <h6 class="fw-light mb-0 text-white-50">Terintegrasi langsung dengan database Realisasi Anggaran Firebase &bull; Cetak/Download Lampiran RAB Formal (A4)</h6>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <select id="selTahun" class="form-select form-select-sm fw-bold rounded-pill px-3" style="width: auto;" onchange="loadAnggaranFromFirebase()">
+                        <option value="2025">TA. 2025</option>
+                        <option value="2026" selected>TA. 2026</option>
+                        <option value="2027">TA. 2027</option>
+                    </select>
+                    <button class="btn btn-success btn-sm fw-bold rounded-pill px-3" onclick="simpanRabKeFirebase()">
+                        <i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan ke Firebase
+                    </button>
+                    <button class="btn btn-warning btn-sm fw-bold rounded-pill px-3 text-dark" onclick="downloadExcelRab()">
+                        <i class="bi bi-file-earmark-excel-fill me-1"></i> Export Excel
+                    </button>
+                    <button class="btn btn-light btn-sm fw-bold rounded-pill px-3 text-primary" onclick="window.print()">
+                        <i class="bi bi-printer-fill me-1"></i> Cetak / Download PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 KPI RINGKASAN -->
+            <div class="row g-3 mb-4 no-print">
+                <div class="col-6 col-lg-3">
+                    <div class="card-kpi kpi-blue">
+                        <span class="small fw-bold text-secondary text-uppercase">Total Pagu Terpilih</span>
+                        <h4 class="fw-bold text-primary mb-0 mt-1" id="kpiTotalPagu">Rp 0</h4>
+                        <small class="text-muted">Akomodasi + Kendaraan Dinas</small>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card-kpi kpi-amber">
+                        <span class="small fw-bold text-secondary text-uppercase">Rencana Biaya Kegiatan</span>
+                        <h4 class="fw-bold text-warning mb-0 mt-1" id="kpiTotalRencana">Rp 0</h4>
+                        <small class="text-muted">Lumpsum + Penginapan + BBM</small>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card-kpi kpi-emerald">
+                        <span class="small fw-bold text-secondary text-uppercase">Sisa Akun Akomodasi</span>
+                        <h4 class="fw-bold text-success mb-0 mt-1" id="kpiSisaAkomodasi">Rp 0</h4>
+                        <small class="text-muted" id="kpiAkunAkomodasiLabel">Akun: 524111</small>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card-kpi kpi-purple">
+                        <span class="small fw-bold text-secondary text-uppercase">Sisa Akun Kendaraan</span>
+                        <h4 class="fw-bold mb-0 mt-1" style="color:#7c3aed;" id="kpiSisaKendaraan">Rp 0</h4>
+                        <small class="text-muted" id="kpiAkunKendaraanLabel">Akun: 521219</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKSPACE: KIRI FORM INPUT, KANAN PREVIEW LAMPIRAN FORMAL -->
+            <div class="row g-4 align-items-start">
+                <!-- KOLOM KIRI: FORM INPUT INTERAKTIF -->
+                <div class="col-xl-5 no-print">
+                    <div class="cc-panel">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="fw-bold text-white mb-0"><i class="bi bi-pencil-square text-info me-2"></i>Form Input RAB Kegiatan</h6>
+                            <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-25" id="badgeStatusDb">Memuat DB...</span>
+                        </div>
+
+                        <!-- INFORMASI KEGIATAN -->
+                        <div class="section-divider">1. Informasi Umum Kegiatan</div>
+                        <div class="row g-2">
+                            <div class="col-12">
+                                <label>Judul Kegiatan</label>
+                                <input type="text" id="inpJudul" class="form-control" value="Inspeksi Perangkat Transportable Site Pangkalan Bun" oninput="updatePreview()">
+                            </div>
+                            <div class="col-md-6">
+                                <label>Tanggal Pelaksanaan</label>
+                                <input type="text" id="inpTglPelaksanaan" class="form-control" value="01 - 03 September 2026" oninput="updatePreview()">
+                            </div>
+                            <div class="col-md-6">
+                                <label>Lokasi / Kabupaten</label>
+                                <input type="text" id="inpLokasi" class="form-control" value="Kabupaten Kotawaringin Barat" oninput="updatePreview()">
+                            </div>
+                            <div class="col-md-6">
+                                <label>Tanggal Surat / RAB</label>
+                                <input type="text" id="inpTglRab" class="form-control" value="Palangka Raya, 28 Agustus 2026" oninput="updatePreview()">
+                            </div>
+                            <div class="col-md-6">
+                                <label>Mobil yang Dipakai</label>
+                                <input type="text" id="inpMobil" class="form-control" value="" placeholder="Contoh: KH 1234 XX (Innova)" oninput="updatePreview()">
+                            </div>
+                        </div>
+
+                        <!-- MATA ANGGARAN AKOMODASI -->
+                        <div class="section-divider">2. Biaya Akomodasi (Tarik dari Realisasi Anggaran)</div>
+                        <div class="row g-2">
+                            <div class="col-12">
+                                <label>Pilih Kode Akun dari Database Realisasi</label>
+                                <select id="selAkunAkomodasi" class="form-select" onchange="applyAkunTerpilih('akomodasi')">
+                                    <option value="">-- Pilih / Input Manual --</option>
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <label>Kode Akun</label>
+                                <input type="text" id="inpKodeAkomodasi" class="form-control" value="524111" oninput="updatePreview()">
+                            </div>
+                            <div class="col-4">
+                                <label>Pagu (Rp)</label>
+                                <input type="number" id="inpPaguAkomodasi" class="form-control" value="23760000" oninput="updatePreview()">
+                            </div>
+                            <div class="col-4">
+                                <label>Realisasi Sblm (Rp)</label>
+                                <input type="number" id="inpRealAkomodasi" class="form-control" value="12480000" oninput="updatePreview()">
+                            </div>
+                        </div>
+
+                        <!-- RINCIAN LUMPSUM & PENGINAPAN -->
+                        <div class="row g-2 mt-2">
+                            <div class="col-12"><small class="text-warning fw-bold">a. Lumpsum</small></div>
+                            <div class="col-4">
+                                <label>Org</label>
+                                <input type="number" id="inpLumpOrg" class="form-control" value="3" oninput="updatePreview()">
+                            </div>
+                            <div class="col-4">
+                                <label>Hari</label>
+                                <input type="number" id="inpLumpHr" class="form-control" value="3" oninput="updatePreview()">
+                            </div>
+                            <div class="col-4">
+                                <label>Tarif (Rp)</label>
+                                <input type="number" id="inpLumpTarif" class="form-control" value="360000" oninput="updatePreview()">
+                            </div>
+
+                            <div class="col-12 mt-2"><small class="text-warning fw-bold">b. Penginapan</small></div>
+                            <div class="col-4">
+                                <label>Kamar</label>
+                                <input type="number" id="inpInapKamar" class="form-control" value="3" oninput="updatePreview()">
+                            </div>
+                            <div class="col-4">
+                                <label>Hari/Mlm</label>
+                                <input type="number" id="inpInapHr" class="form-control" value="2" oninput="updatePreview()">
+                            </div>
+                            <div class="col-4">
+                                <label>Tarif (Rp)</label>
+                                <input type="number" id="inpInapTarif" class="form-control" value="420000" oninput="updatePreview()">
+                            </div>
+                        </div>
+
+                        <!-- MATA ANGGARAN KENDARAAN DINAS & BBM -->
+                        <div class="section-divider">3. Biaya Kendaraan Dinas &amp; BBM</div>
+                        <div class="row g-2">
+                            <div class="col-12">
+                                <label>Pilih Kode Akun dari Database Realisasi</label>
+                                <select id="selAkunKendaraan" class="form-select" onchange="applyAkunTerpilih('kendaraan')">
+                                    <option value="">-- Pilih / Input Manual --</option>
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <label>Kode Akun</label>
+                                <input type="text" id="inpKodeKendaraan" class="form-control" value="521219" oninput="updatePreview()">
+                            </div>
+                            <div class="col-4">
+                                <label>Pagu (Rp)</label>
+                                <input type="number" id="inpPaguKendaraan" class="form-control" value="9000000" oninput="updatePreview()">
+                            </div>
+                            <div class="col-4">
+                                <label>Realisasi Sblm (Rp)</label>
+                                <input type="number" id="inpRealKendaraan" class="form-control" value="3371000" oninput="updatePreview()">
+                            </div>
+                            <div class="col-12 mt-2">
+                                <label>Uraian Rute BBM</label>
+                                <input type="text" id="inpRuteBbm" class="form-control" value="BBM Palangka Raya - Pangkalan Bun - Palangka Raya (PP)" oninput="updatePreview()">
+                            </div>
+                            <div class="col-4">
+                                <label>Mobil (PP)</label>
+                                <input type="number" id="inpBbmUnit" class="form-control" value="1" oninput="updatePreview()">
+                            </div>
+                            <div class="col-4">
+                                <label>Liter</label>
+                                <input type="number" id="inpBbmLiter" class="form-control" value="160" oninput="updatePreview()">
+                            </div>
+                            <div class="col-4">
+                                <label>Harga/Ltr (Rp)</label>
+                                <input type="number" id="inpBbmHarga" class="form-control" value="16300" oninput="updatePreview()">
+                            </div>
+                        </div>
+
+                        <!-- PELAKSANA & TANDA TANGAN -->
+                        <div class="section-divider">4. Pelaksana &amp; Pejabat Penandatangan</div>
+                        <div class="row g-2">
+                            <div class="col-12">
+                                <label>Daftar Pelaksana (1 baris per nama)</label>
+                                <textarea id="inpPelaksana" class="form-control" rows="3" oninput="updatePreview()">Domi Wahyu
+I Gusti Made Ariyuse
+Driver</textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Kepala Balai (Menyetujui)</label>
+                                <input type="text" id="inpKepalaBalai" class="form-control" value="Agus Sumitro" oninput="updatePreview()">
+                            </div>
+                            <div class="col-md-6">
+                                <label>Ketua Tim Sarpras</label>
+                                <input type="text" id="inpKetuaTim" class="form-control" value="Domi Wahyusih Widhiarto" oninput="updatePreview()">
+                            </div>
+                            <div class="col-12">
+                                <label>Catatan</label>
+                                <input type="text" id="inpCatatan" class="form-control" placeholder="Tambahkan catatan jika diperlukan..." oninput="updatePreview()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIWAYAT RAB TERSIMPAN -->
+                    <div class="cc-panel mt-3">
+                        <h6 class="fw-bold text-white mb-2"><i class="bi bi-clock-history text-warning me-2"></i>Riwayat RAB Tersimpan (Firebase)</h6>
+                        <div id="listRiwayatRab" class="small text-white-50">Memuat riwayat RAB...</div>
+                    </div>
+                </div>
+
+                <!-- KOLOM KANAN: PREVIEW LAMPIRAN RAB FORMAL -->
+                <div class="col-xl-7">
+                    <div class="rab-paper-wrapper">
+                        <div class="rab-paper" id="rabPrintArea">
+                            <div class="rab-title">
+                                <div>Rencana Anggaran Biaya TA. <span id="prTahun">2026</span></div>
+                                <div id="prJudul">Inspeksi Perangkat Transportable Site Pangkalan Bun</div>
+                            </div>
+
+                            <!-- RINGKASAN BIAYA AKOMODASI -->
+                            <table class="rab-summary-table">
+                                <tr><td colspan="3"><strong>Biaya Akomodasi:</strong></td></tr>
+                                <tr>
+                                    <td>Mata Anggaran Kegiatan : <span id="prKodeAkomodasi">524111</span></td>
+                                    <td class="rp-col">Rp.</td>
+                                    <td class="num-col" id="prPaguAkomodasi">23.760.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Realisasi Kegiatan Sebelumnya</td>
+                                    <td class="rp-col">Rp.</td>
+                                    <td class="num-col" id="prRealAkomodasi">12.480.000</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sisa Mata Anggaran</strong></td>
+                                    <td class="rp-col">Rp.</td>
+                                    <td class="num-col"><strong id="prSisaAkomodasi">11.280.000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Rencana Biaya Kegiatan</td>
+                                    <td class="rp-col">Rp.</td>
+                                    <td class="num-col" id="prRencanaAkomodasi">5.760.000</td>
+                                </tr>
+                            </table>
+
+                            <!-- RINGKASAN BIAYA KENDARAAN DINAS -->
+                            <table class="rab-summary-table">
+                                <tr><td colspan="3"><strong>Biaya Kendaraan Dinas:</strong></td></tr>
+                                <tr>
+                                    <td>Mata Anggaran Kegiatan : <span id="prKodeKendaraan">521219</span></td>
+                                    <td class="rp-col">Rp.</td>
+                                    <td class="num-col" id="prPaguKendaraan">9.000.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Realisasi Kegiatan Sebelumnya</td>
+                                    <td class="rp-col">Rp.</td>
+                                    <td class="num-col" id="prRealKendaraan">3.371.000</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sisa Mata Anggaran</strong></td>
+                                    <td class="rp-col">Rp.</td>
+                                    <td class="num-col"><strong id="prSisaKendaraan">5.629.000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Rencana Biaya Kegiatan</td>
+                                    <td class="rp-col">Rp.</td>
+                                    <td class="num-col" id="prRencanaKendaraan">2.608.000</td>
+                                </tr>
+                            </table>
+
+                            <div style="margin: 12px 0 8px 0; font-weight: bold; font-size: 10.5pt;">
+                                Tanggal Pelaksanaan, <span id="prTglPelaksanaan">01 - 03 September 2026</span> di <span id="prLokasi">Kabupaten Kotawaringin Barat</span>
+                            </div>
+
+                            <!-- TABEL RINCIAN KEGIATAN -->
+                            <table class="rab-detail-table">
+                                <tr>
+                                    <td style="width: 32px; text-align:center;" class="no-border-v">1.</td>
+                                    <td colspan="6" class="no-border-v">Rencana Anggaran Biaya 1 X Kegiatan :</td>
+                                    <td style="width: 110px; text-align:right; font-weight:bold;" id="prSubtotalAkomodasiTop">5.760.000</td>
+                                </tr>
+                                <tr>
+                                    <td class="no-border-v"></td>
+                                    <td colspan="6" class="no-border-v"><strong>a. Lumpsum :</strong></td>
+                                    <td class="no-border-v"></td>
+                                </tr>
+                                <tr>
+                                    <td class="no-border-v"></td>
+                                    <td style="text-align:right; border:none;" id="prLumpOrg">3</td>
+                                    <td style="border:none;">Org</td>
+                                    <td style="text-align:right; border:none;" id="prLumpHr">3</td>
+                                    <td style="border:none;">Hr &nbsp; X &nbsp; Rp.</td>
+                                    <td style="text-align:right; border:none;" id="prLumpTarif">360.000</td>
+                                    <td style="text-align:right; border-top:none; border-bottom:none;" id="prLumpTotal">3.240.000</td>
+                                    <td class="no-border-v"></td>
+                                </tr>
+                                <tr>
+                                    <td class="no-border-v"></td>
+                                    <td colspan="6" class="no-border-v" style="padding-top:8px;"><strong>b. Penginapan</strong></td>
+                                    <td class="no-border-v"></td>
+                                </tr>
+                                <tr>
+                                    <td class="no-border-v" style="border-bottom:1px solid #000 !important;"></td>
+                                    <td style="text-align:right; border:none; border-bottom:1px solid #000;" id="prInapKamar">3</td>
+                                    <td style="border:none; border-bottom:1px solid #000;">Kamar</td>
+                                    <td style="text-align:right; border:none; border-bottom:1px solid #000;" id="prInapHr">2</td>
+                                    <td style="border:none; border-bottom:1px solid #000;">Hr &nbsp; X &nbsp; Rp.</td>
+                                    <td style="text-align:right; border:none; border-bottom:1px solid #000;" id="prInapTarif">420.000</td>
+                                    <td style="text-align:right; border-top:none; border-bottom:1px solid #000;" id="prInapTotal">2.520.000</td>
+                                    <td style="border-top:none; border-bottom:1px solid #000;"></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:center;" class="no-border-v">2.</td>
+                                    <td colspan="6" class="no-border-v"><span id="prRuteBbm">BBM Palangka Raya - Pangkalan Bun - Palangka Raya (PP)</span> :</td>
+                                    <td style="text-align:right; font-weight:bold;" id="prBbmTotalTop">2.608.000</td>
+                                </tr>
+                                <tr>
+                                    <td class="no-border-v"></td>
+                                    <td colspan="6" class="no-border-v"><strong>Mobil Dinas :</strong></td>
+                                    <td class="no-border-v"></td>
+                                </tr>
+                                <tr>
+                                    <td class="no-border-v"></td>
+                                    <td style="text-align:right; border:none;" id="prBbmUnit">1</td>
+                                    <td style="border:none;">Mobil (PP)</td>
+                                    <td style="text-align:right; border:none;" id="prBbmLiter">160</td>
+                                    <td style="border:none;">Ltr &nbsp; X &nbsp; Rp.</td>
+                                    <td style="text-align:right; border:none;" id="prBbmHarga">16.300</td>
+                                    <td style="text-align:right; border-top:none; border-bottom:none;" id="prBbmTotal">2.608.000</td>
+                                    <td class="no-border-v"></td>
+                                </tr>
+                                <tr>
+                                    <td style="border-top:none; border-bottom:1px solid #000;"></td>
+                                    <td colspan="6" style="border-top:none; border-bottom:1px solid #000; padding-top:8px;">Mobil yang dipakai: <span id="prMobil"></span></td>
+                                    <td style="border-top:none; border-bottom:1px solid #000;"></td>
+                                </tr>
+                            </table>
+
+                            <!-- PELAKSANA -->
+                            <div class="rab-pelaksana-box">
+                                <div style="margin-bottom: 4px;">Pelaksana :</div>
+                                <ol id="prPelaksana" style="padding-left: 18px; margin: 0;">
+                                    <li>Domi Wahyu</li>
+                                    <li>I Gusti Made Ariyuse</li>
+                                    <li>Driver</li>
+                                </ol>
+                            </div>
+
+                            <!-- TANDA TANGAN -->
+                            <div style="text-align: right; margin-top: 24px; font-size: 10.5pt; padding-right: 16px;" id="prTglRab">
+                                Palangka Raya, 28 Agustus 2026
+                            </div>
+                            <table class="rab-ttd-table" style="margin-top: 6px;">
+                                <tr>
+                                    <td>
+                                        Mengetahui/Menyetujui,<br>
+                                        Kepala Balai Monitor SFR Kelas II<br>
+                                        Palangka Raya
+                                    </td>
+                                    <td>
+                                        Ketua Tim Sarana<br>
+                                        Prasarana Monitoring dan<br>
+                                        Layanan
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-top: 62px;"><strong id="prKepalaBalai">Agus Sumitro</strong></td>
+                                    <td style="padding-top: 62px;"><strong id="prKetuaTim">Domi Wahyusih Widhiarto</strong></td>
+                                </tr>
+                            </table>
+
+                            <!-- CATATAN -->
+                            <div class="rab-catatan">
+                                <strong>Catatan :</strong> <span id="prCatatan"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-custom text-center py-3 small no-print">
+        <div class="container fw-medium">
+            &copy; <script>document.write(new Date().getFullYear())</script> Tim Kerja Sarpras &amp; Layanan - Balai Monitor Spektrum Frekuensi Radio Kelas II Palangka Raya.
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-database-compat.js"></script>
+
+    <script>
+        // FIREBASE CONFIG (SAMA DENGAN BHP, UNAR, DAN SARPRAS)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCrpoMXX9fpjQvpYhwsRnnEsj0JNE-jQzw",
+            authDomain: "smfr-database.firebaseapp.com",
+            databaseURL: "https://smfr-database-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "smfr-database",
+            storageBucket: "smfr-database.firebasestorage.app",
+            messagingSenderId: "890374389163",
+            appId: "1:890374389163:web:8240f3bcd23d2fd5b2a6ee"
+        };
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        let akunList = [];
+
+        function fmt(num) {
+            return (Number(num) || 0).toLocaleString('id-ID');
+        }
+
+        function loadAnggaranFromFirebase() {
+            const tahun = document.getElementById('selTahun').value;
+            const pathNode = (tahun === '2026') ? 'kinerja_sarpras' : `kinerja_sarpras_by_year/${tahun}`;
+            const badge = document.getElementById('badgeStatusDb');
+            badge.textContent = 'Memuat DB...';
+
+            database.ref(pathNode).once('value').then(snap => {
+                const data = snap.val() || {};
+                const rawArr = (data.realisasi_anggaran && (data.realisasi_anggaran.list || data.realisasi_anggaran.items || data.realisasi_anggaran)) || [];
+                const rows = Array.isArray(rawArr) ? rawArr : Object.values(rawArr);
+
+                const mapAkun = {};
+                rows.forEach(r => {
+                    if (!r || typeof r !== 'object') return;
+                    const kode = String(r.kodeAkun || r.kode || r['KODE AKUN'] || r['AKUN'] || '').trim();
+                    if (!kode) return;
+                    const uraian = String(r.uraian || r.namaAkun || r['URAIAN'] || r['NAMA AKUN'] || '').trim();
+                    const pagu = parseFloat(String(r.pagu || r['PAGU'] || 0).replace(/[^0-9.-]/g, '')) || 0;
+                    const realisasi = parseFloat(String(r.realisasi || r['REALISASI'] || 0).replace(/[^0-9.-]/g, '')) || 0;
+                    if (!mapAkun[kode]) mapAkun[kode] = { kode, uraian, pagu: 0, realisasi: 0 };
+                    mapAkun[kode].pagu += pagu;
+                    mapAkun[kode].realisasi += realisasi;
+                });
+
+                akunList = Object.values(mapAkun);
+                populateDropdownAkun();
+                badge.textContent = akunList.length > 0 ? `${akunList.length} Akun Terhubung` : 'Mode Manual (DB Kosong)';
+                loadRiwayatRab(tahun);
+            }).catch(() => {
+                badge.textContent = 'Offline / Manual';
+            });
+        }
+
+        function populateDropdownAkun() {
+            ['selAkunAkomodasi', 'selAkunKendaraan'].forEach(id => {
+                const el = document.getElementById(id);
+                el.innerHTML = '<option value="">-- Pilih / Input Manual --</option>';
+                akunList.forEach(a => {
+                    const opt = document.createElement('option');
+                    opt.value = a.kode;
+                    opt.textContent = `${a.kode} - ${a.uraian || 'Mata Anggaran'} (Sisa: Rp ${fmt(a.pagu - a.realisasi)})`;
+                    el.appendChild(opt);
+                });
+            });
+        }
+
+        function applyAkunTerpilih(tipe) {
+            const selId = tipe === 'akomodasi' ? 'selAkunAkomodasi' : 'selAkunKendaraan';
+            const kode = document.getElementById(selId).value;
+            const found = akunList.find(a => a.kode === kode);
+            if (!found) return;
+            if (tipe === 'akomodasi') {
+                document.getElementById('inpKodeAkomodasi').value = found.kode;
+                document.getElementById('inpPaguAkomodasi').value = found.pagu;
+                document.getElementById('inpRealAkomodasi').value = found.realisasi;
+            } else {
+                document.getElementById('inpKodeKendaraan').value = found.kode;
+                document.getElementById('inpPaguKendaraan').value = found.pagu;
+                document.getElementById('inpRealKendaraan').value = found.realisasi;
+            }
+            updatePreview();
+        }
+
+        function updatePreview() {
+            const tahun = document.getElementById('selTahun').value;
+            const judul = document.getElementById('inpJudul').value;
+            const tglPel = document.getElementById('inpTglPelaksanaan').value;
+            const lokasi = document.getElementById('inpLokasi').value;
+            const tglRab = document.getElementById('inpTglRab').value;
+            const mobil = document.getElementById('inpMobil').value;
+
+            const kodeAko = document.getElementById('inpKodeAkomodasi').value;
+            const paguAko = Number(document.getElementById('inpPaguAkomodasi').value) || 0;
+            const realAko = Number(document.getElementById('inpRealAkomodasi').value) || 0;
+            const sisaAko = paguAko - realAko;
+
+            const lumpOrg = Number(document.getElementById('inpLumpOrg').value) || 0;
+            const lumpHr = Number(document.getElementById('inpLumpHr').value) || 0;
+            const lumpTarif = Number(document.getElementById('inpLumpTarif').value) || 0;
+            const lumpTotal = lumpOrg * lumpHr * lumpTarif;
+
+            const inapKamar = Number(document.getElementById('inpInapKamar').value) || 0;
+            const inapHr = Number(document.getElementById('inpInapHr').value) || 0;
+            const inapTarif = Number(document.getElementById('inpInapTarif').value) || 0;
+            const inapTotal = inapKamar * inapHr * inapTarif;
+
+            const rencanaAko = lumpTotal + inapTotal;
+
+            const kodeKen = document.getElementById('inpKodeKendaraan').value;
+            const paguKen = Number(document.getElementById('inpPaguKendaraan').value) || 0;
+            const realKen = Number(document.getElementById('inpRealKendaraan').value) || 0;
+            const sisaKen = paguKen - realKen;
+
+            const ruteBbm = document.getElementById('inpRuteBbm').value;
+            const bbmUnit = Number(document.getElementById('inpBbmUnit').value) || 0;
+            const bbmLiter = Number(document.getElementById('inpBbmLiter').value) || 0;
+            const bbmHarga = Number(document.getElementById('inpBbmHarga').value) || 0;
+            const bbmTotal = bbmUnit * bbmLiter * bbmHarga;
+
+            // Update KPI
+            document.getElementById('kpiTotalPagu').textContent = 'Rp ' + fmt(paguAko + paguKen);
+            document.getElementById('kpiTotalRencana').textContent = 'Rp ' + fmt(rencanaAko + bbmTotal);
+            document.getElementById('kpiSisaAkomodasi').textContent = 'Rp ' + fmt(sisaAko);
+            document.getElementById('kpiAkunAkomodasiLabel').textContent = 'Akun: ' + kodeAko;
+            document.getElementById('kpiSisaKendaraan').textContent = 'Rp ' + fmt(sisaKen);
+            document.getElementById('kpiAkunKendaraanLabel').textContent = 'Akun: ' + kodeKen;
+
+            // Update Preview Kertas
+            document.getElementById('prTahun').textContent = tahun;
+            document.getElementById('prJudul').textContent = judul;
+            document.getElementById('prTglPelaksanaan').textContent = tglPel;
+            document.getElementById('prLokasi').textContent = lokasi;
+            document.getElementById('prTglRab').textContent = tglRab;
+            document.getElementById('prMobil').textContent = mobil;
+
+            document.getElementById('prKodeAkomodasi').textContent = kodeAko;
+            document.getElementById('prPaguAkomodasi').textContent = fmt(paguAko);
+            document.getElementById('prRealAkomodasi').textContent = fmt(realAko);
+            document.getElementById('prSisaAkomodasi').textContent = fmt(sisaAko);
+            document.getElementById('prRencanaAkomodasi').textContent = fmt(rencanaAko);
+            document.getElementById('prSubtotalAkomodasiTop').textContent = fmt(rencanaAko);
+
+            document.getElementById('prLumpOrg').textContent = lumpOrg;
+            document.getElementById('prLumpHr').textContent = lumpHr;
+            document.getElementById('prLumpTarif').textContent = fmt(lumpTarif);
+            document.getElementById('prLumpTotal').textContent = fmt(lumpTotal);
+
+            document.getElementById('prInapKamar').textContent = inapKamar;
+            document.getElementById('prInapHr').textContent = inapHr;
+            document.getElementById('prInapTarif').textContent = fmt(inapTarif);
+            document.getElementById('prInapTotal').textContent = fmt(inapTotal);
+
+            document.getElementById('prKodeKendaraan').textContent = kodeKen;
+            document.getElementById('prPaguKendaraan').textContent = fmt(paguKen);
+            document.getElementById('prRealKendaraan').textContent = fmt(realKen);
+            document.getElementById('prSisaKendaraan').textContent = fmt(sisaKen);
+            document.getElementById('prRencanaKendaraan').textContent = fmt(bbmTotal);
+            document.getElementById('prBbmTotalTop').textContent = fmt(bbmTotal);
+
+            document.getElementById('prRuteBbm').textContent = ruteBbm;
+            document.getElementById('prBbmUnit').textContent = bbmUnit;
+            document.getElementById('prBbmLiter').textContent = bbmLiter;
+            document.getElementById('prBbmHarga').textContent = fmt(bbmHarga);
+            document.getElementById('prBbmTotal').textContent = fmt(bbmTotal);
+
+            const pelLines = document.getElementById('inpPelaksana').value.split('\n').map(s => s.trim()).filter(Boolean);
+            document.getElementById('prPelaksana').innerHTML = pelLines.map(p => `<li>${p}</li>`).join('');
+
+            document.getElementById('prKepalaBalai').textContent = document.getElementById('inpKepalaBalai').value;
+            document.getElementById('prKetuaTim').textContent = document.getElementById('inpKetuaTim').value;
+            document.getElementById('prCatatan').textContent = document.getElementById('inpCatatan').value;
+        }
+
+        function simpanRabKeFirebase() {
+            const tahun = document.getElementById('selTahun').value;
+            const payload = {
+                tahun,
+                judul: document.getElementById('inpJudul').value,
+                tglPelaksanaan: document.getElementById('inpTglPelaksanaan').value,
+                lokasi: document.getElementById('inpLokasi').value,
+                tglRab: document.getElementById('inpTglRab').value,
+                mobil: document.getElementById('inpMobil').value,
+                akomodasi: {
+                    kode: document.getElementById('inpKodeAkomodasi').value,
+                    pagu: Number(document.getElementById('inpPaguAkomodasi').value) || 0,
+                    realisasi: Number(document.getElementById('inpRealAkomodasi').value) || 0,
+                    lumpOrg: Number(document.getElementById('inpLumpOrg').value) || 0,
+                    lumpHr: Number(document.getElementById('inpLumpHr').value) || 0,
+                    lumpTarif: Number(document.getElementById('inpLumpTarif').value) || 0,
+                    inapKamar: Number(document.getElementById('inpInapKamar').value) || 0,
+                    inapHr: Number(document.getElementById('inpInapHr').value) || 0,
+                    inapTarif: Number(document.getElementById('inpInapTarif').value) || 0
+                },
+                kendaraan: {
+                    kode: document.getElementById('inpKodeKendaraan').value,
+                    pagu: Number(document.getElementById('inpPaguKendaraan').value) || 0,
+                    realisasi: Number(document.getElementById('inpRealKendaraan').value) || 0,
+                    ruteBbm: document.getElementById('inpRuteBbm').value,
+                    bbmUnit: Number(document.getElementById('inpBbmUnit').value) || 0,
+                    bbmLiter: Number(document.getElementById('inpBbmLiter').value) || 0,
+                    bbmHarga: Number(document.getElementById('inpBbmHarga').value) || 0
+                },
+                pelaksana: document.getElementById('inpPelaksana').value,
+                kepalaBalai: document.getElementById('inpKepalaBalai').value,
+                ketuaTim: document.getElementById('inpKetuaTim').value,
+                catatan: document.getElementById('inpCatatan').value,
+                createdAt: new Date().toISOString()
+            };
+            database.ref(`rab_kegiatan/${tahun}`).push(payload).then(() => {
+                alert('RAB Kegiatan berhasil disimpan ke Firebase!');
+                loadRiwayatRab(tahun);
+            });
+        }
+
+        function loadRiwayatRab(tahun) {
+            const box = document.getElementById('listRiwayatRab');
+            database.ref(`rab_kegiatan/${tahun}`).limitToLast(5).once('value').then(snap => {
+                const val = snap.val();
+                if (!val) { box.innerHTML = 'Belum ada RAB tersimpan untuk tahun ' + tahun; return; }
+                const entries = Object.entries(val).reverse();
+                box.innerHTML = entries.map(([key, item]) => `
+                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary border-opacity-25">
+                        <span class="text-light text-truncate me-2">${item.judul}</span>
+                        <button class="btn btn-outline-info btn-sm py-0 px-2" onclick='muatRab("${tahun}","${key}")'>Buka</button>
+                    </div>
+                `).join('');
+            });
+        }
+
+        function muatRab(tahun, key) {
+            database.ref(`rab_kegiatan/${tahun}/${key}`).once('value').then(snap => {
+                const d = snap.val();
+                if (!d) return;
+                document.getElementById('inpJudul').value = d.judul || '';
+                document.getElementById('inpTglPelaksanaan').value = d.tglPelaksanaan || '';
+                document.getElementById('inpLokasi').value = d.lokasi || '';
+                document.getElementById('inpTglRab').value = d.tglRab || '';
+                document.getElementById('inpMobil').value = d.mobil || '';
+                if (d.akomodasi) {
+                    document.getElementById('inpKodeAkomodasi').value = d.akomodasi.kode || '';
+                    document.getElementById('inpPaguAkomodasi').value = d.akomodasi.pagu || 0;
+                    document.getElementById('inpRealAkomodasi').value = d.akomodasi.realisasi || 0;
+                    document.getElementById('inpLumpOrg').value = d.akomodasi.lumpOrg || 0;
+                    document.getElementById('inpLumpHr').value = d.akomodasi.lumpHr || 0;
+                    document.getElementById('inpLumpTarif').value = d.akomodasi.lumpTarif || 0;
+                    document.getElementById('inpInapKamar').value = d.akomodasi.inapKamar || 0;
+                    document.getElementById('inpInapHr').value = d.akomodasi.inapHr || 0;
+                    document.getElementById('inpInapTarif').value = d.akomodasi.inapTarif || 0;
+                }
+                if (d.kendaraan) {
+                    document.getElementById('inpKodeKendaraan').value = d.kendaraan.kode || '';
+                    document.getElementById('inpPaguKendaraan').value = d.kendaraan.pagu || 0;
+                    document.getElementById('inpRealKendaraan').value = d.kendaraan.realisasi || 0;
+                    document.getElementById('inpRuteBbm').value = d.kendaraan.ruteBbm || '';
+                    document.getElementById('inpBbmUnit').value = d.kendaraan.bbmUnit || 0;
+                    document.getElementById('inpBbmLiter').value = d.kendaraan.bbmLiter || 0;
+                    document.getElementById('inpBbmHarga').value = d.kendaraan.bbmHarga || 0;
+                }
+                document.getElementById('inpPelaksana').value = d.pelaksana || '';
+                document.getElementById('inpKepalaBalai').value = d.kepalaBalai || '';
+                document.getElementById('inpKetuaTim').value = d.ketuaTim || '';
+                document.getElementById('inpCatatan').value = d.catatan || '';
+                updatePreview();
+            });
+        }
+
+        function downloadExcelRab() {
+            const wsData = [
+                ['Rencana Anggaran Biaya TA. ' + document.getElementById('selTahun').value],
+                [document.getElementById('inpJudul').value],
+                [],
+                ['Biaya Akomodasi:', '', ''],
+                ['Mata Anggaran Kegiatan : ' + document.getElementById('inpKodeAkomodasi').value, 'Rp.', Number(document.getElementById('inpPaguAkomodasi').value)],
+                ['Realisasi Kegiatan Sebelumnya', 'Rp.', Number(document.getElementById('inpRealAkomodasi').value)],
+                ['Sisa Mata Anggaran', 'Rp.', Number(document.getElementById('inpPaguAkomodasi').value) - Number(document.getElementById('inpRealAkomodasi').value)],
+                [],
+                ['Biaya Kendaraan Dinas:', '', ''],
+                ['Mata Anggaran Kegiatan : ' + document.getElementById('inpKodeKendaraan').value, 'Rp.', Number(document.getElementById('inpPaguKendaraan').value)],
+                ['Realisasi Kegiatan Sebelumnya', 'Rp.', Number(document.getElementById('inpRealKendaraan').value)],
+                ['Sisa Mata Anggaran', 'Rp.', Number(document.getElementById('inpPaguKendaraan').value) - Number(document.getElementById('inpRealKendaraan').value)]
+            ];
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(wsData);
+            XLSX.utils.book_append_sheet(wb, ws, 'RAB Kegiatan');
+            XLSX.writeFile(wb, `RAB_${document.getElementById('inpJudul').value.replace(/[^a-zA-Z0-9]/g, '_')}.xlsx`);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updatePreview();
+            loadAnggaranFromFirebase();
+        });
+    </script>
+</body>
+</html>
