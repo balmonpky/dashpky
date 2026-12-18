@@ -16,9 +16,6 @@
     <!-- ApexCharts CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/apexcharts@3.42.0/dist/apexcharts.min.css">
 
-    <!-- Leaflet CSS (Untuk Peta Interaktif) -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
     <style>
         :root {
             --primary-navy: #0f4c81;
@@ -174,7 +171,7 @@
             transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* HEADER BANNER UTAMA (SERAGAM DENGAN UNAR) */
+        /* HEADER BANNER UTAMA */
         .header-mots-banner {
             background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 40%, #0284c7 100%);
             color: white;
@@ -206,6 +203,63 @@
             width: 320px; height: 320px;
             background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
             border-radius: 50%;
+        }
+
+        /* KARTU CAPAIAN HEADER MOTS & BIMTEK */
+        .mots-kpi-card {
+            background: linear-gradient(180deg, #0d2b59 0%, #092045 100%);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 14px;
+            padding: 1rem 1.15rem;
+            box-shadow: 0 10px 24px rgba(3, 12, 30, 0.45);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .mots-kpi-card:hover {
+            transform: translateY(-3px);
+            border-color: #38bdf8;
+            box-shadow: 0 14px 28px rgba(56, 189, 248, 0.2);
+        }
+        .mots-kpi-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .mots-kpi-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #93c5fd;
+            line-height: 1.25;
+        }
+        .mots-kpi-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .mots-kpi-value {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #f0f9ff;
+            line-height: 1.15;
+            margin-bottom: 4px;
+        }
+        .mots-kpi-sub {
+            font-size: 0.68rem;
+            color: #cbd5e1;
+            opacity: 0.85;
+            line-height: 1.25;
         }
 
         /* DROPDOWN TAHUN STYLING */
@@ -242,7 +296,7 @@
             color: #ffffff;
         }
 
-        /* COMMAND CENTER DARK NAVY BENTO PANELS (IDENTIK DENGAN UNAR.HTML) */
+        /* COMMAND CENTER DARK NAVY BENTO PANELS */
         .cc-grid-wrapper {
             background: #081e40;
             border: 1px solid #1e4b8f;
@@ -276,7 +330,6 @@
             justify-content: space-between;
         }
 
-        /* HERO KPI METRICS IN CENTER PANEL */
         .hero-metric-val {
             font-size: 1.95rem;
             font-weight: 700;
@@ -307,7 +360,6 @@
             gap: 2px;
         }
 
-        /* DOTS INDICATOR UNDER MAIN CHART */
         .cc-dots {
             display: flex;
             justify-content: center;
@@ -327,7 +379,6 @@
             background: #93c5fd;
         }
 
-        /* TOP 5 RANKING STRIP (No.1 - No.5) */
         .top5-strip {
             border-top: 1px solid rgba(56, 189, 248, 0.15);
             border-bottom: 1px solid rgba(56, 189, 248, 0.15);
@@ -350,7 +401,6 @@
             color: #93c5fd;
         }
 
-        /* GAUGE CAPTION STYLING */
         .gauge-caption-blue {
             font-size: 0.72rem;
             color: #38bdf8;
@@ -370,7 +420,6 @@
             font-weight: 500;
         }
 
-        /* TOP-RIGHT LAST SESSION CARD */
         .last-session-highlight {
             display: flex;
             align-items: stretch;
@@ -384,13 +433,8 @@
             flex-shrink: 0;
         }
 
-        /* BOTTOM-RIGHT HORIZONTAL RANK BARS */
-        .rank-bar-item {
-            margin-bottom: 12px;
-        }
-        .rank-bar-item:last-child {
-            margin-bottom: 0;
-        }
+        .rank-bar-item { margin-bottom: 12px; }
+        .rank-bar-item:last-child { margin-bottom: 0; }
         .rank-bar-label {
             font-size: 0.75rem;
             color: #cbd5e1;
@@ -413,56 +457,137 @@
             transition: width 0.6s ease;
         }
 
-        /* RADIAL LEGEND ITEMS */
-        .radial-legend-item {
-            margin-bottom: 8px;
-        }
-        .radial-legend-item:last-child {
-            margin-bottom: 0;
-        }
+        .radial-legend-item { margin-bottom: 8px; }
+        .radial-legend-item:last-child { margin-bottom: 0; }
 
-        /* KARTU DATA DUKUNG & TABEL */
+        /* MODERN DATA TABLE CARD (DIPERBARUI) */
         .card-kpi {
             background: #ffffff;
             color: #334155;
             border-radius: 18px;
-            border: 1px solid #1d4ed8;
+            border: 1px solid rgba(56, 189, 248, 0.35);
             box-shadow: 0 18px 40px rgba(4, 15, 36, 0.35);
             transition: all 0.3s ease;
             height: 100%;
+            display: flex;
+            flex-direction: column;
             overflow: hidden;
         }
         .card-kpi:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
             box-shadow: 0 22px 45px rgba(4, 15, 36, 0.45);
         }
 
-        /* LEAFLET MAP CONTAINER */
-        #motsMap {
-            height: 390px;
-            width: 100%;
-            border-radius: 14px;
-            z-index: 1;
+        .search-modern {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .search-modern:focus-within {
+            border-color: #1d4ed8;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+            background: #ffffff;
+        }
+        .search-modern .input-group-text,
+        .search-modern .form-control {
+            border: none;
+            background: transparent;
+            box-shadow: none;
+            font-size: 0.84rem;
         }
 
-        /* TABEL SCROLLING STYLING */
         .table-data-scroll {
-            max-height: 310px;
+            max-height: 410px;
             overflow-y: auto;
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
         }
-        .table-data-scroll table th {
+        .table-data-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .table-data-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .table-data-scroll::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+        .table-data-scroll::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        .table-modern {
+            margin-bottom: 0;
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        .table-modern thead th {
             position: sticky;
             top: 0;
             background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 100%) !important;
-            color: white;
-            z-index: 2;
-            font-size: 0.75rem;
+            color: #ffffff;
+            z-index: 3;
+            font-size: 0.72rem;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            padding: 0.78rem 0.75rem;
+            border-bottom: 2px solid #0b2d5c;
+            white-space: nowrap;
+            vertical-align: middle;
         }
-        .table-data-scroll table td {
+        .table-modern tbody td {
             font-size: 0.8rem;
             vertical-align: middle;
+            padding: 0.7rem 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+        .table-modern tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .table-modern tbody tr:hover {
+            background-color: #eff6ff;
+            transition: background-color 0.15s ease;
+        }
+        .table-modern tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .chip-kapal {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            font-weight: 600;
+            font-size: 0.74rem;
+            padding: 0.28rem 0.65rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .chip-callsign {
+            display: inline-block;
+            background: #ede9fe;
+            color: #5b21b6;
+            border: 1px solid #ddd6fe;
+            font-weight: 700;
+            font-size: 0.74rem;
+            padding: 0.26rem 0.65rem;
+            border-radius: 8px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .mono-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.76rem;
+            color: #475569;
+            white-space: nowrap;
         }
 
         @media (max-width: 768px) {
@@ -555,8 +680,8 @@
     <main class="main-wrapper">
         <div class="container-fluid">
 
-            <!-- HEADER BANNER (SERAGAM DENGAN UNAR) -->
-            <div class="header-mots-banner mb-4">
+            <!-- HEADER BANNER -->
+            <div class="header-mots-banner mb-3">
                 <div class="banner-bg-circle"></div>
 
                 <div style="z-index: 1;">
@@ -583,14 +708,87 @@
                 </div>
             </div>
 
-            <!-- DASHBOARD VISUALIZATION BENTO GRID (SAMA DENGAN STRUKTUR DASHBOARD UNAR) -->
+            <!-- 6 KARTU CAPAIAN MAIN HEADER -->
+            <div class="row g-2 mb-4" id="motsHeaderKpiCards">
+                <!-- 1. Bimtek SRC/LRC -->
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="mots-kpi-card" title="Jumlah pelaksanaan Bimtek SRC/LRC (tanggal sama di kolom E dihitung 1 kegiatan)">
+                        <div class="mots-kpi-header">
+                            <span class="mots-kpi-title">Bimtek SRC/LRC</span>
+                            <span class="mots-kpi-icon bg-info bg-opacity-25 text-info"><i class="bi bi-easel2-fill"></i></span>
+                        </div>
+                        <div class="mots-kpi-value text-info" id="cardValBimtekSrc">0</div>
+                        <div class="mots-kpi-sub">Pelaksanaan Bimtek</div>
+                    </div>
+                </div>
+
+                <!-- 2. Bimtek IKRAN -->
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="mots-kpi-card" title="Jumlah pelaksanaan Bimtek IKRAN (tanggal sama di kolom E dihitung 1 kegiatan)">
+                        <div class="mots-kpi-header">
+                            <span class="mots-kpi-title">Bimtek IKRAN</span>
+                            <span class="mots-kpi-icon bg-primary bg-opacity-25 text-primary"><i class="bi bi-broadcast-pin"></i></span>
+                        </div>
+                        <div class="mots-kpi-value text-white" id="cardValBimtekIkran">0</div>
+                        <div class="mots-kpi-sub">Pelaksanaan Bimtek</div>
+                    </div>
+                </div>
+
+                <!-- 3. Jumlah Peserta Bimtek SRC/LRC -->
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="mots-kpi-card" title="Jumlah peserta pada kolom B (NAMA) sheet BIMTEK mulai baris 2">
+                        <div class="mots-kpi-header">
+                            <span class="mots-kpi-title">Peserta Bimtek SRC/LRC</span>
+                            <span class="mots-kpi-icon bg-success bg-opacity-25 text-success"><i class="bi bi-people-fill"></i></span>
+                        </div>
+                        <div class="mots-kpi-value" style="color: #2dd4bf;" id="cardValPesertaSrc">0</div>
+                        <div class="mots-kpi-sub">Peserta Mengikuti</div>
+                    </div>
+                </div>
+
+                <!-- 4. Jumlah Peserta Bimtek IKRAN -->
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="mots-kpi-card" title="Jumlah peserta pada kolom B (NAMA) sheet BIMTEK mulai baris 2">
+                        <div class="mots-kpi-header">
+                            <span class="mots-kpi-title">Peserta Bimtek IKRAN</span>
+                            <span class="mots-kpi-icon bg-warning bg-opacity-25 text-warning"><i class="bi bi-person-badge-fill"></i></span>
+                        </div>
+                        <div class="mots-kpi-value text-warning" id="cardValPesertaIkran">0</div>
+                        <div class="mots-kpi-sub">Peserta Mengikuti</div>
+                    </div>
+                </div>
+
+                <!-- 5. Jumlah IKRAN -->
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="mots-kpi-card" title="Jumlah sertifikat IKRAN dari kolom A (Callsign) sheet BIMTEK mulai baris 2">
+                        <div class="mots-kpi-header">
+                            <span class="mots-kpi-title">Jumlah IKRAN</span>
+                            <span class="mots-kpi-icon bg-danger bg-opacity-25 text-danger"><i class="bi bi-patch-check-fill"></i></span>
+                        </div>
+                        <div class="mots-kpi-value" style="color: #fb7185;" id="cardValJumlahIkran">0</div>
+                        <div class="mots-kpi-sub">Sertifikat Diterbitkan</div>
+                    </div>
+                </div>
+
+                <!-- 6. Jumlah ISR -->
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="mots-kpi-card" title="Jumlah ISR dari kolom A (Nama Perusahaan) sheet MOTS mulai baris 3">
+                        <div class="mots-kpi-header">
+                            <span class="mots-kpi-title">Jumlah ISR</span>
+                            <span class="mots-kpi-icon bg-light bg-opacity-25 text-info"><i class="bi bi-file-earmark-check-fill"></i></span>
+                        </div>
+                        <div class="mots-kpi-value text-info" id="cardValJumlahIsr">0</div>
+                        <div class="mots-kpi-sub">ISR Program MOTS</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD VISUALIZATION BENTO GRID -->
             <div class="cc-grid-wrapper mb-4">
                 <div class="row g-2 align-items-stretch">
                     
                     <!-- KOLOM KIRI (3/12): 3 PANEL GRAFIK -->
                     <div class="col-lg-3 d-flex flex-column gap-2">
-                        
-                        <!-- PANEL 1: DISTRIBUSI LAYANAN & SERTIFIKAT (RADIAL CONCENTRIC ARCS) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>Distribusi Layanan MOTS</span>
@@ -619,7 +817,6 @@
                             </div>
                         </div>
 
-                        <!-- PANEL 2: SEBARAN LAYANAN & BIMTEK (RADAR CHART) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>Sebaran Layanan</span>
@@ -627,21 +824,17 @@
                             <div id="chartRadarMots" style="min-height: 185px;"></div>
                         </div>
 
-                        <!-- PANEL 3: SAMPLING PENERBITAN ISR BULANAN (VERTICAL BAR CHART) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>Sampling ISR Bulanan</span>
                             </div>
                             <div id="chartBarSamplingMots" style="min-height: 135px;"></div>
                         </div>
-
                     </div>
 
                     <!-- KOLOM TENGAH (6/12): PANEL HERO TREN PENERBITAN ISR & KPI UTAMA -->
                     <div class="col-lg-6 d-flex flex-column">
                         <div class="cc-panel h-100 d-flex flex-column justify-content-between">
-                            
-                            <!-- HEADER & TOP DUAL METRICS -->
                             <div>
                                 <div class="cc-panel-title mb-2">
                                     <span>Tren Penerbitan ISR Bulanan <span id="lblTahunChartIsr" class="text-info">2026</span></span>
@@ -671,10 +864,8 @@
                                     </div>
                                 </div>
 
-                                <!-- MAIN AREA CHART (MEMPERTAHANKAN ID #chartPerformanceMots) -->
                                 <div id="chartPerformanceMots" style="min-height: 205px;"></div>
 
-                                <!-- PAGINATION DOTS -->
                                 <div class="cc-dots">
                                     <span class="active"></span>
                                     <span></span>
@@ -682,40 +873,17 @@
                                 </div>
                             </div>
 
-                            <!-- MIDDLE-BOTTOM: TOP 5 BULAN PENERBITAN ISR (No.1 - No.5) -->
                             <div class="top5-strip">
                                 <div class="row row-cols-5 g-2 text-center" id="containerTop5Isr">
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.1</div>
-                                        <div class="rank-val">6</div>
-                                        <div class="rank-month">Agustus</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.2</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">Januari</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.3</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">Februari</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.4</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">Maret</div>
-                                    </div>
-                                    <div class="col top5-item">
-                                        <div class="rank-no">No.5</div>
-                                        <div class="rank-val">0</div>
-                                        <div class="rank-month">April</div>
-                                    </div>
+                                    <div class="col top5-item"><div class="rank-no">No.1</div><div class="rank-val">6</div><div class="rank-month">Agustus</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.2</div><div class="rank-val">0</div><div class="rank-month">Januari</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.3</div><div class="rank-val">0</div><div class="rank-month">Februari</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.4</div><div class="rank-val">0</div><div class="rank-month">Maret</div></div>
+                                    <div class="col top5-item"><div class="rank-no">No.5</div><div class="rank-val">0</div><div class="rank-month">April</div></div>
                                 </div>
                             </div>
 
-                            <!-- BOTTOM: 3 CIRCULAR DONUT PROGRESS GAUGES -->
                             <div class="row g-2 text-center pt-1">
-                                <!-- GAUGE 1: LOKET MOTS (MEMPERTAHANKAN ID #gaugeMots) -->
                                 <div class="col-4">
                                     <div id="gaugeMots" style="min-height: 125px;"></div>
                                     <div class="gauge-caption-blue mt-1">
@@ -723,7 +891,6 @@
                                         <div>Sesi: <strong id="valSesiBimtek">1 Kali</strong></div>
                                     </div>
                                 </div>
-                                <!-- GAUGE 2: SERTIFIKAT BIMTEK -->
                                 <div class="col-4">
                                     <div id="gaugeBimtekTarget" style="min-height: 125px;"></div>
                                     <div class="gauge-caption-coral mt-1">
@@ -731,7 +898,6 @@
                                         <div><strong id="valSertifikatBimtek">30 ISR</strong></div>
                                     </div>
                                 </div>
-                                <!-- GAUGE 3: DATA ISR TERVERIFIKASI -->
                                 <div class="col-4">
                                     <div id="gaugeIsrVerif" style="min-height: 125px;"></div>
                                     <div class="gauge-caption-amber mt-1">
@@ -740,14 +906,11 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
 
                     <!-- KOLOM KANAN (3/12): 3 PANEL RINGKASAN -->
                     <div class="col-lg-3 d-flex flex-column gap-2">
-                        
-                        <!-- PANEL 5: PELAKSANAAN TERAKHIR -->
                         <div class="cc-panel">
                             <div class="cc-panel-title mb-1">
                                 <span>Terakhir</span>
@@ -764,7 +927,6 @@
                             </div>
                         </div>
 
-                        <!-- PANEL 6: STATUS LAYANAN (DONUT RING) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title">
                                 <span>Status Layanan</span>
@@ -772,12 +934,10 @@
                             <div id="chartDonutMotsStatus" style="min-height: 175px;"></div>
                         </div>
 
-                        <!-- PANEL 7: PERINGKAT CAPAIAN LAYANAN (HORIZONTAL RANK BARS) -->
                         <div class="cc-panel flex-fill">
                             <div class="cc-panel-title mb-2">
                                 <span>Peringkat Capaian</span>
                             </div>
-                            
                             <div class="rank-bar-item">
                                 <div class="rank-bar-label">
                                     <span>Peserta Bimtek</span>
@@ -787,7 +947,6 @@
                                     <div class="rank-bar-fill" id="barRankPesertaBimtek" style="width: 100%;"></div>
                                 </div>
                             </div>
-
                             <div class="rank-bar-item">
                                 <div class="rank-bar-label">
                                     <span>Sertifikat Bimtek</span>
@@ -797,7 +956,6 @@
                                     <div class="rank-bar-fill" id="barRankSertifikat" style="width: 100%;"></div>
                                 </div>
                             </div>
-
                             <div class="rank-bar-item">
                                 <div class="rank-bar-label">
                                     <span>ISR Diterbitkan</span>
@@ -807,7 +965,6 @@
                                     <div class="rank-bar-fill" id="barRankIsrTerbit" style="width: 60%;"></div>
                                 </div>
                             </div>
-
                             <div class="rank-bar-item">
                                 <div class="rank-bar-label">
                                     <span>Sesi Terlaksana</span>
@@ -818,49 +975,44 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
-
                 </div>
             </div>
 
-            <!-- SEKSI 2: DATA DUKUNG, TABEL & PETA LOKASI -->
+            <!-- SEKSI 2: DATA DUKUNG (2 KOLOM SEJAJAR LEGA - TANPA PETA) -->
             <div class="row g-3 mb-4">
                 <!-- BOX 1: DATA ISR DITERBITKAN -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card-kpi p-3">
-                        <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                <div class="col-lg-6 col-md-12">
+                    <div class="card-kpi p-3 p-md-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                             <div>
-                                <h6 class="fw-bold text-dark m-0 d-flex align-items-center gap-1.5">
-                                    <i class="bi bi-file-earmark-check-fill text-success"></i> Data ISR Diterbitkan
+                                <h6 class="fw-bold text-dark m-0 d-flex align-items-center gap-2">
+                                    <i class="bi bi-file-earmark-check-fill text-success fs-5"></i>
+                                    <span>Data ISR Diterbitkan</span>
                                 </h6>
-                                <small class="text-muted" style="font-size: 0.72rem;">Hasil Upload Excel Dashboard Sarpras</small>
+                                <small class="text-muted" style="font-size: 0.75rem;">Hasil Upload Excel Dashboard Sarpras</small>
                             </div>
-                            <span class="badge bg-success text-white rounded-pill px-2.5 py-1" id="badgeTotalIsr">0 ISR</span>
+                            <span class="badge bg-success text-white rounded-pill px-3 py-1.5" id="badgeTotalIsr">0 ISR</span>
                         </div>
 
-                        <!-- SEARCH FILTER ISR -->
-                        <div class="input-group input-group-sm mb-2">
-                            <span class="input-group-text bg-light"><i class="bi bi-search text-muted"></i></span>
-                            <input type="text" id="inpSearchIsr" class="form-control" placeholder="Cari perusahaan, kapal, nomor izin..." onkeyup="filterIsrTable()">
+                        <div class="input-group input-group-sm search-modern mb-3">
+                            <span class="input-group-text"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" id="inpSearchIsr" class="form-control py-2" placeholder="Cari perusahaan, kapal, bulan, atau nomor izin..." onkeyup="filterIsrTable()">
                         </div>
 
-                        <!-- TABEL SCROLL DATA ISR (5 KOLOM) -->
-                        <div class="table-responsive table-data-scroll border rounded-3 bg-white">
-                            <table class="table table-hover table-striped table-bordered align-middle text-center mb-0">
+                        <div class="table-data-scroll">
+                            <table class="table table-modern align-middle text-center">
                                 <thead>
                                     <tr>
-                                        <th style="width: 35px;">No.</th>
-                                        <th>Nama Perusahaan</th>
-                                        <th>Nama Kapal</th>
-                                        <th>Bulan Terbit</th>
-                                        <th>Nomor Izin</th>
+                                        <th style="width: 46px;">No.</th>
+                                        <th class="text-start" style="min-width: 170px;">Nama Perusahaan</th>
+                                        <th style="min-width: 155px;">Nama Kapal</th>
+                                        <th style="min-width: 110px;">Bulan Terbit</th>
+                                        <th style="min-width: 165px;">Nomor Izin</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tbodyDataIsr">
-                                    <tr>
-                                        <td colspan="5" class="text-center text-muted py-3">Memuat data ISR diterbitkan...</td>
-                                    </tr>
+                                    <tr><td colspan="5" class="text-center text-muted py-4">Memuat data ISR diterbitkan...</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -868,51 +1020,41 @@
                 </div>
 
                 <!-- BOX 2: DATA PESERTA BIMTEK SRC DAN IKRAN -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card-kpi p-3">
-                        <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                <div class="col-lg-6 col-md-12">
+                    <div class="card-kpi p-3 p-md-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                             <div>
-                                <h6 class="fw-bold text-dark m-0 d-flex align-items-center gap-1.5">
-                                    <i class="bi bi-people-fill text-primary"></i> Data Peserta Bimtek SRC & IKRAN
+                                <h6 class="fw-bold text-dark m-0 d-flex align-items-center gap-2">
+                                    <i class="bi bi-people-fill text-primary fs-5"></i>
+                                    <span>Data Peserta Bimtek SRC & IKRAN</span>
                                 </h6>
-                                <small class="text-muted" style="font-size: 0.72rem;">Hasil Upload Excel Edit Data Sarpras</small>
+                                <small class="text-muted" style="font-size: 0.75rem;">Hasil Upload Excel Edit Data Sarpras</small>
                             </div>
-                            <span class="badge bg-primary text-white rounded-pill px-2.5 py-1" id="badgeTotalPeserta">0 Peserta</span>
+                            <span class="badge bg-primary text-white rounded-pill px-3 py-1.5" id="badgeTotalPeserta">0 Peserta</span>
                         </div>
 
-                        <!-- SEARCH FILTER PESERTA -->
-                        <div class="input-group input-group-sm mb-2">
-                            <span class="input-group-text bg-light"><i class="bi bi-search text-muted"></i></span>
-                            <input type="text" id="inpSearchPeserta" class="form-control" placeholder="Cari nama, callsign, atau sertifikat..." onkeyup="filterPesertaBimtekTable()">
+                        <div class="input-group input-group-sm search-modern mb-3">
+                            <span class="input-group-text"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" id="inpSearchPeserta" class="form-control py-2" placeholder="Cari nama, callsign, sertifikat, atau pelatihan..." onkeyup="filterPesertaBimtekTable()">
                         </div>
 
-                        <!-- TABEL SCROLL PESERTA -->
-                        <div class="table-responsive table-data-scroll border rounded-3 bg-white">
-                            <table class="table table-hover table-striped table-bordered align-middle text-center mb-0">
+                        <div class="table-data-scroll">
+                            <table class="table table-modern align-middle text-center">
                                 <thead>
                                     <tr>
-                                        <th style="width: 35px;">No</th>
-                                        <th>Nama Peserta</th>
-                                        <th>Call Sign</th>
-                                        <th>No. Sertifikat</th>
-                                        <th>Nama Pelatihan</th>
-                                        <th>Tanggal</th>
+                                        <th style="width: 46px;">No.</th>
+                                        <th class="text-start" style="min-width: 160px;">Nama Peserta</th>
+                                        <th style="min-width: 115px;">Call Sign</th>
+                                        <th style="min-width: 185px;">No. Sertifikat</th>
+                                        <th style="min-width: 140px;">Nama Pelatihan</th>
+                                        <th style="min-width: 115px;">Tanggal</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tbodyPesertaBimtek">
-                                    <tr>
-                                        <td colspan="6" class="text-center text-muted py-3">Memuat data peserta...</td>
-                                    </tr>
+                                    <tr><td colspan="6" class="text-center text-muted py-4">Memuat data peserta...</td></tr>
                                 </tbody>
                             </table>
                         </div>
-                    </div>
-                </div>
-
-                <!-- BOX 3: INTERACTIVE MAP (LEAFLET MAP) -->
-                <div class="col-lg-4 col-md-12">
-                    <div class="card-kpi p-2 position-relative">
-                        <div id="motsMap"></div>
                     </div>
                 </div>
             </div>
@@ -923,13 +1065,11 @@
     <!-- SDK & LIBRARIES -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.42.0/dist/apexcharts.min.js"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-database-compat.js"></script>
 
     <!-- LOGIKA SCRIPT MONITORING MOTS -->
     <script>
-        // FIREBASE CONFIGURATION
         const firebaseConfig = {
             apiKey: "AIzaSyCrpoMXX9fpjQvpYhwsRnnEsj0JNE-jQzw",
             authDomain: "smfr-database.firebaseapp.com",
@@ -946,11 +1086,9 @@
         let selectedYear = 2026;
         let motsGaugeChart = null;
         let motsPerformanceChart = null;
-        let leafletMap = null;
         let rawPesertaBimtekList = [];
         let rawDataIsrList = [];
 
-        // GRAFIK TAMBAHAN UNTUK BENTO COMMAND CENTER
         let chartRadialMotsInstance = null;
         let chartRadarMotsInstance = null;
         let chartBarSamplingMotsInstance = null;
@@ -962,44 +1100,22 @@
             initGaugeChart();
             initPerformanceChart();
             initBentoSecondaryCharts();
-            initLeafletMap();
             loadMotsDataRealtime(selectedYear);
         });
 
-        // 1. INISIALISASI GAUGE CHART LOKET MOTS
         function initGaugeChart() {
             const optionsGauge = {
                 series: [75],
-                chart: {
-                    type: 'radialBar',
-                    height: 130,
-                    sparkline: { enabled: true }
-                },
+                chart: { type: 'radialBar', height: 130, sparkline: { enabled: true } },
                 plotOptions: {
                     radialBar: {
-                        startAngle: -135,
-                        endAngle: 225,
-                        hollow: {
-                            size: '66%',
-                            background: 'transparent'
-                        },
-                        track: {
-                            background: "#15386e",
-                            strokeWidth: '100%'
-                        },
+                        startAngle: -135, endAngle: 225,
+                        hollow: { size: '66%', background: 'transparent' },
+                        track: { background: "#15386e", strokeWidth: '100%' },
                         dataLabels: {
-                            name: {
-                                show: true,
-                                offsetY: 16,
-                                color: '#e2e8f0',
-                                fontSize: '10px',
-                                fontWeight: 500
-                            },
+                            name: { show: true, offsetY: 16, color: '#e2e8f0', fontSize: '10px', fontWeight: 500 },
                             value: {
-                                offsetY: -8,
-                                fontSize: '20px',
-                                fontWeight: '800',
-                                color: '#1d9bf0',
+                                offsetY: -8, fontSize: '20px', fontWeight: '800', color: '#1d9bf0',
                                 formatter: function(val) { return Math.round(val) + '%'; }
                             }
                         }
@@ -1009,59 +1125,32 @@
                 colors: ['#1d9bf0'],
                 labels: ['Loket MOTS']
             };
-
             motsGaugeChart = new ApexCharts(document.querySelector("#gaugeMots"), optionsGauge);
             motsGaugeChart.render();
         }
 
-        // 2. INISIALISASI LINE CHART TREN PENERBITAN ISR BULANAN (JANUARI - DESEMBER)
         function initPerformanceChart() {
             const optionsPerformance = {
-                series: [{
-                    name: 'Jumlah ISR Terbit',
-                    data: [0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0]
-                }],
+                series: [{ name: 'Jumlah ISR Terbit', data: [0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0] }],
                 chart: {
-                    type: 'area',
-                    height: 205,
-                    sparkline: { enabled: false },
-                    toolbar: { show: false },
+                    type: 'area', height: 205, sparkline: { enabled: false }, toolbar: { show: false },
                     background: 'transparent',
                     dropShadow: { enabled: true, color: '#020617', top: 8, left: 0, blur: 6, opacity: 0.35 },
                     animations: { enabled: true, easing: 'easeinout', speed: 800 }
                 },
                 colors: ['#1d9bf0'],
                 stroke: { curve: 'smooth', width: 3 },
-                fill: {
-                    type: 'gradient',
-                    gradient: {
-                        shadeIntensity: 1,
-                        opacityFrom: 0.45,
-                        opacityTo: 0.05,
-                        stops: [0, 95, 100]
-                    }
-                },
+                fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.45, opacityTo: 0.05, stops: [0, 95, 100] } },
                 markers: { size: 4, colors: ['#f97316'], strokeColors: '#fff', strokeWidth: 2 },
                 xaxis: {
                     categories: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
                     labels: { style: { fontSize: '11px', colors: '#7dd3fc' } },
-                    axisBorder: { show: false },
-                    axisTicks: { show: false }
+                    axisBorder: { show: false }, axisTicks: { show: false }
                 },
-                yaxis: {
-                    labels: { style: { fontSize: '11px', colors: '#7dd3fc' } }
-                },
+                yaxis: { labels: { style: { fontSize: '11px', colors: '#7dd3fc' } } },
                 grid: { borderColor: 'rgba(56, 189, 248, 0.14)', strokeDashArray: 0 },
-                tooltip: {
-                    theme: 'dark',
-                    y: {
-                        formatter: function (val) {
-                            return val + ' ISR Diterbitkan';
-                        }
-                    }
-                }
+                tooltip: { theme: 'dark', y: { formatter: function (val) { return val + ' ISR Diterbitkan'; } } }
             };
-
             motsPerformanceChart = new ApexCharts(document.querySelector("#chartPerformanceMots"), optionsPerformance);
             motsPerformanceChart.render();
         }
@@ -1069,26 +1158,17 @@
         function createBentoGaugeOptions(colorHex, labelText, initialVal = 100) {
             return {
                 series: [initialVal],
-                chart: {
-                    height: 130,
-                    type: 'radialBar',
-                    sparkline: { enabled: true }
-                },
+                chart: { height: 130, type: 'radialBar', sparkline: { enabled: true } },
                 colors: [colorHex],
                 plotOptions: {
                     radialBar: {
-                        startAngle: -135,
-                        endAngle: 225,
+                        startAngle: -135, endAngle: 225,
                         hollow: { size: '66%', background: 'transparent' },
                         track: { background: '#15386e', strokeWidth: '100%' },
                         dataLabels: {
                             name: { show: true, offsetY: 16, color: '#e2e8f0', fontSize: '10px', fontWeight: 500 },
                             value: {
-                                show: true,
-                                offsetY: -8,
-                                color: colorHex,
-                                fontSize: '20px',
-                                fontWeight: 800,
+                                show: true, offsetY: -8, color: colorHex, fontSize: '20px', fontWeight: 800,
                                 formatter: function(val) { return Math.round(val) + '%'; }
                             }
                         }
@@ -1100,24 +1180,16 @@
         }
 
         function initBentoSecondaryCharts() {
-            // 1. Radial Concentric (Top-Left)
             chartRadialMotsInstance = new ApexCharts(document.getElementById('chartRadialMots'), {
                 series: [100, 85, 75],
                 chart: { height: 155, type: 'radialBar', sparkline: { enabled: true } },
                 colors: ['#1d9bf0', '#2dd4bf', '#fbbf24'],
-                plotOptions: {
-                    radialBar: {
-                        hollow: { size: '30%' },
-                        track: { background: '#14366b', margin: 4 },
-                        dataLabels: { show: false }
-                    }
-                },
+                plotOptions: { radialBar: { hollow: { size: '30%' }, track: { background: '#14366b', margin: 4 }, dataLabels: { show: false } } },
                 stroke: { lineCap: 'round' },
                 labels: ['Bimtek SRC', 'ISR Terbit', 'Sesi Aktif']
             });
             chartRadialMotsInstance.render();
 
-            // 2. Radar Chart (Middle-Left)
             chartRadarMotsInstance = new ApexCharts(document.getElementById('chartRadarMots'), {
                 series: [
                     { name: 'Target', data: [30, 30, 10, 10, 30] },
@@ -1125,132 +1197,61 @@
                 ],
                 chart: { height: 185, type: 'radar', toolbar: { show: false } },
                 colors: ['#1d9bf0', '#2dd4bf'],
-                fill: { opacity: 0.45 },
-                stroke: { width: 2 },
-                markers: { size: 0 },
+                fill: { opacity: 0.45 }, stroke: { width: 2 }, markers: { size: 0 },
                 xaxis: {
                     categories: ['Bimtek SRC', 'IKRAN', 'ISR Terbit', 'Loket MOTS', 'Sertifikat'],
                     labels: { style: { colors: ['#93c5fd', '#93c5fd', '#93c5fd', '#93c5fd', '#93c5fd'], fontSize: '9px' } }
                 },
                 yaxis: { show: false },
-                plotOptions: {
-                    radar: {
-                        polygons: {
-                            strokeColors: 'rgba(147, 197, 253, 0.25)',
-                            connectorColors: 'rgba(147, 197, 253, 0.25)'
-                        }
-                    }
-                },
-                legend: { show: false },
-                tooltip: { theme: 'dark' }
+                plotOptions: { radar: { polygons: { strokeColors: 'rgba(147, 197, 253, 0.25)', connectorColors: 'rgba(147, 197, 253, 0.25)' } } },
+                legend: { show: false }, tooltip: { theme: 'dark' }
             });
             chartRadarMotsInstance.render();
 
-            // 3. Sampling Bar Chart (Bottom-Left)
             chartBarSamplingMotsInstance = new ApexCharts(document.getElementById('chartBarSamplingMots'), {
                 series: [{ name: 'ISR Terbit', data: [0, 0, 0, 0, 0, 0, 6] }],
                 chart: { height: 135, type: 'bar', toolbar: { show: false } },
                 colors: ['#1d9bf0'],
-                plotOptions: {
-                    bar: { borderRadius: 4, columnWidth: '48%' }
-                },
+                plotOptions: { bar: { borderRadius: 4, columnWidth: '48%' } },
                 dataLabels: { enabled: false },
                 xaxis: {
                     categories: ['Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu'],
                     labels: { rotate: -30, style: { colors: '#7dd3fc', fontSize: '9px' } },
-                    axisBorder: { show: false },
-                    axisTicks: { show: false }
+                    axisBorder: { show: false }, axisTicks: { show: false }
                 },
-                yaxis: {
-                    labels: { style: { colors: '#7dd3fc', fontSize: '9px' } }
-                },
-                grid: { borderColor: 'rgba(56, 189, 248, 0.12)' },
-                tooltip: { theme: 'dark' }
+                yaxis: { labels: { style: { colors: '#7dd3fc', fontSize: '9px' } } },
+                grid: { borderColor: 'rgba(56, 189, 248, 0.12)' }, tooltip: { theme: 'dark' }
             });
             chartBarSamplingMotsInstance.render();
 
-            // 4. Center Bottom Gauges (Gauge 2 & 3)
             gaugeBimtekTargetInstance = new ApexCharts(document.getElementById('gaugeBimtekTarget'), createBentoGaugeOptions('#fb7185', 'Bimtek', 100));
             gaugeBimtekTargetInstance.render();
 
             gaugeIsrVerifInstance = new ApexCharts(document.getElementById('gaugeIsrVerif'), createBentoGaugeOptions('#fbbf24', 'Terverifikasi', 100));
             gaugeIsrVerifInstance.render();
 
-            // 5. Donut Status (Middle-Right)
             chartDonutMotsStatusInstance = new ApexCharts(document.getElementById('chartDonutMotsStatus'), {
                 series: [30, 30, 6],
                 chart: { height: 175, type: 'donut' },
                 labels: ['Peserta Bimtek', 'Sertifikat Bimtek', 'ISR Loket MOTS'],
                 colors: ['#1d9bf0', '#2dd4bf', '#6366f1'],
                 stroke: { width: 0 },
-                plotOptions: {
-                    pie: { donut: { size: '62%' } }
-                },
+                plotOptions: { pie: { donut: { size: '62%' } } },
                 dataLabels: { enabled: false },
-                legend: {
-                    position: 'bottom',
-                    fontSize: '10px',
-                    labels: { colors: '#cbd5e1' },
-                    markers: { width: 8, height: 8 }
-                },
+                legend: { position: 'bottom', fontSize: '10px', labels: { colors: '#cbd5e1' }, markers: { width: 8, height: 8 } },
                 tooltip: { theme: 'dark' }
             });
             chartDonutMotsStatusInstance.render();
         }
 
-        // 3. INISIALISASI PETA INTERAKTIF LEAFLET MAP
-        function initLeafletMap() {
-            leafletMap = L.map('motsMap').setView([-2.5, 112.5], 7);
-
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap'
-            }).addTo(leafletMap);
-
-            const customIcon = L.icon({
-                iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
-                iconSize: [30, 30],
-                iconAnchor: [15, 30],
-                popupAnchor: [0, -30]
-            });
-
-            L.marker([-2.716, 111.666], { icon: customIcon }).addTo(leafletMap)
-                .bindPopup(`
-                    <div style="font-size: 0.8rem; font-family: Inter, sans-serif;">
-                        <strong class="text-teal d-block">Lokasi Bimtek Desa Kubu</strong>
-                        <small>Pelaksanaan Bimtek SRC & IKRAN</small>
-                    </div>
-                `);
-
-            L.marker([-2.21, 113.92], { icon: customIcon }).addTo(leafletMap)
-                .bindPopup(`
-                    <div style="font-size: 0.8rem; font-family: Inter, sans-serif;">
-                        <strong class="text-primary d-block">Lokasi Penerbitan Izin Palangka Raya</strong>
-                        <small>Kantor Balmon Palangka Raya</small>
-                    </div>
-                `);
-
-            L.marker([-2.743, 111.725], { icon: customIcon }).addTo(leafletMap)
-                .bindPopup(`
-                    <div style="font-size: 0.8rem; font-family: Inter, sans-serif;">
-                        <strong class="text-warning d-block">Lokasi Layanan Kumai</strong>
-                        <small>Layanan On The Spot Pelabuhan</small>
-                    </div>
-                `);
-        }
-
-        // 4. LOAD FIREBASE DATA REALTIME
         function loadMotsDataRealtime(tahun = selectedYear) {
-            const pathNode = (String(tahun) === '2026') 
-                ? 'kinerja_sarpras/mots_detail' 
+            const pathNode = (String(tahun) === '2026')
+                ? 'kinerja_sarpras/mots_detail'
                 : `kinerja_sarpras_by_year/${tahun}/mots_detail`;
 
             database.ref(pathNode).on('value', (snapshot) => {
                 const data = snapshot.val();
-                if (data) {
-                    updateUIFromFirebase(data);
-                } else {
-                    updateUIFromFirebase({});
-                }
+                updateUIFromFirebase(data || {});
             });
         }
 
@@ -1275,32 +1276,24 @@
             }
             renderIsrTable(rawDataIsrList);
 
-            // UPDATE LINE CHART ISR BULANAN REALTIME DARI FIREBASE / AGREGASI
+            // UPDATE LINE CHART ISR BULANAN
             let isrMonthlyTrend = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-
             if (data.isr_bulanan && Array.isArray(data.isr_bulanan) && data.isr_bulanan.length === 12) {
                 isrMonthlyTrend = data.isr_bulanan;
             } else if (rawDataIsrList.length > 0) {
-                // Hitung otomatis berdasarkan bulan jika array isr_bulanan belum disimpan manual
                 const bulanList = ["jan", "feb", "mar", "apr", "mei", "jun", "jul", "agu", "sep", "okt", "nov", "des"];
                 rawDataIsrList.forEach(item => {
                     const tglText = item.bulanTerbit || item.tglTerbit || '';
                     if (tglText) {
                         const tglLower = String(tglText).toLowerCase();
                         bulanList.forEach((bName, bIdx) => {
-                            if (tglLower.includes(bName)) {
-                                isrMonthlyTrend[bIdx]++;
-                            }
+                            if (tglLower.includes(bName)) isrMonthlyTrend[bIdx]++;
                         });
                     }
                 });
             }
-
             if (motsPerformanceChart) {
-                motsPerformanceChart.updateSeries([{
-                    name: 'Jumlah ISR Terbit',
-                    data: isrMonthlyTrend
-                }]);
+                motsPerformanceChart.updateSeries([{ name: 'Jumlah ISR Terbit', data: isrMonthlyTrend }]);
             }
 
             // POPULATE PESERTA BIMTEK LIST
@@ -1308,17 +1301,65 @@
                 rawPesertaBimtekList = data.peserta_bimtek;
             } else {
                 rawPesertaBimtekList = [
-                    { callsign: "JZA62HAAD", nama: "MUHAMMAD BAHRUDIN", certNo: "001/SJJD/BARU/KUM/VIII/2026", tgl: "07 Agustus 2026", status: "Siap Cetak" },
-                    { callsign: "JZA62HAAE", nama: "SAMSU AZHAR", certNo: "002/SJJD/BARU/KUM/VIII/2026", tgl: "07 Agustus 2026", status: "Siap Cetak" },
-                    { callsign: "JZA62HAAF", nama: "SAHLUL", certNo: "003/SJJD/BARU/KUM/VIII/2026", tgl: "07 Agustus 2026", status: "Siap Cetak" },
-                    { callsign: "JZA62HAAG", nama: "SYADIKIN NOOR", certNo: "004/SJJD/BARU/KUM/VIII/2026", tgl: "07 Agustus 2026", status: "Siap Cetak" },
-                    { callsign: "JZA62HAAH", nama: "SUGIANTO", certNo: "005/SJJD/BARU/KUM/VIII/2026", tgl: "07 Agustus 2026", status: "Siap Cetak" }
+                    { callsign: "JZA62HAAD", nama: "MUHAMMAD BAHRUDIN", certNo: "001/SJJD/BARU/KUM/VIII/2026", pelatihan: "Bimtek SRC & IKRAN", tgl: "07 Agustus 2026", status: "Siap Cetak" },
+                    { callsign: "JZA62HAAE", nama: "SAMSU AZHAR", certNo: "002/SJJD/BARU/KUM/VIII/2026", pelatihan: "Bimtek SRC & IKRAN", tgl: "07 Agustus 2026", status: "Siap Cetak" },
+                    { callsign: "JZA62HAAF", nama: "SAHLUL", certNo: "003/SJJD/BARU/KUM/VIII/2026", pelatihan: "Bimtek SRC & IKRAN", tgl: "07 Agustus 2026", status: "Siap Cetak" },
+                    { callsign: "JZA62HAAG", nama: "SYADIKIN NOOR", certNo: "004/SJJD/BARU/KUM/VIII/2026", pelatihan: "Bimtek SRC & IKRAN", tgl: "07 Agustus 2026", status: "Siap Cetak" },
+                    { callsign: "JZA62HAAH", nama: "SUGIANTO", certNo: "005/SJJD/BARU/KUM/VIII/2026", pelatihan: "Bimtek SRC & IKRAN", tgl: "07 Agustus 2026", status: "Siap Cetak" }
                 ];
             }
             renderPesertaBimtekTable(rawPesertaBimtekList);
 
+            // UPDATE 6 KARTU CAPAIAN MAIN HEADER
+            updateHeaderKpiCards(data);
+
             // SINKRONISASI VISUAL BENTO GRID
             syncBentoVisuals(data, isrMonthlyTrend);
+        }
+
+        function updateHeaderKpiCards(data) {
+            const srcDates = new Set();
+            const ikranDates = new Set();
+            let calcPesertaSrc = 0;
+            let calcPesertaIkran = 0;
+            let calcJumlahIkran = 0;
+
+            rawPesertaBimtekList.forEach(p => {
+                if (!p) return;
+                const nama = String(p.nama || '').trim();
+                const callsign = String(p.callsign || '').trim();
+                const tglKey = String(p.tgl || p.tanggal || '').trim();
+                const tipe = `${p.pelatihan || ''} ${p.jenis || ''} ${p.kategori || ''}`.toUpperCase();
+
+                const isSrc = tipe.includes('SRC') || tipe.includes('LRC') || (!tipe.includes('SRC') && !tipe.includes('LRC') && !tipe.includes('IKRAN'));
+                const isIkran = tipe.includes('IKRAN') || (!tipe.includes('SRC') && !tipe.includes('LRC') && !tipe.includes('IKRAN'));
+
+                if (nama && nama !== '-') {
+                    if (isSrc) calcPesertaSrc++;
+                    if (isIkran) calcPesertaIkran++;
+                }
+                if (callsign && callsign !== '-') {
+                    calcJumlahIkran++;
+                }
+                if (tglKey && tglKey !== '-') {
+                    if (isSrc) srcDates.add(tglKey);
+                    if (isIkran) ikranDates.add(tglKey);
+                }
+            });
+
+            const valBimtekSrc = data.bimtek_src !== undefined ? Number(data.bimtek_src) : srcDates.size;
+            const valBimtekIkran = data.bimtek_ikran !== undefined ? Number(data.bimtek_ikran) : ikranDates.size;
+            const valPesertaSrc = data.peserta_bimtek_src !== undefined ? Number(data.peserta_bimtek_src) : calcPesertaSrc;
+            const valPesertaIkran = data.peserta_bimtek_ikran !== undefined ? Number(data.peserta_bimtek_ikran) : calcPesertaIkran;
+            const valJumlahIkran = data.jumlah_ikran !== undefined ? Number(data.jumlah_ikran) : calcJumlahIkran;
+            const valJumlahIsr = data.isr_mots_count !== undefined ? Number(data.isr_mots_count) : rawDataIsrList.length;
+
+            document.getElementById('cardValBimtekSrc').textContent = valBimtekSrc;
+            document.getElementById('cardValBimtekIkran').textContent = valBimtekIkran;
+            document.getElementById('cardValPesertaSrc').textContent = valPesertaSrc;
+            document.getElementById('cardValPesertaIkran').textContent = valPesertaIkran;
+            document.getElementById('cardValJumlahIkran').textContent = valJumlahIkran;
+            document.getElementById('cardValJumlahIsr').textContent = valJumlahIsr;
         }
 
         function syncBentoVisuals(data, isrMonthlyTrend) {
@@ -1327,15 +1368,10 @@
             const numIsr = parseInt(String(data.isrMots || rawDataIsrList.length).replace(/\D/g, '')) || rawDataIsrList.length || 0;
             const numSesi = parseInt(String(data.sesiBimtek || '1').replace(/\D/g, '')) || 1;
 
-            // Update caption gauges
-            document.getElementById('valSertifikatBimtek').textContent = `${numPeserta} ISR`;
+            document.getElementById('valSertifikatBimtek').textContent = `${data.jumlah_ikran !== undefined ? data.jumlah_ikran : numPeserta} ISR`;
             document.getElementById('lblGaugeTotalIsr').textContent = `${rawDataIsrList.length} ISR`;
 
-            // Update Top 5 Bulan Penerbitan ISR (No.1 - No.5)
-            const monthlyPaired = isrMonthlyTrend.map((val, idx) => ({
-                bulan: namaBulanFull[idx],
-                count: val
-            }));
+            const monthlyPaired = isrMonthlyTrend.map((val, idx) => ({ bulan: namaBulanFull[idx], count: val }));
             const top5 = [...monthlyPaired].sort((a, b) => b.count - a.count).slice(0, 5);
             const containerTop5 = document.getElementById('containerTop5Isr');
             if (containerTop5) {
@@ -1348,15 +1384,10 @@
                 `).join('');
             }
 
-            // Update Sampling Bar Chart (Feb - Agu)
             if (chartBarSamplingMotsInstance) {
-                chartBarSamplingMotsInstance.updateSeries([{
-                    name: 'ISR Terbit',
-                    data: isrMonthlyTrend.slice(1, 8)
-                }]);
+                chartBarSamplingMotsInstance.updateSeries([{ name: 'ISR Terbit', data: isrMonthlyTrend.slice(1, 8) }]);
             }
 
-            // Update Radar & Donut
             if (chartRadarMotsInstance) {
                 chartRadarMotsInstance.updateSeries([
                     { name: 'Target', data: [Math.max(numPeserta, 30), Math.max(numPeserta, 30), Math.max(numIsr, 10), Math.max(numIsr, 10), Math.max(numPeserta, 30)] },
@@ -1368,23 +1399,17 @@
                 chartDonutMotsStatusInstance.updateSeries([numPeserta, numPeserta, rawDataIsrList.length]);
             }
 
-            // Update Panel "Terakhir" (Top-Right)
             const lastPeserta = rawPesertaBimtekList[rawPesertaBimtekList.length - 1];
             const lastIsr = rawDataIsrList[rawDataIsrList.length - 1];
-            if (lastPeserta) {
-                document.getElementById('lblLastMotsTanggal').textContent = lastPeserta.tgl || `Tahun ${selectedYear}`;
-            }
-            if (lastIsr) {
-                document.getElementById('lblLastMotsPerusahaan').textContent = `${lastIsr.namaKapal || '-'} (${lastIsr.namaPerusahaan || '-'})`;
-            }
+            if (lastPeserta) document.getElementById('lblLastMotsTanggal').textContent = lastPeserta.tgl || `Tahun ${selectedYear}`;
+            if (lastIsr) document.getElementById('lblLastMotsPerusahaan').textContent = `${lastIsr.namaKapal || lastIsr.stasiun || '-'} (${lastIsr.namaPerusahaan || lastIsr.pemohon || '-'})`;
 
-            // Update Horizontal Rank Bars (Bottom-Right)
             const maxVal = Math.max(numPeserta, rawDataIsrList.length, numSesi, 1);
             document.getElementById('lblRankPesertaBimtek').textContent = numPeserta;
             document.getElementById('barRankPesertaBimtek').style.width = `${Math.round((numPeserta / maxVal) * 100)}%`;
 
-            document.getElementById('lblRankSertifikat').textContent = numPeserta;
-            document.getElementById('barRankSertifikat').style.width = `${Math.round((numPeserta / maxVal) * 100)}%`;
+            document.getElementById('lblRankSertifikat').textContent = data.jumlah_ikran !== undefined ? data.jumlah_ikran : numPeserta;
+            document.getElementById('barRankSertifikat').style.width = `${Math.round(((data.jumlah_ikran !== undefined ? data.jumlah_ikran : numPeserta) / maxVal) * 100)}%`;
 
             document.getElementById('lblRankIsrTerbit').textContent = rawDataIsrList.length;
             document.getElementById('barRankIsrTerbit').style.width = `${Math.round((rawDataIsrList.length / maxVal) * 100)}%`;
@@ -1393,117 +1418,87 @@
             document.getElementById('barRankSesi').style.width = `${Math.max(25, Math.round((numSesi / maxVal) * 100))}%`;
         }
 
-        // RENDER TABEL ISR DITERBITKAN (DENGAN 5 KOLOM BARU)
         function renderIsrTable(list) {
             const tbody = document.getElementById('tbodyDataIsr');
             const badgeTotal = document.getElementById('badgeTotalIsr');
-
             if (badgeTotal) badgeTotal.textContent = `${list.length} ISR`;
 
             if (!list || list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-3">Belum ada data ISR diterbitkan. Upload via sarpras.html</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">Belum ada data ISR diterbitkan. Upload via sarpras.html</td></tr>`;
                 return;
             }
 
-            let html = '';
-            list.forEach((item, idx) => {
+            tbody.innerHTML = list.map((item, idx) => {
                 const perusahaan = item.namaPerusahaan || item.pemohon || item.perusahaan || '-';
                 const kapal = item.namaKapal || item.kapal || item.stasiun || '-';
                 const bulan = item.bulanTerbit || item.tglTerbit || '-';
                 const noIzin = item.nomorIzin || item.noIsr || item.noIzin || '-';
-
-                html += `
+                return `
                     <tr>
-                        <td class="fw-bold">${idx + 1}</td>
+                        <td class="fw-bold text-secondary">${idx + 1}</td>
                         <td class="text-start fw-semibold text-dark">${perusahaan}</td>
-                        <td><span class="badge bg-light text-teal border border-teal" style="color:#0d9488;">${kapal}</span></td>
-                        <td class="small">${bulan}</td>
-                        <td class="small text-muted fw-bold">${noIzin}</td>
+                        <td><span class="chip-kapal">${kapal}</span></td>
+                        <td class="small fw-medium">${bulan}</td>
+                        <td class="mono-code">${noIzin}</td>
                     </tr>
                 `;
-            });
-
-            tbody.innerHTML = html;
+            }).join('');
         }
 
         function filterIsrTable() {
             const query = document.getElementById('inpSearchIsr').value.toLowerCase().trim();
-            if (!query) {
-                renderIsrTable(rawDataIsrList);
-                return;
-            }
-
-            const filtered = rawDataIsrList.filter(item => {
-                const perusahaan = (item.namaPerusahaan || item.pemohon || item.perusahaan || '').toLowerCase();
-                const kapal = (item.namaKapal || item.kapal || item.stasiun || '').toLowerCase();
-                const bulan = (item.bulanTerbit || item.tglTerbit || '').toLowerCase();
-                const noIzin = (item.nomorIzin || item.noIsr || item.noIzin || '').toLowerCase();
-
-                return perusahaan.includes(query) || kapal.includes(query) || bulan.includes(query) || noIzin.includes(query);
-            });
-
+            if (!query) return renderIsrTable(rawDataIsrList);
+            const filtered = rawDataIsrList.filter(item =>
+                (item.namaPerusahaan || item.pemohon || item.perusahaan || '').toLowerCase().includes(query) ||
+                (item.namaKapal || item.kapal || item.stasiun || '').toLowerCase().includes(query) ||
+                (item.bulanTerbit || item.tglTerbit || '').toLowerCase().includes(query) ||
+                (item.nomorIzin || item.noIsr || item.noIzin || '').toLowerCase().includes(query)
+            );
             renderIsrTable(filtered);
         }
 
-        // RENDER TABEL PESERTA BIMTEK
         function renderPesertaBimtekTable(list) {
             const tbody = document.getElementById('tbodyPesertaBimtek');
             const badgeTotal = document.getElementById('badgeTotalPeserta');
-            
             if (badgeTotal) badgeTotal.textContent = `${list.length} Peserta`;
 
             if (!list || list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3">Belum ada data peserta. Upload via sarpras.html</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">Belum ada data peserta. Upload via sarpras.html</td></tr>`;
                 return;
             }
 
-            let html = '';
-            list.forEach((item, idx) => {
-                const statusBadgeClass = (item.status && item.status.toLowerCase().includes('cetak')) ? 'bg-success' : 'bg-primary';
-                html += `
-                    <tr>
-                        <td class="fw-bold">${idx + 1}</td>
-                        <td class="text-start fw-semibold text-dark">${item.nama || '-'}</td>
-                        <td><span class="badge bg-light text-primary border">${item.callsign || '-'}</span></td>
-                        <td class="small text-muted">${item.certNo || '-'}</td>
-                        <td class="small">${item.tgl || '-'}</td>
-                        <td><span class="badge ${statusBadgeClass}">${item.status || 'Aktif'}</span></td>
-                    </tr>
-                `;
-            });
-
-            tbody.innerHTML = html;
+            tbody.innerHTML = list.map((item, idx) => `
+                <tr>
+                    <td class="fw-bold text-secondary">${idx + 1}</td>
+                    <td class="text-start fw-semibold text-dark">${item.nama || '-'}</td>
+                    <td><span class="chip-callsign">${item.callsign || '-'}</span></td>
+                    <td class="mono-code">${item.certNo || '-'}</td>
+                    <td class="small">${item.pelatihan || item.jenis || 'Bimtek SRC & IKRAN'}</td>
+                    <td class="small text-nowrap">${item.tgl || '-'}</td>
+                </tr>
+            `).join('');
         }
 
         function filterPesertaBimtekTable() {
             const query = document.getElementById('inpSearchPeserta').value.toLowerCase().trim();
-            if (!query) {
-                renderPesertaBimtekTable(rawPesertaBimtekList);
-                return;
-            }
-
-            const filtered = rawPesertaBimtekList.filter(item => {
-                return (item.nama && item.nama.toLowerCase().includes(query)) ||
-                       (item.callsign && item.callsign.toLowerCase().includes(query)) ||
-                       (item.certNo && item.certNo.toLowerCase().includes(query));
-            });
-
+            if (!query) return renderPesertaBimtekTable(rawPesertaBimtekList);
+            const filtered = rawPesertaBimtekList.filter(item =>
+                (item.nama && item.nama.toLowerCase().includes(query)) ||
+                (item.callsign && item.callsign.toLowerCase().includes(query)) ||
+                (item.certNo && item.certNo.toLowerCase().includes(query)) ||
+                (item.pelatihan && item.pelatihan.toLowerCase().includes(query))
+            );
             renderPesertaBimtekTable(filtered);
         }
 
         function changeTahun(tahun, element, evt) {
             if (evt) evt.preventDefault();
             selectedYear = tahun;
-
             document.getElementById('lblTahunHeader').textContent = tahun;
             document.getElementById('lblTahunSelected').textContent = tahun;
             document.getElementById('lblTahunChartIsr').textContent = tahun;
-
-            document.querySelectorAll('.dropdown-menu .dropdown-item').forEach(item => {
-                item.classList.remove('active');
-            });
+            document.querySelectorAll('.dropdown-menu .dropdown-item').forEach(item => item.classList.remove('active'));
             if (element) element.classList.add('active');
-
             loadMotsDataRealtime(tahun);
         }
     </script>
