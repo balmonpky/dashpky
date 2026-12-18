@@ -1465,7 +1465,7 @@
             };
         }
 
-       // 2. SHEET MOTS (mulai baris 3 / index 2) + SHEET BIMTEK (mulai baris 2 / index 1)
+      // 2. SHEET MOTS (mulai baris 3 / index 2) + SHEET BIMTEK (mulai baris 2 / index 1)
         function parseSheetMots(workbook, existing) {
             const motsSheetName = findSheetName(workbook, ['MOTS']);
             const bimtekSheetName = findSheetName(workbook, ['BIMTEK']);
@@ -1534,45 +1534,40 @@
             if (bimtekSheetName) {
                 const bRows = sheetToMatrix(workbook, bimtekSheetName);
                 pesertaList = [];
-                const srcDates = new Set();
-                const ikranDates = new Set();
-                const allDates = new Set();
-                pesertaSrcCount = 0;
-                pesertaIkranCount = 0;
-                jumlahIkranCount = 0;
+                const uniqueDates = new Set(); // Tanggal sama pada Kolom E = 1 kegiatan SRC/IKRAN & 1 kegiatan IKRAN
+                let totalNamaCount = 0;        // Kolom B (NAMA)
+                let totalCallsignCount = 0;    // Kolom A (Callsign)
 
                 // Mulai baris 2 (index 1) sesuai ketentuan
                 for (let r = 1; r < bRows.length; r++) {
                     const row = bRows[r];
                     if (!row) continue;
 
-                    const callsign = cleanSingleLine(row[0]); // Kolom A: Callsign
-                    const nama = cleanSingleLine(row[1]);     // Kolom B: NAMA
-                    const certNo = cleanSingleLine(row[2]);   // Kolom C: No. Sertifikat
+                    const callsign = cleanSingleLine(row[0]);  // Kolom A: Callsign
+                    const nama = cleanSingleLine(row[1]);      // Kolom B: NAMA
+                    const certNo = cleanSingleLine(row[2]);    // Kolom C: No. Sertifikat
                     const pelatihan = cleanSingleLine(row[3]); // Kolom D: Nama Pelatihan / Jenis
-                    const rawTgl = row[4];                    // Kolom E: TANGGAL
+                    const rawTgl = row[4];                     // Kolom E: TANGGAL
                     const tglDisplay = (typeof rawTgl === 'number' && rawTgl > 20000)
                         ? formatDateDisplay(rawTgl)
                         : cleanSingleLine(rawTgl);
 
-                    if (!callsign && !nama) continue;
+                    // Lewati baris yang benar-benar kosong
+                    if (!callsign && !nama && !tglDisplay) continue;
 
-                    const tipeUpper = pelatihan.toUpperCase();
-                    const isSrc = tipeUpper.includes('SRC') || tipeUpper.includes('LRC') || (!tipeUpper.includes('SRC') && !tipeUpper.includes('LRC') && !tipeUpper.includes('IKRAN'));
-                    const isIkran = tipeUpper.includes('IKRAN') || (!tipeUpper.includes('SRC') && !tipeUpper.includes('LRC') && !tipeUpper.includes('IKRAN'));
-
-                    if (nama) {
-                        if (isSrc) pesertaSrcCount++;
-                        if (isIkran) pesertaIkranCount++;
-                    }
+                    // Hitung Jumlah IKRAN dari Kolom A (Callsign)
                     if (callsign) {
-                        jumlahIkranCount++;
+                        totalCallsignCount++;
                     }
+
+                    // Hitung Jumlah Peserta Bimtek SRC/LRC & IKRAN dari Kolom B (NAMA)
+                    if (nama) {
+                        totalNamaCount++;
+                    }
+
+                    // Tanggal pelaksanaan pada Kolom E yang sama dihitung sebagai 1 kegiatan SRC/IKRAN dan 1 kegiatan IKRAN
                     if (tglDisplay) {
-                        const dateKey = tglDisplay.toLowerCase();
-                        allDates.add(dateKey);
-                        if (isSrc) srcDates.add(dateKey);
-                        if (isIkran) ikranDates.add(dateKey);
+                        uniqueDates.add(tglDisplay.toLowerCase());
                     }
 
                     pesertaList.push({
@@ -1585,8 +1580,12 @@
                     });
                 }
 
-                bimtekSrcCount = srcDates.size;
-                bimtekIkranCount = ikranDates.size;
+                // Sesuai ketentuan:
+                bimtekSrcCount = uniqueDates.size;     // 1 per tanggal unik di Kolom E
+                bimtekIkranCount = uniqueDates.size;   // 1 per tanggal unik di Kolom E
+                pesertaSrcCount = totalNamaCount;      // Jumlah data Kolom B (NAMA)
+                pesertaIkranCount = totalNamaCount;    // Jumlah data Kolom B (NAMA)
+                jumlahIkranCount = totalCallsignCount; // Jumlah data Kolom A (Callsign)
             } else {
                 warnings.push('Sheet "BIMTEK" tidak ditemukan; data Bimtek existing di Firebase dipertahankan.');
             }
@@ -1598,7 +1597,7 @@
                 sheetName: [motsSheetName, bimtekSheetName].filter(Boolean).join(' + '),
                 title: 'Layanan MOTS & BIMTEK',
                 warnings,
-                summary: `MOTS: ${isrMotsCount} ISR | Bimtek SRC/LRC: ${bimtekSrcCount} keg (${pesertaSrcCount} peserta) | Bimtek IKRAN: ${bimtekIkranCount} keg (${pesertaIkranCount} peserta) | Sertifikat IKRAN: ${jumlahIkranCount}`,
+                summary: `MOTS: ${isrMotsCount} ISR | Bimtek SRC/LRC: ${bimtekSrcCount} keg (${pesertaSrcCount} peserta) | Bimtek IKRAN: ${bimtekIkranCount} keg (${pesertaIkranCount} peserta) | Jumlah IKRAN (Callsign): ${jumlahIkranCount}`,
                 data: {
                     ...oldMots,
                     isr_diterbitkan: listIsr,
@@ -1612,7 +1611,7 @@
                     peserta_bimtek_ikran: pesertaIkranCount,
                     jumlah_ikran: jumlahIkranCount,
                     sesiBimtek: `${totalSesi} Kali`,
-                    pesertaBimtek: `${pesertaList.length} Peserta`
+                    pesertaBimtek: `${pesertaSrcCount} Peserta`
                 }
             };
         }
