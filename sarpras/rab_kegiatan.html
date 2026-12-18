@@ -396,20 +396,14 @@
             <div class="header-banner mb-4 no-print">
                 <div>
                     <h3 class="fw-bold mb-1">RENCANA ANGGARAN BIAYA (RAB) KEGIATAN</h3>
-                    <h6 class="fw-light mb-0 text-white-50">Terintegrasi langsung dengan database Realisasi Anggaran Firebase &bull; Cetak/Download Lampiran RAB Formal (A4)</h6>
+                    <h6 class="fw-light mb-0 text-white-50">Terintegrasi otomatis dengan Firebase &bull; Cetak/Download Lampiran RAB Formal (A4)</h6>
                 </div>
-                <div class="d-flex flex-wrap gap-2">
+                <div class="d-flex flex-wrap gap-2 align-items-center">
                     <select id="selTahun" class="form-select form-select-sm fw-bold rounded-pill px-3" style="width: auto;" onchange="loadAnggaranFromFirebase()">
                         <option value="2025">TA. 2025</option>
                         <option value="2026" selected>TA. 2026</option>
                         <option value="2027">TA. 2027</option>
                     </select>
-                    <button class="btn btn-success btn-sm fw-bold rounded-pill px-3" onclick="simpanRabKeFirebase()">
-                        <i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan ke Firebase
-                    </button>
-                    <button class="btn btn-warning btn-sm fw-bold rounded-pill px-3 text-dark" onclick="downloadExcelRab()">
-                        <i class="bi bi-file-earmark-excel-fill me-1"></i> Export Excel
-                    </button>
                     <button class="btn btn-light btn-sm fw-bold rounded-pill px-3 text-primary" onclick="window.print()">
                         <i class="bi bi-printer-fill me-1"></i> Cetak / Download PDF
                     </button>
@@ -453,9 +447,12 @@
                 <!-- KOLOM KIRI: FORM INPUT INTERAKTIF -->
                 <div class="col-xl-5 no-print">
                     <div class="cc-panel">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="d-flex justify-content-between align-items-center mb-2 gap-2 flex-wrap">
                             <h6 class="fw-bold text-white mb-0"><i class="bi bi-pencil-square text-info me-2"></i>Form Input RAB Kegiatan</h6>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-25" id="badgeStatusDb">Memuat DB...</span>
+                            <div class="d-flex gap-1">
+                                <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-25" id="badgeStatusDb">Memuat DB...</span>
+                                <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25" id="badgeAutoSave">Auto-save Aktif</span>
+                            </div>
                         </div>
 
                         <!-- INFORMASI KEGIATAN -->
@@ -463,23 +460,23 @@
                         <div class="row g-2">
                             <div class="col-12">
                                 <label>Judul Kegiatan</label>
-                                <input type="text" id="inpJudul" class="form-control" value="Inspeksi Perangkat Transportable Site Pangkalan Bun" oninput="updatePreview()">
+                                <input type="text" id="inpJudul" class="form-control" value="Inspeksi Perangkat Transportable Site Pangkalan Bun" oninput="onFormChange()">
                             </div>
                             <div class="col-md-6">
                                 <label>Tanggal Pelaksanaan</label>
-                                <input type="text" id="inpTglPelaksanaan" class="form-control" value="01 - 03 September 2026" oninput="updatePreview()">
+                                <input type="text" id="inpTglPelaksanaan" class="form-control" value="01 - 03 September 2026" oninput="onFormChange()">
                             </div>
                             <div class="col-md-6">
                                 <label>Lokasi / Kabupaten</label>
-                                <input type="text" id="inpLokasi" class="form-control" value="Kabupaten Kotawaringin Barat" oninput="updatePreview()">
+                                <input type="text" id="inpLokasi" class="form-control" value="Kabupaten Kotawaringin Barat" oninput="onFormChange()">
                             </div>
                             <div class="col-md-6">
                                 <label>Tanggal Surat / RAB</label>
-                                <input type="text" id="inpTglRab" class="form-control" value="Palangka Raya, 28 Agustus 2026" oninput="updatePreview()">
+                                <input type="text" id="inpTglRab" class="form-control" value="Palangka Raya, 28 Agustus 2026" oninput="onFormChange()">
                             </div>
                             <div class="col-md-6">
                                 <label>Mobil yang Dipakai</label>
-                                <input type="text" id="inpMobil" class="form-control" value="" placeholder="Contoh: KH 1234 XX (Innova)" oninput="updatePreview()">
+                                <input type="text" id="inpMobil" class="form-control" value="" placeholder="Contoh: KH 1234 XX (Innova)" oninput="onFormChange()">
                             </div>
                         </div>
 
@@ -494,15 +491,15 @@
                             </div>
                             <div class="col-4">
                                 <label>Kode Akun</label>
-                                <input type="text" id="inpKodeAkomodasi" class="form-control" value="524111" oninput="updatePreview()">
+                                <input type="text" id="inpKodeAkomodasi" class="form-control" value="524111" oninput="onFormChange()">
                             </div>
                             <div class="col-4">
                                 <label>Pagu (Rp)</label>
-                                <input type="number" id="inpPaguAkomodasi" class="form-control" value="23760000" oninput="updatePreview()">
+                                <input type="number" id="inpPaguAkomodasi" class="form-control" value="23760000" oninput="onFormChange()">
                             </div>
                             <div class="col-4">
                                 <label>Realisasi Sblm (Rp)</label>
-                                <input type="number" id="inpRealAkomodasi" class="form-control" value="12480000" oninput="updatePreview()">
+                                <input type="number" id="inpRealAkomodasi" class="form-control" value="12480000" oninput="onFormChange()">
                             </div>
                         </div>
 
@@ -511,29 +508,29 @@
                             <div class="col-12"><small class="text-warning fw-bold">a. Lumpsum</small></div>
                             <div class="col-4">
                                 <label>Org</label>
-                                <input type="number" id="inpLumpOrg" class="form-control" value="3" oninput="updatePreview()">
+                                <input type="number" id="inpLumpOrg" class="form-control" value="3" oninput="onFormChange()">
                             </div>
                             <div class="col-4">
                                 <label>Hari</label>
-                                <input type="number" id="inpLumpHr" class="form-control" value="3" oninput="updatePreview()">
+                                <input type="number" id="inpLumpHr" class="form-control" value="3" oninput="onFormChange()">
                             </div>
                             <div class="col-4">
                                 <label>Tarif (Rp)</label>
-                                <input type="number" id="inpLumpTarif" class="form-control" value="360000" oninput="updatePreview()">
+                                <input type="number" id="inpLumpTarif" class="form-control" value="360000" oninput="onFormChange()">
                             </div>
 
                             <div class="col-12 mt-2"><small class="text-warning fw-bold">b. Penginapan</small></div>
                             <div class="col-4">
                                 <label>Kamar</label>
-                                <input type="number" id="inpInapKamar" class="form-control" value="3" oninput="updatePreview()">
+                                <input type="number" id="inpInapKamar" class="form-control" value="3" oninput="onFormChange()">
                             </div>
                             <div class="col-4">
                                 <label>Hari/Mlm</label>
-                                <input type="number" id="inpInapHr" class="form-control" value="2" oninput="updatePreview()">
+                                <input type="number" id="inpInapHr" class="form-control" value="2" oninput="onFormChange()">
                             </div>
                             <div class="col-4">
                                 <label>Tarif (Rp)</label>
-                                <input type="number" id="inpInapTarif" class="form-control" value="420000" oninput="updatePreview()">
+                                <input type="number" id="inpInapTarif" class="form-control" value="420000" oninput="onFormChange()">
                             </div>
                         </div>
 
@@ -548,31 +545,31 @@
                             </div>
                             <div class="col-4">
                                 <label>Kode Akun</label>
-                                <input type="text" id="inpKodeKendaraan" class="form-control" value="521219" oninput="updatePreview()">
+                                <input type="text" id="inpKodeKendaraan" class="form-control" value="521219" oninput="onFormChange()">
                             </div>
                             <div class="col-4">
                                 <label>Pagu (Rp)</label>
-                                <input type="number" id="inpPaguKendaraan" class="form-control" value="9000000" oninput="updatePreview()">
+                                <input type="number" id="inpPaguKendaraan" class="form-control" value="9000000" oninput="onFormChange()">
                             </div>
                             <div class="col-4">
                                 <label>Realisasi Sblm (Rp)</label>
-                                <input type="number" id="inpRealKendaraan" class="form-control" value="3371000" oninput="updatePreview()">
+                                <input type="number" id="inpRealKendaraan" class="form-control" value="3371000" oninput="onFormChange()">
                             </div>
                             <div class="col-12 mt-2">
                                 <label>Uraian Rute BBM</label>
-                                <input type="text" id="inpRuteBbm" class="form-control" value="BBM Palangka Raya - Pangkalan Bun - Palangka Raya (PP)" oninput="updatePreview()">
+                                <input type="text" id="inpRuteBbm" class="form-control" value="BBM Palangka Raya - Pangkalan Bun - Palangka Raya (PP)" oninput="onFormChange()">
                             </div>
                             <div class="col-4">
                                 <label>Mobil (PP)</label>
-                                <input type="number" id="inpBbmUnit" class="form-control" value="1" oninput="updatePreview()">
+                                <input type="number" id="inpBbmUnit" class="form-control" value="1" oninput="onFormChange()">
                             </div>
                             <div class="col-4">
                                 <label>Liter</label>
-                                <input type="number" id="inpBbmLiter" class="form-control" value="160" oninput="updatePreview()">
+                                <input type="number" id="inpBbmLiter" class="form-control" value="160" oninput="onFormChange()">
                             </div>
                             <div class="col-4">
                                 <label>Harga/Ltr (Rp)</label>
-                                <input type="number" id="inpBbmHarga" class="form-control" value="16300" oninput="updatePreview()">
+                                <input type="number" id="inpBbmHarga" class="form-control" value="16300" oninput="onFormChange()">
                             </div>
                         </div>
 
@@ -581,21 +578,21 @@
                         <div class="row g-2">
                             <div class="col-12">
                                 <label>Daftar Pelaksana (1 baris per nama)</label>
-                                <textarea id="inpPelaksana" class="form-control" rows="3" oninput="updatePreview()">Domi Wahyu
+                                <textarea id="inpPelaksana" class="form-control" rows="3" oninput="onFormChange()">Domi Wahyu
 I Gusti Made Ariyuse
 Driver</textarea>
                             </div>
                             <div class="col-md-6">
                                 <label>Kepala Balai (Menyetujui)</label>
-                                <input type="text" id="inpKepalaBalai" class="form-control" value="Agus Sumitro" oninput="updatePreview()">
+                                <input type="text" id="inpKepalaBalai" class="form-control" value="Agus Sumitro" oninput="onFormChange()">
                             </div>
                             <div class="col-md-6">
                                 <label>Ketua Tim Sarpras</label>
-                                <input type="text" id="inpKetuaTim" class="form-control" value="Domi Wahyusih Widhiarto" oninput="updatePreview()">
+                                <input type="text" id="inpKetuaTim" class="form-control" value="Domi Wahyusih Widhiarto" oninput="onFormChange()">
                             </div>
                             <div class="col-12">
                                 <label>Catatan</label>
-                                <input type="text" id="inpCatatan" class="form-control" placeholder="Tambahkan catatan jika diperlukan..." oninput="updatePreview()">
+                                <input type="text" id="inpCatatan" class="form-control" placeholder="Tambahkan catatan jika diperlukan..." oninput="onFormChange()">
                             </div>
                         </div>
                     </div>
@@ -787,7 +784,6 @@ Driver</textarea>
 
     <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-database-compat.js"></script>
 
@@ -806,9 +802,117 @@ Driver</textarea>
         const database = firebase.database();
 
         let akunList = [];
+        let autoSaveTimer = null;
 
         function fmt(num) {
             return (Number(num) || 0).toLocaleString('id-ID');
+        }
+
+        function onFormChange() {
+            updatePreview();
+            scheduleAutoSave();
+        }
+
+        function scheduleAutoSave() {
+            const badge = document.getElementById('badgeAutoSave');
+            badge.className = 'badge bg-warning bg-opacity-25 text-warning border border-warning border-opacity-25';
+            badge.textContent = 'Menyimpan...';
+
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(() => {
+                simpanRabOtomatis();
+            }, 1000);
+        }
+
+        function getPayload() {
+            return {
+                tahun: document.getElementById('selTahun').value,
+                judul: document.getElementById('inpJudul').value,
+                tglPelaksanaan: document.getElementById('inpTglPelaksanaan').value,
+                lokasi: document.getElementById('inpLokasi').value,
+                tglRab: document.getElementById('inpTglRab').value,
+                mobil: document.getElementById('inpMobil').value,
+                akomodasi: {
+                    kode: document.getElementById('inpKodeAkomodasi').value,
+                    pagu: Number(document.getElementById('inpPaguAkomodasi').value) || 0,
+                    realisasi: Number(document.getElementById('inpRealAkomodasi').value) || 0,
+                    lumpOrg: Number(document.getElementById('inpLumpOrg').value) || 0,
+                    lumpHr: Number(document.getElementById('inpLumpHr').value) || 0,
+                    lumpTarif: Number(document.getElementById('inpLumpTarif').value) || 0,
+                    inapKamar: Number(document.getElementById('inpInapKamar').value) || 0,
+                    inapHr: Number(document.getElementById('inpInapHr').value) || 0,
+                    inapTarif: Number(document.getElementById('inpInapTarif').value) || 0
+                },
+                kendaraan: {
+                    kode: document.getElementById('inpKodeKendaraan').value,
+                    pagu: Number(document.getElementById('inpPaguKendaraan').value) || 0,
+                    realisasi: Number(document.getElementById('inpRealKendaraan').value) || 0,
+                    ruteBbm: document.getElementById('inpRuteBbm').value,
+                    bbmUnit: Number(document.getElementById('inpBbmUnit').value) || 0,
+                    bbmLiter: Number(document.getElementById('inpBbmLiter').value) || 0,
+                    bbmHarga: Number(document.getElementById('inpBbmHarga').value) || 0
+                },
+                pelaksana: document.getElementById('inpPelaksana').value,
+                kepalaBalai: document.getElementById('inpKepalaBalai').value,
+                ketuaTim: document.getElementById('inpKetuaTim').value,
+                catatan: document.getElementById('inpCatatan').value,
+                updatedAt: new Date().toISOString()
+            };
+        }
+
+        function simpanRabOtomatis() {
+            const payload = getPayload();
+            const badge = document.getElementById('badgeAutoSave');
+            database.ref(`rab_kegiatan_draft/${payload.tahun}`).set(payload)
+                .then(() => {
+                    badge.className = 'badge bg-success bg-opacity-25 text-success border border-success border-opacity-25';
+                    badge.textContent = 'Tersimpan otomatis';
+                })
+                .catch(() => {
+                    badge.className = 'badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25';
+                    badge.textContent = 'Gagal simpan';
+                });
+        }
+
+        function loadDraftTerakhir(tahun) {
+            database.ref(`rab_kegiatan_draft/${tahun}`).once('value').then(snap => {
+                const d = snap.val();
+                if (!d) return;
+                isiFormDariData(d);
+            });
+        }
+
+        function isiFormDariData(d) {
+            document.getElementById('inpJudul').value = d.judul || '';
+            document.getElementById('inpTglPelaksanaan').value = d.tglPelaksanaan || '';
+            document.getElementById('inpLokasi').value = d.lokasi || '';
+            document.getElementById('inpTglRab').value = d.tglRab || '';
+            document.getElementById('inpMobil').value = d.mobil || '';
+            if (d.akomodasi) {
+                document.getElementById('inpKodeAkomodasi').value = d.akomodasi.kode || '';
+                document.getElementById('inpPaguAkomodasi').value = d.akomodasi.pagu || 0;
+                document.getElementById('inpRealAkomodasi').value = d.akomodasi.realisasi || 0;
+                document.getElementById('inpLumpOrg').value = d.akomodasi.lumpOrg || 0;
+                document.getElementById('inpLumpHr').value = d.akomodasi.lumpHr || 0;
+                document.getElementById('inpLumpTarif').value = d.akomodasi.lumpTarif || 0;
+                document.getElementById('inpInapKamar').value = d.akomodasi.inapKamar || 0;
+                document.getElementById('inpInapHr').value = d.akomodasi.inapHr || 0;
+                document.getElementById('inpInapTarif').value = d.akomodasi.inapTarif || 0;
+            }
+            if (d.kendaraan) {
+                document.getElementById('inpKodeKendaraan').value = d.kendaraan.kode || '';
+                document.getElementById('inpPaguKendaraan').value = d.kendaraan.pagu || 0;
+                document.getElementById('inpRealKendaraan').value = d.kendaraan.realisasi || 0;
+                document.getElementById('inpRuteBbm').value = d.kendaraan.ruteBbm || '';
+                document.getElementById('inpBbmUnit').value = d.kendaraan.bbmUnit || 0;
+                document.getElementById('inpBbmLiter').value = d.kendaraan.bbmLiter || 0;
+                document.getElementById('inpBbmHarga').value = d.kendaraan.bbmHarga || 0;
+            }
+            document.getElementById('inpPelaksana').value = d.pelaksana || '';
+            document.getElementById('inpKepalaBalai').value = d.kepalaBalai || '';
+            document.getElementById('inpKetuaTim').value = d.ketuaTim || '';
+            document.getElementById('inpCatatan').value = d.catatan || '';
+            updatePreview();
         }
 
         function loadAnggaranFromFirebase() {
@@ -838,6 +942,7 @@ Driver</textarea>
                 akunList = Object.values(mapAkun);
                 populateDropdownAkun();
                 badge.textContent = akunList.length > 0 ? `${akunList.length} Akun Terhubung` : 'Mode Manual (DB Kosong)';
+                loadDraftTerakhir(tahun);
                 loadRiwayatRab(tahun);
             }).catch(() => {
                 badge.textContent = 'Offline / Manual';
@@ -871,7 +976,7 @@ Driver</textarea>
                 document.getElementById('inpPaguKendaraan').value = found.pagu;
                 document.getElementById('inpRealKendaraan').value = found.realisasi;
             }
-            updatePreview();
+            onFormChange();
         }
 
         function updatePreview() {
@@ -964,52 +1069,11 @@ Driver</textarea>
             document.getElementById('prCatatan').textContent = document.getElementById('inpCatatan').value;
         }
 
-        function simpanRabKeFirebase() {
-            const tahun = document.getElementById('selTahun').value;
-            const payload = {
-                tahun,
-                judul: document.getElementById('inpJudul').value,
-                tglPelaksanaan: document.getElementById('inpTglPelaksanaan').value,
-                lokasi: document.getElementById('inpLokasi').value,
-                tglRab: document.getElementById('inpTglRab').value,
-                mobil: document.getElementById('inpMobil').value,
-                akomodasi: {
-                    kode: document.getElementById('inpKodeAkomodasi').value,
-                    pagu: Number(document.getElementById('inpPaguAkomodasi').value) || 0,
-                    realisasi: Number(document.getElementById('inpRealAkomodasi').value) || 0,
-                    lumpOrg: Number(document.getElementById('inpLumpOrg').value) || 0,
-                    lumpHr: Number(document.getElementById('inpLumpHr').value) || 0,
-                    lumpTarif: Number(document.getElementById('inpLumpTarif').value) || 0,
-                    inapKamar: Number(document.getElementById('inpInapKamar').value) || 0,
-                    inapHr: Number(document.getElementById('inpInapHr').value) || 0,
-                    inapTarif: Number(document.getElementById('inpInapTarif').value) || 0
-                },
-                kendaraan: {
-                    kode: document.getElementById('inpKodeKendaraan').value,
-                    pagu: Number(document.getElementById('inpPaguKendaraan').value) || 0,
-                    realisasi: Number(document.getElementById('inpRealKendaraan').value) || 0,
-                    ruteBbm: document.getElementById('inpRuteBbm').value,
-                    bbmUnit: Number(document.getElementById('inpBbmUnit').value) || 0,
-                    bbmLiter: Number(document.getElementById('inpBbmLiter').value) || 0,
-                    bbmHarga: Number(document.getElementById('inpBbmHarga').value) || 0
-                },
-                pelaksana: document.getElementById('inpPelaksana').value,
-                kepalaBalai: document.getElementById('inpKepalaBalai').value,
-                ketuaTim: document.getElementById('inpKetuaTim').value,
-                catatan: document.getElementById('inpCatatan').value,
-                createdAt: new Date().toISOString()
-            };
-            database.ref(`rab_kegiatan/${tahun}`).push(payload).then(() => {
-                alert('RAB Kegiatan berhasil disimpan ke Firebase!');
-                loadRiwayatRab(tahun);
-            });
-        }
-
         function loadRiwayatRab(tahun) {
             const box = document.getElementById('listRiwayatRab');
             database.ref(`rab_kegiatan/${tahun}`).limitToLast(5).once('value').then(snap => {
                 const val = snap.val();
-                if (!val) { box.innerHTML = 'Belum ada RAB tersimpan untuk tahun ' + tahun; return; }
+                if (!val) { box.innerHTML = 'Belum ada riwayat RAB tersimpan untuk tahun ' + tahun; return; }
                 const entries = Object.entries(val).reverse();
                 box.innerHTML = entries.map(([key, item]) => `
                     <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary border-opacity-25">
@@ -1024,58 +1088,9 @@ Driver</textarea>
             database.ref(`rab_kegiatan/${tahun}/${key}`).once('value').then(snap => {
                 const d = snap.val();
                 if (!d) return;
-                document.getElementById('inpJudul').value = d.judul || '';
-                document.getElementById('inpTglPelaksanaan').value = d.tglPelaksanaan || '';
-                document.getElementById('inpLokasi').value = d.lokasi || '';
-                document.getElementById('inpTglRab').value = d.tglRab || '';
-                document.getElementById('inpMobil').value = d.mobil || '';
-                if (d.akomodasi) {
-                    document.getElementById('inpKodeAkomodasi').value = d.akomodasi.kode || '';
-                    document.getElementById('inpPaguAkomodasi').value = d.akomodasi.pagu || 0;
-                    document.getElementById('inpRealAkomodasi').value = d.akomodasi.realisasi || 0;
-                    document.getElementById('inpLumpOrg').value = d.akomodasi.lumpOrg || 0;
-                    document.getElementById('inpLumpHr').value = d.akomodasi.lumpHr || 0;
-                    document.getElementById('inpLumpTarif').value = d.akomodasi.lumpTarif || 0;
-                    document.getElementById('inpInapKamar').value = d.akomodasi.inapKamar || 0;
-                    document.getElementById('inpInapHr').value = d.akomodasi.inapHr || 0;
-                    document.getElementById('inpInapTarif').value = d.akomodasi.inapTarif || 0;
-                }
-                if (d.kendaraan) {
-                    document.getElementById('inpKodeKendaraan').value = d.kendaraan.kode || '';
-                    document.getElementById('inpPaguKendaraan').value = d.kendaraan.pagu || 0;
-                    document.getElementById('inpRealKendaraan').value = d.kendaraan.realisasi || 0;
-                    document.getElementById('inpRuteBbm').value = d.kendaraan.ruteBbm || '';
-                    document.getElementById('inpBbmUnit').value = d.kendaraan.bbmUnit || 0;
-                    document.getElementById('inpBbmLiter').value = d.kendaraan.bbmLiter || 0;
-                    document.getElementById('inpBbmHarga').value = d.kendaraan.bbmHarga || 0;
-                }
-                document.getElementById('inpPelaksana').value = d.pelaksana || '';
-                document.getElementById('inpKepalaBalai').value = d.kepalaBalai || '';
-                document.getElementById('inpKetuaTim').value = d.ketuaTim || '';
-                document.getElementById('inpCatatan').value = d.catatan || '';
-                updatePreview();
+                isiFormDariData(d);
+                simpanRabOtomatis();
             });
-        }
-
-        function downloadExcelRab() {
-            const wsData = [
-                ['Rencana Anggaran Biaya TA. ' + document.getElementById('selTahun').value],
-                [document.getElementById('inpJudul').value],
-                [],
-                ['Biaya Akomodasi:', '', ''],
-                ['Mata Anggaran Kegiatan : ' + document.getElementById('inpKodeAkomodasi').value, 'Rp.', Number(document.getElementById('inpPaguAkomodasi').value)],
-                ['Realisasi Kegiatan Sebelumnya', 'Rp.', Number(document.getElementById('inpRealAkomodasi').value)],
-                ['Sisa Mata Anggaran', 'Rp.', Number(document.getElementById('inpPaguAkomodasi').value) - Number(document.getElementById('inpRealAkomodasi').value)],
-                [],
-                ['Biaya Kendaraan Dinas:', '', ''],
-                ['Mata Anggaran Kegiatan : ' + document.getElementById('inpKodeKendaraan').value, 'Rp.', Number(document.getElementById('inpPaguKendaraan').value)],
-                ['Realisasi Kegiatan Sebelumnya', 'Rp.', Number(document.getElementById('inpRealKendaraan').value)],
-                ['Sisa Mata Anggaran', 'Rp.', Number(document.getElementById('inpPaguKendaraan').value) - Number(document.getElementById('inpRealKendaraan').value)]
-            ];
-            const wb = XLSX.utils.book_new();
-            const ws = XLSX.utils.aoa_to_sheet(wsData);
-            XLSX.utils.book_append_sheet(wb, ws, 'RAB Kegiatan');
-            XLSX.writeFile(wb, `RAB_${document.getElementById('inpJudul').value.replace(/[^a-zA-Z0-9]/g, '_')}.xlsx`);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
