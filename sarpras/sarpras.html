@@ -883,8 +883,9 @@
             }
         ];
 
-        let activeDashboardYear = "2026";
-        let selectedTahunEditor = "2026";
+        const currentYearStr = String(new Date().getFullYear());
+        let activeDashboardYear = currentYearStr;
+        let selectedTahunEditor = currentYearStr;
         let existingFirebaseDataCache = null;
         let parsedMasterResult = null;
 
@@ -1323,9 +1324,32 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            initEnterpriseCharts();
-            loadDataKinerjaRealtime();
-        });
+    // 1. Sinkronkan label tahun di Dashboard & Judul Chart
+    const lblDash = document.getElementById('lblDashboardTahunActive');
+    const lblLine = document.getElementById('lblChartLineTahun');
+    if (lblDash) lblDash.textContent = activeDashboardYear;
+    if (lblLine) lblLine.textContent = activeDashboardYear;
+
+    // 2. Tandai 'active' pada dropdown Tahun di Dashboard sesuai tahun berjalan
+    document.querySelectorAll('#dropdownTahunDashboard + .dropdown-menu .dropdown-item').forEach(item => {
+        if (item.textContent.includes(activeDashboardYear)) {
+            item.classList.add('active');
+        } else {
+            item.classList.remove('active');
+        }
+    });
+
+    // 3. Sinkronkan dropdown Tahun & label pada Modal Import Master Excel
+    const selEditor = document.getElementById('selectTahunEditor');
+    if (selEditor) selEditor.value = selectedTahunEditor;
+
+    document.querySelectorAll('.lbl-tahun-active').forEach(el => {
+        el.textContent = selectedTahunEditor;
+    });
+
+    initEnterpriseCharts();
+    loadDataKinerjaRealtime(activeDashboardYear);
+});
 
         function changeDashboardYear(tahun, element) {
             activeDashboardYear = tahun;
