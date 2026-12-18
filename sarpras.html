@@ -1465,74 +1465,154 @@
             };
         }
 
-        // 2. SHEET MOTS
+       // 2. SHEET MOTS (mulai baris 3 / index 2) + SHEET BIMTEK (mulai baris 2 / index 1)
         function parseSheetMots(workbook, existing) {
-            const sheetName = findSheetName(workbook, ['MOTS']);
-            if (!sheetName) return { found: false, title: 'MOTS', warnings: ['Sheet "MOTS" tidak ditemukan.'] };
-            const rows = sheetToMatrix(workbook, sheetName);
-
-            let headerIdx = -1;
-            for (let r = 0; r < Math.min(rows.length, 10); r++) {
-                const line = rows[r].map(c => cleanSingleLine(c).toLowerCase()).join(' ');
-                if (line.includes('nama perusahaan') || line.includes('nomor izin')) {
-                    headerIdx = r;
-                    break;
-                }
-            }
-
-            const hRow = headerIdx >= 0 ? rows[headerIdx].map(c => cleanSingleLine(c).toLowerCase()) : [];
-            const idxPerusahaan = hRow.findIndex(h => h.includes('perusahaan') || h.includes('pemohon'));
-            const idxKapal = hRow.findIndex(h => h.includes('kapal') || h.includes('stasiun'));
-            const idxIzin = hRow.findIndex(h => h.includes('nomor izin') || h.includes('no isr') || h.includes('no.'));
-            const idxBulan = hRow.findIndex(h => h.includes('bulan') || h.includes('tgl') || h.includes('tanggal'));
-
-            const list = [];
-            const monthlyCounts = Array(12).fill(0);
-
-            for (let r = (headerIdx >= 0 ? headerIdx + 1 : 1); r < rows.length; r++) {
-                const row = rows[r];
-                if (!row) continue;
-                const perusahaan = cleanSingleLine(row[idxPerusahaan >= 0 ? idxPerusahaan : 0]);
-                const kapal = cleanSingleLine(row[idxKapal >= 0 ? idxKapal : 1]);
-                const noIsr = cleanSingleLine(row[idxIzin >= 0 ? idxIzin : 2]);
-                const rawBulan = row[idxBulan >= 0 ? idxBulan : 3];
-                const bulanTxt = (typeof rawBulan === 'number' && rawBulan > 20000) ? formatDateDisplay(rawBulan) : cleanSingleLine(rawBulan);
-
-                if (!perusahaan && !noIsr) continue;
-
-                const mIdx = monthNameToIndex(bulanTxt);
-                const dateParts = excelDateToParts(rawBulan);
-                if (mIdx >= 0) monthlyCounts[mIdx]++;
-                else if (dateParts) monthlyCounts[dateParts.m]++;
-
-                list.push({
-                    pemohon: perusahaan,
-                    stasiun: kapal || 'IKRAN',
-                    noIsr: noIsr || '-',
-                    tglTerbit: bulanTxt || '-',
-                    status: 'Terbit'
-                });
+            const motsSheetName = findSheetName(workbook, ['MOTS']);
+            const bimtekSheetName = findSheetName(workbook, ['BIMTEK']);
+            if (!motsSheetName && !bimtekSheetName) {
+                return { found: false, title: 'MOTS & BIMTEK', warnings: ['Sheet "MOTS" dan "BIMTEK" tidak ditemukan.'] };
             }
 
             const oldMots = (existing && existing.mots_detail) ? existing.mots_detail : {};
             const warnings = [];
-            if (!oldMots.peserta_bimtek || oldMots.peserta_bimtek.length === 0) {
-                warnings.push('File master tidak memuat data Peserta Bimtek; nilai Bimtek existing di Firebase tetap dipertahankan.');
+
+            // --- A. PARSE SHEET MOTS (Kolom A = Nama Perusahaan, mulai baris 3 / index 2) ---
+            let listIsr = Array.isArray(oldMots.isr_diterbitkan) ? [...oldMots.isr_diterbitkan] : [];
+            let monthlyCounts = Array.isArray(oldMots.isr_bulanan) && oldMots.isr_bulanan.length === 12
+                ? [...oldMots.isr_bulanan] : Array(12).fill(0);
+            let isrMotsCount = listIsr.length;
+
+            if (motsSheetName) {
+                const rows = sheetToMatrix(workbook, motsSheetName);
+                listIsr = [];
+                monthlyCounts = Array(12).fill(0);
+
+                // Mulai baris 3 (index 2) sesuai ketentuan
+                for (let r = 2; r < rows.length; r++) {
+                    const row = rows[r];
+                    if (!row) continue;
+                    const perusahaan = cleanSingleLine(row[0]); // Kolom A: Nama Perusahaan
+                    if (!perusahaan) continue;
+
+                    const kapal = cleanSingleLine(row[1]);
+                    const noIsr = cleanSingleLine(row[2]);
+                    const rawBulan = row[3];
+                    const bulanTxt = (typeof rawBulan === 'number' && rawBulan > 20000)
+                        ? formatDateDisplay(rawBulan)
+                        : cleanSingleLine(rawBulan);
+
+                    const mIdx = monthNameToIndex(bulanTxt);
+                    const dateParts = excelDateToParts(rawBulan);
+                    if (mIdx >= 0) monthlyCounts[mIdx]++;
+                    else if (dateParts) monthlyCounts[dateParts.m]++;
+
+                    listIsr.push({
+                        namaPerusahaan: perusahaan,
+                        pemohon: perusahaan,
+                        namaKapal: kapal || 'IKRAN',
+                        stasiun: kapal || 'IKRAN',
+                        nomorIzin: noIsr || '-',
+                        noIsr: noIsr || '-',
+                        bulanTerbit: bulanTxt || '-',
+                        tglTerbit: bulanTxt || '-',
+                        status: 'Terbit'
+                    });
+                }
+                isrMotsCount = listIsr.length;
             } else {
-                warnings.push(`Data Peserta Bimtek existing (${oldMots.peserta_bimtek.length} peserta) tetap dipertahankan.`);
+                warnings.push('Sheet "MOTS" tidak ditemukan; data ISR existing di Firebase dipertahankan.');
             }
 
+            // --- B. PARSE SHEET BIMTEK (mulai baris 2 / index 1) ---
+            let pesertaList = Array.isArray(oldMots.peserta_bimtek) ? [...oldMots.peserta_bimtek] : [];
+            let bimtekSrcCount = oldMots.bimtek_src !== undefined ? Number(oldMots.bimtek_src) : 0;
+            let bimtekIkranCount = oldMots.bimtek_ikran !== undefined ? Number(oldMots.bimtek_ikran) : 0;
+            let pesertaSrcCount = oldMots.peserta_bimtek_src !== undefined ? Number(oldMots.peserta_bimtek_src) : 0;
+            let pesertaIkranCount = oldMots.peserta_bimtek_ikran !== undefined ? Number(oldMots.peserta_bimtek_ikran) : 0;
+            let jumlahIkranCount = oldMots.jumlah_ikran !== undefined ? Number(oldMots.jumlah_ikran) : 0;
+
+            if (bimtekSheetName) {
+                const bRows = sheetToMatrix(workbook, bimtekSheetName);
+                pesertaList = [];
+                const srcDates = new Set();
+                const ikranDates = new Set();
+                const allDates = new Set();
+                pesertaSrcCount = 0;
+                pesertaIkranCount = 0;
+                jumlahIkranCount = 0;
+
+                // Mulai baris 2 (index 1) sesuai ketentuan
+                for (let r = 1; r < bRows.length; r++) {
+                    const row = bRows[r];
+                    if (!row) continue;
+
+                    const callsign = cleanSingleLine(row[0]); // Kolom A: Callsign
+                    const nama = cleanSingleLine(row[1]);     // Kolom B: NAMA
+                    const certNo = cleanSingleLine(row[2]);   // Kolom C: No. Sertifikat
+                    const pelatihan = cleanSingleLine(row[3]); // Kolom D: Nama Pelatihan / Jenis
+                    const rawTgl = row[4];                    // Kolom E: TANGGAL
+                    const tglDisplay = (typeof rawTgl === 'number' && rawTgl > 20000)
+                        ? formatDateDisplay(rawTgl)
+                        : cleanSingleLine(rawTgl);
+
+                    if (!callsign && !nama) continue;
+
+                    const tipeUpper = pelatihan.toUpperCase();
+                    const isSrc = tipeUpper.includes('SRC') || tipeUpper.includes('LRC') || (!tipeUpper.includes('SRC') && !tipeUpper.includes('LRC') && !tipeUpper.includes('IKRAN'));
+                    const isIkran = tipeUpper.includes('IKRAN') || (!tipeUpper.includes('SRC') && !tipeUpper.includes('LRC') && !tipeUpper.includes('IKRAN'));
+
+                    if (nama) {
+                        if (isSrc) pesertaSrcCount++;
+                        if (isIkran) pesertaIkranCount++;
+                    }
+                    if (callsign) {
+                        jumlahIkranCount++;
+                    }
+                    if (tglDisplay) {
+                        const dateKey = tglDisplay.toLowerCase();
+                        allDates.add(dateKey);
+                        if (isSrc) srcDates.add(dateKey);
+                        if (isIkran) ikranDates.add(dateKey);
+                    }
+
+                    pesertaList.push({
+                        callsign: callsign || '-',
+                        nama: nama || '-',
+                        certNo: certNo || '-',
+                        pelatihan: pelatihan || 'Bimtek SRC & IKRAN',
+                        tgl: tglDisplay || '-',
+                        status: 'Siap Cetak'
+                    });
+                }
+
+                bimtekSrcCount = srcDates.size;
+                bimtekIkranCount = ikranDates.size;
+            } else {
+                warnings.push('Sheet "BIMTEK" tidak ditemukan; data Bimtek existing di Firebase dipertahankan.');
+            }
+
+            const totalSesi = Math.max(bimtekSrcCount, bimtekIkranCount, 0);
+
             return {
-                found: list.length > 0,
-                sheetName,
-                title: 'Layanan MOTS & ISR',
+                found: listIsr.length > 0 || pesertaList.length > 0,
+                sheetName: [motsSheetName, bimtekSheetName].filter(Boolean).join(' + '),
+                title: 'Layanan MOTS & BIMTEK',
                 warnings,
-                summary: `${list.length} ISR diterbitkan (${monthlyCounts.filter(v => v > 0).length} bulan aktif)`,
+                summary: `MOTS: ${isrMotsCount} ISR | Bimtek SRC/LRC: ${bimtekSrcCount} keg (${pesertaSrcCount} peserta) | Bimtek IKRAN: ${bimtekIkranCount} keg (${pesertaIkranCount} peserta) | Sertifikat IKRAN: ${jumlahIkranCount}`,
                 data: {
                     ...oldMots,
-                    isr_diterbitkan: list,
+                    isr_diterbitkan: listIsr,
                     isr_bulanan: monthlyCounts,
-                    isrMots: `${list.length} ISR`
+                    isr_mots_count: isrMotsCount,
+                    isrMots: `${isrMotsCount} ISR`,
+                    peserta_bimtek: pesertaList,
+                    bimtek_src: bimtekSrcCount,
+                    bimtek_ikran: bimtekIkranCount,
+                    peserta_bimtek_src: pesertaSrcCount,
+                    peserta_bimtek_ikran: pesertaIkranCount,
+                    jumlah_ikran: jumlahIkranCount,
+                    sesiBimtek: `${totalSesi} Kali`,
+                    pesertaBimtek: `${pesertaList.length} Peserta`
                 }
             };
         }
