@@ -244,6 +244,166 @@
             .navbar-brand span { font-size: 0.95rem !important; }
             .navbar-custom { padding: 0.8rem 1rem; }
         }
+		/* ========================================================================
+   TEMA SARPRAS (DARK NAVY COMMAND CENTER) KHUSUS MENU FORM PEMINJAMAN
+   (Tidak mengubah rule/fungsi JS yang sudah ada)
+   ======================================================================== */
+#form-pane .card-custom {
+    background: linear-gradient(180deg, #0d2b59 0%, #0a2247 100%) !important;
+    border: 1px solid #1d4ed8 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 20px 45px rgba(4, 15, 36, 0.45), inset 0 0 28px rgba(56, 189, 248, 0.08) !important;
+    color: #e2e8f0 !important;
+}
+
+/* Header judul form */
+#form-pane .border-bottom {
+    border-bottom-color: rgba(56, 189, 248, 0.25) !important;
+}
+#form-pane .border-top {
+    border-top-color: rgba(56, 189, 248, 0.25) !important;
+}
+#form-pane h4.text-primary {
+    color: #38bdf8 !important;
+    letter-spacing: 0.3px;
+}
+#form-pane h5.text-dark {
+    color: #f0f9ff !important;
+    font-size: 1rem;
+    letter-spacing: 0.2px;
+}
+#form-pane .text-muted,
+#form-pane small.text-muted {
+    color: #93c5fd !important;
+}
+
+/* Label & input form */
+#form-pane .form-label {
+    color: #cbd5e1 !important;
+}
+#form-pane .form-control,
+#form-pane .form-select {
+    background-color: #071936 !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    color: #f8fafc !important;
+    border-radius: 10px;
+}
+#form-pane .form-control::placeholder {
+    color: #64748b !important;
+}
+#form-pane .form-control:focus,
+#form-pane .form-select:focus {
+    background-color: #092042 !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.22) !important;
+    color: #ffffff !important;
+}
+
+/* Input group Nomor Surat Tugas */
+#form-pane .input-group {
+    border-color: rgba(56, 189, 248, 0.35) !important;
+    border-radius: 10px;
+    overflow: hidden;
+}
+#form-pane .input-group-text.bg-white {
+    background-color: #0c2752 !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(56, 189, 248, 0.25) !important;
+}
+#form-pane .input-group-text.bg-primary-subtle {
+    background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 100%) !important;
+    color: #38bdf8 !important;
+    border-color: rgba(56, 189, 248, 0.35) !important;
+}
+#form-pane code {
+    color: #38bdf8;
+    background: rgba(7, 25, 54, 0.75);
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+/* Kartu preview peminjam & catatan kosong */
+#form-pane .peminjam-profile-card {
+    background: linear-gradient(135deg, rgba(15, 76, 129, 0.75) 0%, rgba(10, 34, 71, 0.9) 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.4) !important;
+    box-shadow: 0 8px 20px rgba(4, 15, 36, 0.3);
+}
+#form-pane .peminjam-profile-card h6.text-primary {
+    color: #38bdf8 !important;
+}
+#form-pane .peminjam-profile-card .text-dark {
+    color: #f8fafc !important;
+}
+#form-pane .user-avatar-circle {
+    background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%) !important;
+    color: #062040 !important;
+}
+#form-pane #noPegawaiSelectedNote {
+    background: rgba(7, 25, 54, 0.65) !important;
+    border: 1px dashed rgba(56, 189, 248, 0.35) !important;
+    color: #93c5fd !important;
+}
+
+/* Tabel daftar perangkat yang dipinjam */
+#form-pane .table-responsive {
+    background: #071936 !important;
+    border-color: rgba(56, 189, 248, 0.3) !important;
+    border-radius: 12px !important;
+}
+#form-pane .table {
+    color: #e2e8f0 !important;
+}
+#form-pane .table thead th {
+    background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 100%) !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.35) !important;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+#form-pane .table tbody td {
+    border-color: rgba(56, 189, 248, 0.14) !important;
+    color: #e2e8f0 !important;
+    background: transparent !important;
+}
+#form-pane .table tbody tr:hover td {
+    background: rgba(56, 189, 248, 0.08) !important;
+}
+#form-pane .table td.text-primary {
+    color: #38bdf8 !important;
+}
+#form-pane .table td.text-muted {
+    color: #93c5fd !important;
+}
+
+/* Tombol aksi */
+#form-pane .btn-primary {
+    background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%) !important;
+    border: 1px solid #38bdf8 !important;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35) !important;
+}
+#form-pane .btn-primary:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #1e40af 100%) !important;
+    transform: translateY(-1px);
+}
+#form-pane .btn-outline-success {
+    color: #2dd4bf !important;
+    border-color: #2dd4bf !important;
+}
+#form-pane .btn-outline-success:hover {
+    background-color: #2dd4bf !important;
+    color: #062825 !important;
+}
+#form-pane .btn-light {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(56, 189, 248, 0.35) !important;
+    color: #e2e8f0 !important;
+}
+#form-pane .btn-light:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+}
     </style>
 </head>
 <body>
