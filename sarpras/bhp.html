@@ -1072,7 +1072,7 @@
         const database = firebase.database();
 
         const bulanList = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-        let selectedYear = 2026;
+        let selectedYear = new Date().getFullYear();
         let activeFirebaseRef = null;
 
         let chartDistribusi = null;
@@ -1210,11 +1210,28 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            initChartDistribusi();
-            initChartProgress();
-            initBentoSecondaryCharts();
-            loadBhpDataRealtime(selectedYear);
-        });
+    // 1. Sinkronkan label tahun pada header banner, dropdown, dan judul grafik
+    const lblHeader = document.getElementById('lblTahunHeader');
+    const lblSelected = document.getElementById('lblTahunSelected');
+    const lblChart = document.getElementById('lblTahunChartProgress');
+    if (lblHeader) lblHeader.textContent = selectedYear;
+    if (lblSelected) lblSelected.textContent = selectedYear;
+    if (lblChart) lblChart.textContent = selectedYear;
+
+    // 2. Tandai 'active' pada item dropdown Tahun sesuai tahun berjalan
+    document.querySelectorAll('.dropdown-menu-tahun .dropdown-item').forEach(item => {
+        if (item.textContent.includes(String(selectedYear))) {
+            item.classList.add('active');
+        } else {
+            item.classList.remove('active');
+        }
+    });
+
+    initChartDistribusi();
+    initChartProgress();
+    initBentoSecondaryCharts();
+    loadBhpDataRealtime(selectedYear);
+});
 
         // 1. INISIALISASI GRAFIK KOLOM KATEGORI
         function initChartDistribusi() {
