@@ -840,7 +840,7 @@
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const database = firebase.database();
         const bulanList = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-        let currentSelectedYear = 2026;
+        let currentSelectedYear = new Date().getFullYear();
         let activeFirebaseRef = null;
 
         let defaultAnggaranList = [];
@@ -877,11 +877,34 @@
         let gaugeSisaPaguInstance = null;
 
         document.addEventListener('DOMContentLoaded', () => {
-            defaultAnggaranList = getDefaultAnggaranForYear(currentSelectedYear);
-            initCharts();
-            initBentoSecondaryCharts();
-            loadAnggaranRealtime(currentSelectedYear);
-        });
+    // Otomatis sinkronkan semua label tahun & dropdown ke tahun berjalan
+    syncTahunOtomatis(currentSelectedYear);
+
+    defaultAnggaranList = getDefaultAnggaranForYear(currentSelectedYear);
+    initCharts();
+    initBentoSecondaryCharts();
+    loadAnggaranRealtime(currentSelectedYear);
+});
+
+function syncTahunOtomatis(tahun) {
+    document.getElementById('lblTahunHeader').textContent = tahun;
+    document.getElementById('lblTahunSelected').textContent = tahun;
+    document.getElementById('lblTahunChartAnggaran').textContent = tahun;
+    document.getElementById('lblTahunTabel').textContent = tahun;
+    document.getElementById('badgeTahunTabel').textContent = "Tahun " + tahun;
+    document.getElementById('lblTopProgTahun').textContent = "TA " + tahun;
+
+    // Generate ulang opsi dropdown (H-1 s.d. H+4 dari tahun berjalan)
+    const dropdownMenu = document.querySelector('.dropdown-menu-tahun');
+    if (dropdownMenu) {
+        let htmlItems = '';
+        for (let y = tahun - 1; y <= tahun + 4; y++) {
+            const isActive = (y === tahun) ? 'active' : '';
+            htmlItems += `<li><a class="dropdown-item fw-semibold ${isActive}" href="#" onclick="changeTahun(${y}, this, event)">Tahun ${y}</a></li>`;
+        }
+        dropdownMenu.innerHTML = htmlItems;
+    }
+}
 
         function formatRupiah(angka) {
             return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(angka);
