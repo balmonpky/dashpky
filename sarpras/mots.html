@@ -1083,7 +1083,7 @@
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const database = firebase.database();
 
-        let selectedYear = 2026;
+        let selectedYear = new Date().getFullYear();
         let motsGaugeChart = null;
         let motsPerformanceChart = null;
         let rawPesertaBimtekList = [];
@@ -1097,11 +1097,35 @@
         let chartDonutMotsStatusInstance = null;
 
         document.addEventListener('DOMContentLoaded', function() {
-            initGaugeChart();
-            initPerformanceChart();
-            initBentoSecondaryCharts();
-            loadMotsDataRealtime(selectedYear);
-        });
+    // Otomatis sinkronkan label & dropdown ke tahun berjalan
+    syncTahunOtomatis(selectedYear);
+
+    initGaugeChart();
+    initPerformanceChart();
+    initBentoSecondaryCharts();
+    loadMotsDataRealtime(selectedYear);
+});
+
+function syncTahunOtomatis(tahun) {
+    const lblHeader = document.getElementById('lblTahunHeader');
+    const lblSelected = document.getElementById('lblTahunSelected');
+    const lblChart = document.getElementById('lblTahunChartIsr');
+
+    if (lblHeader) lblHeader.textContent = tahun;
+    if (lblSelected) lblSelected.textContent = tahun;
+    if (lblChart) lblChart.textContent = tahun;
+
+    // Generate ulang opsi dropdown (H-1 s.d. H+4 dari tahun berjalan)
+    const dropdownMenu = document.querySelector('.dropdown-menu-tahun');
+    if (dropdownMenu) {
+        let htmlItems = '';
+        for (let y = tahun - 1; y <= tahun + 4; y++) {
+            const isActive = (y === tahun) ? 'active' : '';
+            htmlItems += `<li><a class="dropdown-item fw-semibold ${isActive}" href="#" onclick="changeTahun(${y}, this, event)">Tahun ${y}</a></li>`;
+        }
+        dropdownMenu.innerHTML = htmlItems;
+    }
+}
 
         function initGaugeChart() {
             const optionsGauge = {
