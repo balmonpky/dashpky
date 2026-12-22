@@ -1314,7 +1314,8 @@
         function renderPegawaiTable() {
             const tbody = document.getElementById('pegawaiTableBody');
             tbody.innerHTML = '';
-            dataPegawai.forEach((p, idx) => {
+            // Balik urutan agar transaksi terakhir yang baru disimpan tampil di paling atas
+            [...logPeminjaman].reverse().forEach((log) => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${idx + 1}</td>
