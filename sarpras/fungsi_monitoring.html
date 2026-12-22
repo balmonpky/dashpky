@@ -834,8 +834,8 @@
     const MONTH_ENG = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
     let state = {
-      tahun: 2026,
-      bulan: 10,
+      tahun: new Date().getFullYear(),
+      bulan: new Date().getMonth() + 1,
       targetPk: 95,
       slaData: {},
       assets: [],          // Array aset KHUSUS bulan yang dipilih
@@ -1535,7 +1535,14 @@
         updateAdminButtons();
       });
 
-      subscribeYear(2026);
+      // Sinkronkan dropdown Tahun & Bulan sesuai tahun/bulan berjalan
+      const selTahun = document.getElementById('selectTahun');
+      if (selTahun) selTahun.value = String(state.tahun);
+
+      const selBulan = document.getElementById('selectBulan');
+      if (selBulan) selBulan.value = String(state.bulan);
+
+      subscribeYear(state.tahun);
     });
   </script>
 </body>
