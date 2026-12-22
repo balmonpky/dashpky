@@ -324,34 +324,34 @@
             border-collapse: collapse;
             font-size: 10pt;
             margin-top: 8px;
+            border: 1px solid #000;
         }
         .rab-detail-table th, .rab-detail-table td {
-            border: 1px solid #000;
+            border-left: 1px solid #000;
+            border-right: 1px solid #000;
             padding: 4px 6px;
             vertical-align: top;
+        }
+        .rab-detail-table .row-komp-header td {
+            border-top: 1px solid #000 !important;
+            border-bottom: 1px solid #000 !important;
+            background-color: #f8fafc;
+        }
+        .rab-detail-table .row-komp-end td {
+            border-bottom: 1px solid #000 !important;
         }
         .rab-detail-table .no-border-v {
             border-top: none !important;
             border-bottom: none !important;
         }
-        .rab-pelaksana-box {
-            margin-top: 12px;
-            padding-left: 36px;
-            font-size: 10pt;
+        .rab-detail-table .col-inner-none {
+            border-left: none !important;
+            border-right: none !important;
         }
-        .rab-ttd-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 28px;
-            font-size: 10pt;
-            text-align: center;
-        }
-        .rab-ttd-table td { width: 50%; vertical-align: top; padding: 0 10px; }
-        .rab-catatan {
-            margin-top: 20px;
-            border-top: 1px solid #000;
-            padding-top: 6px;
-            font-size: 9.5pt;
+        .rab-detail-table .col-subtotal {
+            border-left: 1px solid #000 !important;
+            border-right: 1px solid #000 !important;
+            text-align: right;
         }
 
         .footer-custom {
