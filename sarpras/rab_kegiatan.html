@@ -352,6 +352,7 @@
             border-left: 1px solid #000 !important;
             border-right: 1px solid #000 !important;
             text-align: right;
+            font-weight: 500;
         }
 
         .footer-custom {
@@ -1326,7 +1327,8 @@ Driver</textarea>
                     detailHtml += `
                         <tr>
                             <td class="no-border-v"></td>
-                            <td colspan="6" class="no-border-v" style="padding-left:10px;">${String.fromCharCode(97 + iIdx)}. ${escapeHtml(it.nama)}</td>
+                            <td colspan="5" class="no-border-v" style="padding-left:10px;">${String.fromCharCode(97 + iIdx)}. ${escapeHtml(it.nama)}</td>
+                            <td class="col-subtotal no-border-v"></td>
                             <td class="no-border-v"></td>
                         </tr>
                         <tr class="${endClass}">
