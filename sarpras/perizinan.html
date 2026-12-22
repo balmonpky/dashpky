@@ -882,7 +882,7 @@
         const database = firebase.database();
 
         const bulanList = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-        let currentSelectedYear = 2026;
+        let currentSelectedYear = new Date().getFullYear();
         let activeFirebaseRef = null;
 
         let perizinanMonths = [];
@@ -921,11 +921,33 @@
         let donutPerizinanInstance = null;
 
         document.addEventListener('DOMContentLoaded', () => {
-            perizinanMonths = getDefaultMonthsForYear(currentSelectedYear);
-            initCharts();
-            initBentoSecondaryCharts();
-            loadPerizinanDataRealtime(currentSelectedYear);
-        });
+    // Otomatis sinkronkan semua label tahun & dropdown ke tahun berjalan
+    syncTahunOtomatis(currentSelectedYear);
+
+    perizinanMonths = getDefaultMonthsForYear(currentSelectedYear);
+    initCharts();
+    initBentoSecondaryCharts();
+    loadPerizinanDataRealtime(currentSelectedYear);
+    });
+        function syncTahunOtomatis(tahun) {
+    document.getElementById('lblTahunHeader').textContent = tahun;
+    document.getElementById('lblTahunSelected').textContent = tahun;
+    document.getElementById('lblTahunChartPerizinan').textContent = tahun;
+    document.getElementById('lblTahunTabel').textContent = tahun;
+    document.getElementById('lblTahunDistribusi').textContent = tahun;
+    document.getElementById('badgeTahunTabel').textContent = "Tahun " + tahun;
+
+    // Generate ulang opsi dropdown (H-1 s.d. H+4 dari tahun berjalan)
+    const dropdownMenu = document.querySelector('.dropdown-menu-tahun');
+    if (dropdownMenu) {
+        let htmlItems = '';
+        for (let y = tahun - 1; y <= tahun + 4; y++) {
+            const isActive = (y === tahun) ? 'active' : '';
+            htmlItems += `<li><a class="dropdown-item fw-semibold ${isActive}" href="#" onclick="changeTahun(${y}, this, event)">Tahun ${y}</a></li>`;
+        }
+        dropdownMenu.innerHTML = htmlItems;
+    }
+}
 
         function loadPerizinanDataRealtime(tahun = currentSelectedYear) {
             if (activeFirebaseRef) {
