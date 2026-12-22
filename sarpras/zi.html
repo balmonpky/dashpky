@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZONA INTEGRITAS (ZI) - DASHBOARD SARPRAS BALMON PALANGKARAYA</title>
+
+    <!-- Favicon & Google Font Inter -->
+    <link rel="icon" type="image/png" href="../Logo Balmon Palangkaraya fix.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+        :root {
+            --primary-navy: #0f4c81;
+            --accent-blue: #2563eb;
+            --accent-amber: #f59e0b;
+            --accent-teal: #0d9488;
+            --accent-emerald: #10b981;
+            --bg-light: #071936;
+            --panel-bg: #0c2752;
+            --panel-border: #1d4ed8;
+            --cyan-glow: #38bdf8;
+            --sidebar-collapsed-width: 68px;
+            --sidebar-expanded-width: 280px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            background-image:
+                radial-gradient(at 100% 0%, rgba(29, 155, 240, 0.16) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(37, 99, 235, 0.18) 0px, transparent 50%),
+                linear-gradient(180deg, #071936 0%, #0a2246 100%);
+            background-attachment: fixed;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR HEADER */
+        .navbar-custom {
+            background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 50%, #3b82f6 100%);
+            padding: 0.85rem 2rem;
+            box-shadow: 0 4px 25px rgba(15, 76, 129, 0.25);
+            z-index: 1050;
+        }
+        .logo-container {
+            width: 46px;
+            height: 46px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+        .logo-container img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+        }
+
+        /* SIDEBAR AUTO-HIDE */
+        .sidebar-autohide {
+            position: fixed;
+            top: 68px;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-collapsed-width);
+            background: linear-gradient(180deg, #0f4c81 0%, #1e3a8a 60%, #091e42 100%);
+            box-shadow: 4px 0 25px rgba(15, 76, 129, 0.25);
+            z-index: 1040;
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            padding-top: 1rem;
+            padding-bottom: 1.5rem;
+        }
+        .sidebar-autohide:hover { width: var(--sidebar-expanded-width); }
+        .sidebar-header {
+            padding: 0.5rem 1.25rem 1rem 1.25rem;
+            color: #93c5fd;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 0.5rem;
+        }
+        .sidebar-autohide:hover .sidebar-header { opacity: 1; }
+        .sidebar-menu { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+        .sidebar-menu .menu-link {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1.25rem;
+            color: rgba(255, 255, 255, 0.82);
+            text-decoration: none;
+            border-left: 4px solid transparent;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .sidebar-menu .menu-link:hover {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 100%);
+            color: #ffffff;
+            border-left-color: #38bdf8;
+        }
+        .sidebar-menu .menu-link.active {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.25) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+            color: #ffffff !important;
+            border-left-color: #38bdf8 !important;
+            font-weight: 700;
+        }
+        .sidebar-menu .menu-icon { font-size: 1.4rem; min-width: 32px; display: flex; align-items: center; justify-content: center; }
+        .sidebar-menu .menu-text { margin-left: 12px; font-size: 0.88rem; font-weight: 600; opacity: 0; transition: opacity 0.25s ease; }
+        .sidebar-autohide:hover .menu-text { opacity: 1; }
+
+        /* MAIN WRAPPER */
+        .main-wrapper {
+            margin-left: var(--sidebar-collapsed-width);
+            flex-grow: 1;
+            padding: 1.75rem 2rem;
+            transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* HEADER BANNER */
+        .header-banner {
+            background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 40%, #0284c7 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 1.6rem 2.2rem;
+            box-shadow: 0 20px 40px rgba(8, 28, 66, 0.45);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* KPI CARDS */
+        .card-kpi {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.2rem 1.4rem;
+            box-shadow: 0 12px 28px rgba(4, 15, 36, 0.28);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-kpi:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 34px rgba(4, 15, 36, 0.35);
+        }
+        .card-kpi::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 5px; }
+        .kpi-blue::before { background: #2563eb; }
+        .kpi-emerald::before { background: #10b981; }
+        .kpi-amber::before { background: #f59e0b; }
+        .kpi-purple::before { background: #8b5cf6; }
+
+        /* PANEL DARK NAVY */
+        .cc-panel {
+            background: linear-gradient(180deg, #0d2b59 0%, #0a2247 100%);
+            border: 1px solid #1d4ed8;
+            border-radius: 16px;
+            padding: 1.35rem;
+            box-shadow: 0 18px 35px rgba(3, 12, 30, 0.45);
+            height: 100%;
+        }
+
+        .chart-container-box {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        .chart-container-sm {
+            position: relative;
+            height: 260px;
+            width: 100%;
+        }
+
+        /* SWITCHER TOMBOL TIPE CHART */
+        .chart-type-btn {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: rgba(7, 25, 54, 0.7);
+            color: #93c5fd;
+            transition: all 0.2s ease;
+        }
+        .chart-type-btn.active, .chart-type-btn:hover {
+            background: #0284c7;
+            color: #fff;
+            border-color: #38bdf8;
+        }
+
+        /* TABEL PROGRESS BULANAN */
+        .table-zi {
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            margin-bottom: 0;
+        }
+        .table-zi thead th {
+            background: #071936;
+            color: #93c5fd;
+            border-bottom: 2px solid #1d4ed8;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+        .table-zi tbody tr {
+            background-color: rgba(7, 25, 54, 0.45);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        .table-zi tbody tr:hover {
+            background-color: rgba(56, 189, 248, 0.14);
+        }
+
+        /* PROGRESS BAR AREA PERUBAHAN */
+        .area-progress-item {
+            margin-bottom: 0.75rem;
+        }
+        .area-progress-item .progress {
+            height: 10px;
+            background-color: rgba(7, 25, 54, 0.85);
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .footer-custom {
+            background: #071936;
+            color: #93c5fd;
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        @media (max-width: 768px) {
+            .main-wrapper { margin-left: 0; padding: 1rem; }
+            .sidebar-autohide { display: none; }
+            .footer-custom { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR HEADER -->
+    <nav class="navbar navbar-dark navbar-custom sticky-top">
+        <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold" href="sarpras.html">
+                <div class="logo-container me-3">
+                    <img src="../Logo Balmon Palangkaraya fix.png" alt="Logo Balmon" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/94/Logo_Kementerian_Komunikasi_dan_Informatika_Republik_Indonesia.png'">
+                </div>
+                <div>
+                    <span class="text-white d-block fs-6">ZONA INTEGRITAS (ZI) - LKE MANDIRI</span>
+                    <small class="text-warning fw-semibold" style="font-size: 0.75rem;">TIM KERJA SARPRAS &amp; LAYANAN</small>
+                </div>
+            </a>
+            <div class="d-flex gap-2 align-items-center">
+                <a href="https://e-ziko.komdigi.go.id" target="_blank" rel="noopener noreferrer" class="btn btn-warning btn-sm fw-bold rounded-pill px-3 shadow-sm text-dark">
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Portal e-Ziko
+                </a>
+                <a href="sarpras.html" class="btn btn-outline-light btn-sm fw-bold rounded-pill px-3 shadow-sm">
+                    <i class="bi bi-arrow-left-circle me-1"></i> Dashboard Sarpras
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SIDEBAR AUTO-HIDE TERPADU -->
+    <aside class="sidebar-autohide">
+        <div class="sidebar-header">
+            <span>LAYANAN &amp; PERIZINAN</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="menu-item">
+                <a href="sarpras.html" class="menu-link" title="Dashboard Utama Sarpras">
+                    <span class="menu-icon text-warning"><i class="bi bi-speedometer2"></i></span>
+                    <span class="menu-text">Dashboard Sarpras</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="../smfr/smfr.html" class="menu-link" title="Aplikasi SMFR">
+                    <span class="menu-icon text-info"><i class="bi bi-hdd-network-fill"></i></span>
+                    <span class="menu-text">Aplikasi SMFR</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="unar.html" class="menu-link" title="UNAR">
+                    <span class="menu-icon text-success"><i class="bi bi-person-vcard-fill"></i></span>
+                    <span class="menu-text">UNAR</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="mots.html" class="menu-link" title="MOTS">
+                    <span class="menu-icon text-warning"><i class="bi bi-truck-front-fill"></i></span>
+                    <span class="menu-text">MOTS &amp; Bimtek</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="bhp.html" class="menu-link" title="BHP">
+                    <span class="menu-icon text-danger"><i class="bi bi-receipt"></i></span>
+                    <span class="menu-text">BHP Frekuensi</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="perizinan.html" class="menu-link" title="Pelayanan &amp; Perizinan">
+                    <span class="menu-icon" style="color: #c084fc;"><i class="bi bi-award-fill"></i></span>
+                    <span class="menu-text">Pelayanan &amp; Perizinan</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="realisasi_anggaran.html" class="menu-link" title="Realisasi Anggaran">
+                    <span class="menu-icon" style="color: #34d399;"><i class="bi bi-cash-stack"></i></span>
+                    <span class="menu-text">Realisasi Anggaran</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="rab_kegiatan.html" class="menu-link" title="RAB Kegiatan">
+                    <span class="menu-icon" style="color: #f472b6;"><i class="bi bi-file-earmark-spreadsheet-fill"></i></span>
+                    <span class="menu-text">RAB Kegiatan</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="fungsi_monitoring.html" class="menu-link" title="Operasional &amp; Monitoring">
+                    <span class="menu-icon" style="color: #38bdf8;"><i class="bi bi-display"></i></span>
+                    <span class="menu-text">Fungsi Monitoring</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="ikm.html" class="menu-link" title="IKM &amp; IIPP">
+                    <span class="menu-icon" style="color: #fbbf24;"><i class="bi bi-star-fill"></i></span>
+                    <span class="menu-text">IKM &amp; IIPP</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="zi.html" class="menu-link active" title="Zona Integritas (ZI)">
+                    <span class="menu-icon" style="color: #2dd4bf;"><i class="bi bi-shield-check"></i></span>
+                    <span class="menu-text">Zona Integritas (ZI)</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+        <div class="container-fluid">
+
+            <!-- HEADER BANNER -->
+            <div class="header-banner mb-4">
+                <div>
+                    <span class="badge bg-warning text-dark fw-bold mb-2"><i class="bi bi-shield-check me-1"></i> ZONA INTEGRITAS (WBK / WBBM)</span>
+                    <h3 class="fw-bold mb-1">DASHBOARD PEMANTAUAN LKE ZI MANDIRI</h3>
+                    <h6 class="fw-light mb-0 text-white-50">Balai Monitor Spektrum Frekuensi Radio dan Infrastruktur Digital Kelas II Palangka Raya — TA. 2026</h6>
+                </div>
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <select id="filterBulan" class="form-select form-select-sm fw-bold rounded-pill px-3" style="width: auto;" onchange="updateDashboard()">
+                        <option value="all" selected>Semua Bulan (Jan - Nov)</option>
+                        <option value="Januari">Januari</option>
+                        <option value="Maret">Maret</option>
+                        <option value="April">April</option>
+                        <option value="Mei">Mei</option>
+                        <option value="Juni">Juni</option>
+                        <option value="Juli">Juli</option>
+                        <option value="Agustus">Agustus</option>
+                        <option value="September">September</option>
+                        <option value="Oktober">Oktober</option>
+                        <option value="November">November</option>
+                    </select>
+                    <button class="btn btn-light btn-sm fw-bold rounded-pill px-3 text-primary" onclick="window.print()">
+                        <i class="bi bi-printer-fill me-1"></i> Cetak Laporan
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 KPI RINGKASAN -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-3">
+                    <div class="card-kpi kpi-blue">
+                        <span class="small fw-bold text-secondary text-uppercase">Nilai LKE ZI Terakhir</span>
+                        <h3 class="fw-bold text-primary mb-0 mt-1" id="kpiNilaiTerakhir">93,34</h3>
+                        <small class="text-success fw-semibold"><i class="bi bi-arrow-up-right"></i> +14,42 dari Oktober</small>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card-kpi kpi-emerald">
+                        <span class="small fw-bold text-secondary text-uppercase">Target Tahunan</span>
+                        <h3 class="fw-bold text-success mb-0 mt-1">≥ 75,00</h3>
+                        <small class="text-success fw-bold"><i class="bi bi-check-circle-fill me-1"></i>Tercapai (+18,34 di atas target)</small>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card-kpi kpi-amber">
+                        <span class="small fw-bold text-secondary text-uppercase">Capaian Komponen Pengungkit</span>
+                        <h3 class="fw-bold text-warning mb-0 mt-1" id="kpiPengungkit">100%</h3>
+                        <small class="text-muted">Seluruh 6 Area Selesai (Nov)</small>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card-kpi kpi-purple">
+                        <span class="small fw-bold text-secondary text-uppercase">Capaian Komponen Reform</span>
+                        <h3 class="fw-bold mb-0 mt-1" style="color:#7c3aed;" id="kpiReform">78,3%</h3>
+                        <small class="text-muted">4 Area 100%, 1 Area 70%, 1 Area 0%</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BARIS 1: GRAFIK TREN UTAMA + DOUGHNUT CAPAIAN -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-8">
+                    <div class="cc-panel">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <div>
+                                <h6 class="fw-bold text-white mb-0"><i class="bi bi-graph-up-arrow text-info me-2"></i>Tren Nilai LKE ZI Mandiri vs Target (≥ 75)</h6>
+                                <small class="text-white-50">Perkembangan bulanan Januari – November 2026</small>
+                            </div>
+                            <div class="d-flex gap-1">
+                                <button class="chart-type-btn active" onclick="switchTrendChart('line', this)"><i class="bi bi-graph-up me-1"></i>Line</button>
+                                <button class="chart-type-btn" onclick="switchTrendChart('bar', this)"><i class="bi bi-bar-chart-fill me-1"></i>Bar</button>
+                            </div>
+                        </div>
+                        <div class="chart-container-box">
+                            <canvas id="chartTrenZI"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="cc-panel">
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-white mb-0"><i class="bi bi-pie-chart-fill text-warning me-2"></i>Posisi Nilai vs Target</h6>
+                            <small class="text-white-50" id="lblDoughnutBulan">Status Bulan: November 2026</small>
+                        </div>
+                        <div class="chart-container-box d-flex align-items-center justify-content-center">
+                            <canvas id="chartGaugeZI"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BARIS 2: PERBANDINGAN 6 AREA (PENGUNGKIT VS REFORM) + DETAIL PROGRESS -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-7">
+                    <div class="cc-panel">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <div>
+                                <h6 class="fw-bold text-white mb-0"><i class="bi bi-bar-chart-steps text-success me-2"></i>Capaian 6 Area Perubahan: Pengungkit vs Reform</h6>
+                                <small class="text-white-50" id="lblAreaBulan">Data Bulan: November 2026</small>
+                            </div>
+                            <div class="d-flex gap-1">
+                                <button class="chart-type-btn active" onclick="switchAreaChart('bar', this)">Bar</button>
+                                <button class="chart-type-btn" onclick="switchAreaChart('radar', this)">Radar</button>
+                            </div>
+                        </div>
+                        <div class="chart-container-sm">
+                            <canvas id="chartAreaZI"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-5">
+                    <div class="cc-panel">
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-white mb-0"><i class="bi bi-check2-square text-info me-2"></i>Rincian Capaian Reform &amp; Hasil</h6>
+                            <small class="text-white-50" id="lblDetailBulan">Bulan November 2026</small>
+                        </div>
+                        <div id="containerProgressReform"></div>
+                        <div class="mt-3 pt-2 border-top border-primary border-opacity-25">
+                            <div class="d-flex justify-content-between align-items-center small mb-1">
+                                <span class="text-white-50"><i class="bi bi-award text-warning me-1"></i>Hasil: Birokrasi Bersih &amp; Akuntabel</span>
+                                <span class="badge bg-success" id="badgeHasilBirokrasi">100%</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center small">
+                                <span class="text-white-50"><i class="bi bi-star text-warning me-1"></i>Hasil: Pelayanan Publik Prima</span>
+                                <span class="badge bg-success" id="badgeHasilPelayanan">100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BARIS 3: TABEL RIWAYAT & BUKTI DUKUNG -->
+            <div class="cc-panel mb-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div>
+                        <h6 class="fw-bold text-white mb-0"><i class="bi bi-table text-info me-2"></i>Riwayat Laporan Bulanan LKE ZI Mandiri TA. 2026</h6>
+                        <small class="text-white-50">Dilengkapi nomor surat laporan dan status terhadap target tahunan (≥ 75)</small>
+                    </div>
+                    <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-25">Sumber: LKE ZI.xlsx</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover align-middle table-zi">
+                        <thead>
+                            <tr>
+                                <th class="text-center" style="width:45px;">No</th>
+                                <th>Bulan</th>
+                                <th class="text-end">Nilai LKE ZI</th>
+                                <th class="text-center">Status Target (≥ 75)</th>
+                                <th>Nomor &amp; Tanggal Laporan</th>
+                                <th>Ringkasan Pengisian</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyZi"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-custom text-center py-3 small">
+        <div class="container fw-medium">
+            &copy; <script>document.write(new Date().getFullYear())</script> Tim Kerja Sarpras &amp; Layanan - Balai Monitor Spektrum Frekuensi Radio dan Infrastruktur Digital Kelas II Palangka Raya.
+        </div>
+    </footer>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // DATA ASLI DARI LKE ZI.xlsx (TAHUN 2026)
+        const dataZI = [
+            {
+                no: 1, bulan: 'Januari', nilai: 4,
+                laporan: '-',
+                ringkasan: 'Pengungkit: Manajemen Perubahan (1,50%)',
+                pengungkit: [1.5, 0, 0, 0, 0, 0],
+                reform: [0, 0, 0, 0, 0, 0],
+                hasil: { birokrasi: 0, pelayanan: 0 }
+            },
+            {
+                no: 2, bulan: 'Februari', nilai: null,
+                laporan: '-',
+                ringkasan: 'Belum ada pembaruan nilai',
+                pengungkit: [0, 0, 0, 0, 0, 0],
+                reform: [0, 0, 0, 0, 0, 0],
+                hasil: { birokrasi: 0, pelayanan: 0 }
+            },
+            {
+                no: 3, bulan: 'Maret', nilai: 4,
+                laporan: '80/Balmon.62/SP.03.01/04/2026 (04 April 2026)',
+                ringkasan: 'Pengungkit: Rencana Pembangunan Zona Integritas (1,50%)',
+                pengungkit: [1.5, 0, 0, 0, 0, 0],
+                reform: [0, 0, 0, 0, 0, 0],
+                hasil: { birokrasi: 0, pelayanan: 0 }
+            },
+            {
+                no: 4, bulan: 'April', nilai: 7.75,
+                laporan: '115/Balmon.62/SP.03.01/05/2026 (04 Mei 2026)',
+                ringkasan: 'Pengungkit: Manajemen Perubahan (10,62%), Penataan SDM (10,62%)',
+                pengungkit: [10.62, 0, 10.62, 0, 0, 0],
+                reform: [0, 0, 0, 0, 0, 0],
+                hasil: { birokrasi: 0, pelayanan: 0 }
+            },
+            {
+                no: 5, bulan: 'Mei', nilai: 10.75,
+                laporan: '151/Balmon.62/SP.03.01/06/2026 (03 Juni 2026)',
+                ringkasan: 'Pengungkit: MP 100%, Tatalaksana 55,6%, SDM 3%, Pengawasan 5%, Yanlik 1%',
+                pengungkit: [100, 55.6, 3, 0, 5, 1],
+                reform: [0, 0, 0, 0, 0, 1],
+                hasil: { birokrasi: 0, pelayanan: 0 }
+            },
+            {
+                no: 6, bulan: 'Juni', nilai: 10.75,
+                laporan: '177/Balmon.62/SP.03.01/07/2026 (03 Juli 2026)',
+                ringkasan: 'Pengungkit: MP 100%, Tatalaksana 100%, SDM 100%, Akuntabilitas 10%, Pengawasan 15%, Yanlik 65%',
+                pengungkit: [100, 100, 100, 10, 15, 65],
+                reform: [0, 0, 0, 0, 0, 1],
+                hasil: { birokrasi: 0, pelayanan: 0 }
+            },
+            {
+                no: 7, bulan: 'Juli', nilai: 72.39,
+                laporan: '211/Balmon.62/SP.03.01/08/2026 (04 Agustus 2026)',
+                ringkasan: 'Pengungkit 3 area 100%, Akuntabilitas 60%, Pengawasan 50%, Yanlik 70%; Hasil 100%',
+                pengungkit: [100, 100, 100, 60, 50, 70],
+                reform: [0, 0, 0, 10, 10, 100],
+                hasil: { birokrasi: 100, pelayanan: 100 }
+            },
+            {
+                no: 8, bulan: 'Agustus', nilai: 74.22,
+                laporan: '240/Balmon.62/SP.03.01/08/2026 (30 Agustus 2026)',
+                ringkasan: 'Reform Pengawasan & Yanlik naik ke 100%; Hasil 100%',
+                pengungkit: [100, 100, 100, 60, 50, 70],
+                reform: [0, 0, 0, 10, 100, 100],
+                hasil: { birokrasi: 100, pelayanan: 100 }
+            },
+            {
+                no: 9, bulan: 'September', nilai: 77.35,
+                laporan: '278/Balmon.62/SP.03.01/10/2026 (02 Oktober 2026)',
+                ringkasan: 'Seluruh 6 Area Pengungkit 100% — Melampaui target ≥ 75',
+                pengungkit: [100, 100, 100, 100, 100, 100],
+                reform: [0, 0, 0, 10, 100, 100],
+                hasil: { birokrasi: 100, pelayanan: 100 }
+            },
+            {
+                no: 10, bulan: 'Oktober', nilai: 78.92,
+                laporan: '334/Balmon.62/SP.03.01/11/2026 (03 November 2026)',
+                ringkasan: 'Pengungkit 100% semua area; Reform Pengawasan & Yanlik 100%; Hasil 100%',
+                pengungkit: [100, 100, 100, 100, 100, 100],
+                reform: [0, 0, 0, 10, 100, 100],
+                hasil: { birokrasi: 100, pelayanan: 100 }
+            },
+            {
+                no: 11, bulan: 'November', nilai: 93.34,
+                laporan: '384/Balmon.62/SP.03.01/12/2026 (03 Desember 2026)',
+                ringkasan: 'Pengungkit 100% semua area; Reform SDM, Akuntabilitas, Pengawasan & Yanlik 100%, Tatalaksana 70%',
+                pengungkit: [100, 100, 100, 100, 100, 100],
+                reform: [0, 70, 100, 100, 100, 100],
+                hasil: { birokrasi: 100, pelayanan: 100 }
+            },
+            {
+                no: 12, bulan: 'Desember', nilai: null,
+                laporan: '-',
+                ringkasan: 'Belum diinput',
+                pengungkit: [0, 0, 0, 0, 0, 0],
+                reform: [0, 0, 0, 0, 0, 0],
+                hasil: { birokrasi: 0, pelayanan: 0 }
+            }
+        ];
+
+        const areaLabels = [
+            'Manajemen Perubahan',
+            'Penataan Tatalaksana',
+            'Penataan SDM',
+            'Penguatan Akuntabilitas',
+            'Penguatan Pengawasan',
+            'Kualitas Yanlik'
+        ];
+
+        let chartTrend = null;
+        let chartGauge = null;
+        let chartArea = null;
+        let trendType = 'line';
+        let areaType = 'bar';
+
+        function fmtId(val) {
+            if (val === null || val === undefined) return '-';
+            return Number(val).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function renderTrendChart() {
+            const ctx = document.getElementById('chartTrenZI').getContext('2d');
+            const validRows = dataZI.filter(d => d.bulan !== 'Desember');
+            const labels = validRows.map(d => d.bulan.substring(0, 3));
+            const values = validRows.map(d => d.nilai);
+            const targetLine = validRows.map(() => 75);
+
+            if (chartTrend) chartTrend.destroy();
+
+            chartTrend = new Chart(ctx, {
+                type: trendType,
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Nilai LKE ZI Mandiri',
+                            data: values,
+                            borderColor: '#38bdf8',
+                            backgroundColor: trendType === 'bar'
+                                ? values.map(v => v >= 75 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(56, 189, 248, 0.85)')
+                                : 'rgba(56, 189, 248, 0.18)',
+                            borderWidth: 3,
+                            fill: trendType === 'line',
+                            tension: 0.35,
+                            spanGaps: true,
+                            pointRadius: 5,
+                            pointBackgroundColor: values.map(v => v >= 75 ? '#10b981' : '#38bdf8'),
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Target Tahunan (75)',
+                            data: targetLine,
+                            type: 'line',
+                            borderColor: '#f59e0b',
+                            borderWidth: 2,
+                            borderDash: [6, 6],
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#e2e8f0', font: { size: 12, weight: '600' } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `${ctx.dataset.label}: ${ctx.raw !== null ? fmtId(ctx.raw) : '-'}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#93c5fd' },
+                            grid: { color: 'rgba(255,255,255,0.06)' }
+                        },
+                        y: {
+                            min: 0,
+                            max: 100,
+                            ticks: { color: '#93c5fd' },
+                            grid: { color: 'rgba(255,255,255,0.08)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderGaugeChart(row) {
+            const ctx = document.getElementById('chartGaugeZI').getContext('2d');
+            const val = row.nilai !== null ? row.nilai : 0;
+            const sisa = Math.max(0, 100 - val);
+
+            if (chartGauge) chartGauge.destroy();
+
+            chartGauge = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Nilai Tercapai', 'Sisa menuju 100'],
+                    datasets: [{
+                        data: [val, sisa],
+                        backgroundColor: [val >= 75 ? '#10b981' : '#38bdf8', 'rgba(255,255,255,0.08)'],
+                        borderColor: ['#0c2752', '#0c2752'],
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#e2e8f0', font: { size: 12 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: c => `${c.label}: ${fmtId(c.raw)}`
+                            }
+                        }
+                    }
+                },
+                plugins: [{
+                    id: 'centerText',
+                    afterDraw(chart) {
+                        const { ctx, chartArea: { left, right, top, bottom } } = chart;
+                        const cx = (left + right) / 2;
+                        const cy = (top + bottom) / 2;
+                        ctx.save();
+                        ctx.textAlign = 'center';
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 28px Inter, sans-serif';
+                        ctx.fillText(fmtId(val), cx, cy - 2);
+                        ctx.fillStyle = val >= 75 ? '#34d399' : '#93c5fd';
+                        ctx.font = 'bold 12px Inter, sans-serif';
+                        ctx.fillText(val >= 75 ? 'DI ATAS TARGET' : 'MENUJU TARGET 75', cx, cy + 20);
+                        ctx.restore();
+                    }
+                }]
+            });
+        }
+
+        function renderAreaChart(row) {
+            const ctx = document.getElementById('chartAreaZI').getContext('2d');
+            if (chartArea) chartArea.destroy();
+
+            chartArea = new Chart(ctx, {
+                type: areaType,
+                data: {
+                    labels: areaLabels,
+                    datasets: [
+                        {
+                            label: 'Pengungkit (%)',
+                            data: row.pengungkit,
+                            backgroundColor: 'rgba(56, 189, 248, 0.78)',
+                            borderColor: '#38bdf8',
+                            borderWidth: 2,
+                            borderRadius: 5
+                        },
+                        {
+                            label: 'Reform (%)',
+                            data: row.reform,
+                            backgroundColor: 'rgba(139, 92, 246, 0.78)',
+                            borderColor: '#a78bfa',
+                            borderWidth: 2,
+                            borderRadius: 5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#e2e8f0', font: { size: 12 } } }
+                    },
+                    scales: areaType === 'radar' ? {
+                        r: {
+                            min: 0, max: 100,
+                            ticks: { color: '#93c5fd', backdropColor: 'transparent' },
+                            grid: { color: 'rgba(255,255,255,0.12)' },
+                            angleLines: { color: 'rgba(255,255,255,0.12)' },
+                            pointLabels: { color: '#e2e8f0', font: { size: 10 } }
+                        }
+                    } : {
+                        x: { ticks: { color: '#93c5fd', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.06)' } },
+                        y: { min: 0, max: 100, ticks: { color: '#93c5fd' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+                    }
+                }
+            });
+        }
+
+        function renderProgressReform(row) {
+            const container = document.getElementById('containerProgressReform');
+            container.innerHTML = areaLabels.map((lbl, idx) => {
+                const val = row.reform[idx] || 0;
+                const barClass = val === 100 ? 'bg-success' : (val >= 50 ? 'bg-warning' : 'bg-secondary');
+                return `
+                    <div class="area-progress-item">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-light">${lbl}</span>
+                            <span class="fw-bold ${val === 100 ? 'text-success' : (val > 0 ? 'text-warning' : 'text-white-50')}">${val}%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar ${barClass}" style="width: ${val}%"></div>
+                        </div>
+                    </div>`;
+            }).join('');
+
+            const bBiro = document.getElementById('badgeHasilBirokrasi');
+            const bPel = document.getElementById('badgeHasilPelayanan');
+            bBiro.textContent = row.hasil.birokrasi + '%';
+            bBiro.className = row.hasil.birokrasi === 100 ? 'badge bg-success' : 'badge bg-secondary';
+            bPel.textContent = row.hasil.pelayanan + '%';
+            bPel.className = row.hasil.pelayanan === 100 ? 'badge bg-success' : 'badge bg-secondary';
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tbodyZi');
+            tbody.innerHTML = dataZI.map(d => {
+                const statusBadge = d.nilai === null
+                    ? '<span class="badge bg-secondary bg-opacity-50">-</span>'
+                    : (d.nilai >= 75
+                        ? '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Tercapai</span>'
+                        : '<span class="badge bg-warning text-dark">Belum</span>');
+                return `
+                    <tr>
+                        <td class="text-center">${d.no}</td>
+                        <td class="fw-semibold text-info">${d.bulan}</td>
+                        <td class="text-end fw-bold">${d.nilai !== null ? fmtId(d.nilai) : '-'}</td>
+                        <td class="text-center">${statusBadge}</td>
+                        <td class="small text-white-50">${d.laporan}</td>
+                        <td class="small">${d.ringkasan}</td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function switchTrendChart(type, btn) {
+            trendType = type;
+            btn.parentElement.querySelectorAll('.chart-type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTrendChart();
+        }
+
+        function switchAreaChart(type, btn) {
+            areaType = type;
+            btn.parentElement.querySelectorAll('.chart-type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const selectedBulan = document.getElementById('filterBulan').value;
+            const row = selectedBulan === 'all' ? dataZI[10] : dataZI.find(d => d.bulan === selectedBulan);
+            renderAreaChart(row);
+        }
+
+        function updateDashboard() {
+            const selectedBulan = document.getElementById('filterBulan').value;
+            const row = selectedBulan === 'all' ? dataZI[10] : (dataZI.find(d => d.bulan === selectedBulan) || dataZI[10]);
+
+            const avgPeng = row.pengungkit.reduce((a, b) => a + b, 0) / 6;
+            const avgRef = row.reform.reduce((a, b) => a + b, 0) / 6;
+
+            document.getElementById('kpiNilaiTerakhir').textContent = fmtId(row.nilai || 0);
+            document.getElementById('kpiPengungkit').textContent = avgPeng.toFixed(1).replace('.', ',') + '%';
+            document.getElementById('kpiReform').textContent = avgRef.toFixed(1).replace('.', ',') + '%';
+
+            document.getElementById('lblDoughnutBulan').textContent = `Status Bulan: ${row.bulan} 2026`;
+            document.getElementById('lblAreaBulan').textContent = `Data Bulan: ${row.bulan} 2026`;
+            document.getElementById('lblDetailBulan').textContent = `Bulan ${row.bulan} 2026`;
+
+            renderGaugeChart(row);
+            renderAreaChart(row);
+            renderProgressReform(row);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTrendChart();
+            renderTable();
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
