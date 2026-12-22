@@ -346,18 +346,20 @@
     <!-- NAVBAR HEADER -->
     <nav class="navbar navbar-dark navbar-custom sticky-top">
         <div class="container-fluid px-3 d-flex justify-content-between align-items-center">
-            <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
-                <button class="btn btn-outline-light btn-sm d-md-none me-2" type="button" onclick="toggleMobileSidebar()" aria-label="Buka Menu">
-                    <i class="bi bi-list fs-5"></i>
-                </button>
-                <div class="logo-container me-3">
-                    <img src="../Logo Balmon Palangkaraya fix.png" alt="Logo Balmon" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/94/Logo_Kementerian_Komunikasi_dan_Informatika_Republik_Indonesia.png'">
-                </div>
-                <div class="d-none d-sm-block">
-                    <span class="text-white d-block fs-6 tracking-wide">ENTERPRISE KPI DASHBOARD SARPRAS &amp; LAYANAN</span>
-                    <small class="text-warning fw-semibold" style="font-size: 0.75rem;">BALMON SFR KELAS II PALANGKARAYA</small>
-                </div>
-            </a>
+    <div class="d-flex align-items-center">
+        <button class="btn btn-outline-light btn-sm d-md-none me-2" type="button" onclick="toggleMobileSidebar()" aria-label="Buka Menu">
+            <i class="bi bi-list fs-5"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center fw-bold m-0" href="#">
+            <div class="logo-container me-3">
+                <img src="../Logo Balmon Palangkaraya fix.png" alt="Logo Balmon" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/94/Logo_Kementerian_Komunikasi_dan_Informatika_Republik_Indonesia.png'">
+            </div>
+            <div class="d-none d-sm-block">
+                <span class="text-white d-block fs-6 tracking-wide">ENTERPRISE KPI DASHBOARD SARPRAS &amp; LAYANAN</span>
+                <small class="text-warning fw-semibold" style="font-size: 0.75rem;">BALMON SFR KELAS II PALANGKARAYA</small>
+            </div>
+        </a>
+    </div>
             
             <div class="d-flex align-items-center gap-2">
                 <a href="../index.html" class="btn btn-outline-light btn-sm fw-bold rounded-pill px-3 shadow-sm">
@@ -429,6 +431,7 @@
             </li>
         </ul>
     </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar()"></div>
 
     <!-- KONTEN UTAMA DASBOR SARPRAS -->
     <main class="main-wrapper">
@@ -3271,6 +3274,14 @@
                 }
             }
         });
+        function toggleMobileSidebar() {
+            const sidebar = document.querySelector('.sidebar-autohide');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (sidebar && backdrop) {
+                sidebar.classList.toggle('mobile-open');
+                backdrop.classList.toggle('show');
+            }
+        }
     </script>
 </body>
 </html>
