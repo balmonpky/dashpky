@@ -992,7 +992,7 @@
             desember: 11, des: 11, dec: 11
         };
 
-        let currentSelectedYear = 2026;
+        let currentSelectedYear = new Date().getFullYear();
         let currentMainChartType = 'spline';
         let activeFirebaseRefs = [];
 
@@ -1188,6 +1188,25 @@
         let gaugeGenderInstance = null;
 
         document.addEventListener('DOMContentLoaded', () => {
+            // 1. Sinkronkan semua label tahun di Header, Dropdown, dan Tabel
+            const lblHeader = document.getElementById('lblTahunHeader');
+            const lblSelected = document.getElementById('lblTahunSelected');
+            const lblTabel = document.getElementById('lblTahunTabel');
+            const badgeTabel = document.getElementById('badgeTahunTabel');
+            if (lblHeader) lblHeader.textContent = currentSelectedYear;
+            if (lblSelected) lblSelected.textContent = currentSelectedYear;
+            if (lblTabel) lblTabel.textContent = currentSelectedYear;
+            if (badgeTabel) badgeTabel.textContent = "Tahun " + currentSelectedYear;
+
+            // 2. Tandai 'active' pada item dropdown Tahun sesuai tahun berjalan
+            document.querySelectorAll('.dropdown-menu-tahun .dropdown-item').forEach(item => {
+                if (item.textContent.includes(String(currentSelectedYear))) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
             ikmMonthsData = createEmptyMonthsArray();
             initCharts();
             initBentoSecondaryCharts();
