@@ -1904,7 +1904,7 @@
             const tbody = document.getElementById('pengembalianTableBody');
             tbody.innerHTML = '';
 
-            const activeLoans = logPeminjaman.filter(l => l.status === 'Dipinjam');
+            const activeLoans = logPeminjaman.filter(l => l.status === 'Dipinjam').reverse();
 
             if (activeLoans.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4"><i class="bi bi-check-circle text-success me-2 fs-5"></i>Tidak ada perangkat yang sedang dipinjam saat ini.</td></tr>';
