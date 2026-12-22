@@ -1313,40 +1313,40 @@ Driver</textarea>
                     </table>`;
 
                 detailHtml += `
-                    <tr>
-                        <td style="width: 30px; text-align:center;" class="no-border-v">${idx + 1}.</td>
-                        <td colspan="6" class="no-border-v"><strong>${escapeHtml(komp.kode)} - ${escapeHtml(komp.uraian)} :</strong></td>
+                    <tr class="row-komp-header">
+                        <td style="width: 30px; text-align:center;"><strong>${idx + 1}.</strong></td>
+                        <td colspan="6"><strong>${escapeHtml(komp.kode)} - ${escapeHtml(komp.uraian)} :</strong></td>
                         <td style="width: 105px; text-align:right; font-weight:bold;">${fmt(subRencana)}</td>
                     </tr>`;
 
                 (komp.items || []).forEach((it, iIdx) => {
                     const tot = (Number(it.qty1) || 0) * (Number(it.qty2) || 0) * (Number(it.harga) || 0);
                     const isLast = iIdx === (komp.items.length - 1);
-                    const bBottom = isLast ? 'border-bottom:1px solid #000;' : '';
+                    const endClass = isLast ? 'row-komp-end' : '';
                     detailHtml += `
                         <tr>
-                            <td class="no-border-v" style="${bBottom}"></td>
+                            <td class="no-border-v"></td>
                             <td colspan="6" class="no-border-v" style="padding-left:10px;">${String.fromCharCode(97 + iIdx)}. ${escapeHtml(it.nama)}</td>
-                            <td class="no-border-v" style="${bBottom}"></td>
+                            <td class="no-border-v"></td>
                         </tr>
-                        <tr>
-                            <td class="no-border-v" style="${bBottom}"></td>
-                            <td style="text-align:right; border:none; ${bBottom}">${it.qty1}</td>
-                            <td style="border:none; ${bBottom}">${escapeHtml(it.sat1)}</td>
-                            <td style="text-align:right; border:none; ${bBottom}">${it.qty2}</td>
-                            <td style="border:none; ${bBottom}">${escapeHtml(it.sat2)} &nbsp;X&nbsp; Rp.</td>
-                            <td style="text-align:right; border:none; ${bBottom}">${fmt(it.harga)}</td>
-                            <td style="text-align:right; border-top:none; ${bBottom}">${fmt(tot)}</td>
-                            <td class="no-border-v" style="${bBottom}"></td>
+                        <tr class="${endClass}">
+                            <td></td>
+                            <td class="col-inner-none" style="text-align:right;">${it.qty1}</td>
+                            <td class="col-inner-none">${escapeHtml(it.sat1)}</td>
+                            <td class="col-inner-none" style="text-align:right;">${it.qty2}</td>
+                            <td class="col-inner-none">${escapeHtml(it.sat2)} &nbsp;X&nbsp; Rp.</td>
+                            <td class="col-inner-none" style="text-align:right;">${fmt(it.harga)}</td>
+                            <td class="col-subtotal">${fmt(tot)}</td>
+                            <td></td>
                         </tr>`;
                 });
             });
 
             if (mobil) {
                 detailHtml += `
-                    <tr>
-                        <td style="border-top:none; border-bottom:1px solid #000;"></td>
-                        <td colspan="7" style="border-top:none; border-bottom:1px solid #000; padding-top:6px;">Mobil yang dipakai: <strong>${escapeHtml(mobil)}</strong></td>
+                    <tr class="row-komp-end">
+                        <td></td>
+                        <td colspan="7" style="padding-top:6px;">Mobil yang dipakai: <strong>${escapeHtml(mobil)}</strong></td>
                     </tr>`;
             }
 
