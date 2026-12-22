@@ -312,9 +312,33 @@
 
         @media (max-width: 768px) {
             .main-wrapper { margin-left: 0; padding: 1rem; }
-            .sidebar-autohide { display: none; }
             .footer-custom { margin-left: 0; }
-        }
+            /* Sidebar tetap ada, tersembunyi di kiri & muncul saat dibuka */
+    .sidebar-autohide {
+        display: flex;
+        width: var(--sidebar-expanded-width);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    .sidebar-autohide.mobile-open {
+        transform: translateX(0);
+    }
+    .sidebar-autohide .sidebar-header,
+    .sidebar-autohide .menu-text {
+        opacity: 1;
+    }
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 1035;
+}
+.sidebar-backdrop.show {
+    display: block;
+}
     </style>
 </head>
 <body>
@@ -323,6 +347,9 @@
     <nav class="navbar navbar-dark navbar-custom sticky-top">
         <div class="container-fluid px-3 d-flex justify-content-between align-items-center">
             <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
+                <button class="btn btn-outline-light btn-sm d-md-none me-2" type="button" onclick="toggleMobileSidebar()" aria-label="Buka Menu">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
                 <div class="logo-container me-3">
                     <img src="../Logo Balmon Palangkaraya fix.png" alt="Logo Balmon" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/94/Logo_Kementerian_Komunikasi_dan_Informatika_Republik_Indonesia.png'">
                 </div>
