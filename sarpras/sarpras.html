@@ -208,11 +208,11 @@
             box-shadow: 0 8px 20px rgba(15, 76, 129, 0.08);
         }
         .kpi-strip-title {
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
             color: var(--text-muted);
-            letter-spacing: 0.5px;
+            letter-spacing: 0.45px;
         }
         .kpi-strip-value {
             font-size: 1.6rem;
@@ -222,12 +222,40 @@
             margin: 4px 0;
         }
         .kpi-strip-sub {
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
+            line-height: 1.35;
         }
+        /* Active State Sidebar Lebih Tegas */
+.sidebar-menu .menu-link.active {
+    background: rgba(56, 189, 248, 0.2);
+    color: #ffffff;
+    border-left-color: #38bdf8;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Tooltip ApexCharts Solid & Mudah Dibaca */
+.apexcharts-tooltip {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 10px 25px rgba(15, 76, 129, 0.16) !important;
+    border-radius: 10px !important;
+    color: #1e293b !important;
+    opacity: 1 !important;
+}
+.apexcharts-tooltip-title {
+    background: #f1f5f9 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    font-weight: 700 !important;
+    color: #0f4c81 !important;
+}
+.apexcharts-legend-text {
+    font-size: 11.5px !important;
+    color: #334155 !important;
+}
 
         /* CHART CONTAINER CARDS */
         .chart-card-enterprise {
@@ -1205,159 +1233,195 @@
 
         // ==================== GRAFIK DASBOR ====================
         function initEnterpriseCharts() {
-            const optionsGrowth = {
-                series: [
-                    { name: "Total Konsultasi ISR", data: [63, 72, 73, 107, 82, 93, 98, 104, 115, 0, 0, 0] },
-                    { name: "ISR Terdistribusi", data: [42, 50, 55, 78, 60, 68, 72, 80, 88, 0, 0, 0] }
-                ],
-                chart: {
-                    type: 'area',
-                    height: 290,
-                    toolbar: { show: false },
-                    dropShadow: { enabled: true, color: '#0f4c81', top: 8, left: 0, blur: 6, opacity: 0.15 }
-                },
-                colors: ['#0f4c81', '#10b981'],
-                stroke: { curve: 'smooth', width: 3 },
-                fill: {
-                    type: 'gradient',
-                    gradient: { shadeIntensity: 1, opacityFrom: 0.45, opacityTo: 0.05, stops: [0, 95, 100] }
-                },
-                xaxis: { categories: bulanList },
-                grid: { borderColor: '#f1f5f9' },
-                legend: { position: 'top', horizontalAlign: 'right', fontWeight: 600 }
-            };
-            chartWaveGrowth = new ApexCharts(document.querySelector("#chartWaveGrowth"), optionsGrowth);
-            chartWaveGrowth.render();
+    const optionsGrowth = {
+        series: [
+            { name: "Total Konsultasi ISR", data: [63, 72, 73, 107, 82, 93, 98, 104, 115, 0, 0, 0] },
+            { name: "ISR Terdistribusi", data: [42, 50, 55, 78, 60, 68, 72, 80, 88, 0, 0, 0] }
+        ],
+        chart: {
+            type: 'area',
+            height: 290,
+            toolbar: { show: false },
+            dropShadow: { enabled: true, color: '#0f4c81', top: 6, left: 0, blur: 5, opacity: 0.12 }
+        },
+        colors: ['#0f4c81', '#0d9488'],
+        stroke: { curve: 'smooth', width: 3 },
+        fill: {
+            type: 'gradient',
+            gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.04, stops: [0, 95, 100] }
+        },
+        xaxis: {
+            categories: bulanList,
+            labels: { style: { fontSize: '11.5px', fontWeight: 600, colors: '#475569' } }
+        },
+        grid: { borderColor: '#f1f5f9', padding: { bottom: 8, left: 8, right: 8 } },
+        tooltip: { theme: 'light', shared: true, intersect: false },
+        legend: { position: 'top', horizontalAlign: 'right', fontWeight: 600, fontSize: '12px' }
+    };
+    chartWaveGrowth = new ApexCharts(document.querySelector("#chartWaveGrowth"), optionsGrowth);
+    chartWaveGrowth.render();
 
-            const optionsBar = {
-                series: [{
-                    name: 'Persentase Serapan (%)',
-                    data: [75.0, 87.5, 75.0, 80.0, 80.0]
-                }],
-                chart: {
-                    type: 'bar',
-                    height: 290,
-                    toolbar: { show: false }
-                },
-                plotOptions: {
-                    bar: {
-                        borderRadius: 6,
-                        columnWidth: '48%',
-                        distributed: true,
-                        dataLabels: { position: 'top' }
-                    }
-                },
+    const optionsBar = {
+        series: [{
+            name: 'Persentase Serapan (%)',
+            data: [75.0, 87.5, 75.0, 80.0, 80.0]
+        }],
+        chart: {
+            type: 'bar',
+            height: 290,
+            toolbar: { show: false }
+        },
+        plotOptions: {
+            bar: {
+                borderRadius: 8,
+                columnWidth: '46%',
+                distributed: true,
+                dataLabels: { position: 'top' }
+            }
+        },
+        dataLabels: {
+            enabled: true,
+            formatter: (val) => `${val}%`,
+            offsetY: -22,
+            style: { fontSize: '12px', colors: ['#1e293b'], fontWeight: 700 }
+        },
+        // Palet warna harmonis: biru Balmon, biru cerah, hijau toska, biru langit, kuning hangat
+        colors: ['#0f4c81', '#0284c7', '#0d9488', '#38bdf8', '#f59e0b'],
+        xaxis: {
+            categories: ['UNAR', 'BHP', 'Inspeksi', 'Bimtek', 'Maritim'],
+            labels: { style: { fontSize: '12px', fontWeight: 600, colors: '#334155' } }
+        },
+        yaxis: {
+            max: 110,
+            tickAmount: 5,
+            labels: { formatter: (val) => `${Math.min(100, val)}%` }
+        },
+        annotations: {
+            yaxis: [{
+                y: 100,
+                borderColor: '#0d9488',
+                strokeDashArray: 4,
+                label: {
+                    borderColor: '#0d9488',
+                    style: { color: '#fff', background: '#0d9488', fontSize: '10px', fontWeight: 700 },
+                    text: 'Target 100%'
+                }
+            }]
+        },
+        tooltip: { theme: 'light', y: { formatter: (val) => `${val}%` } },
+        legend: { show: false }
+    };
+    chartBarPerformance = new ApexCharts(document.querySelector("#chartBarPerformance"), optionsBar);
+    chartBarPerformance.render();
+
+    const optionsDonutBhp = {
+        series: [16, 2, 0, 11],
+        labels: ['Tahunan', 'Perpanjangan', 'Tagihan Baru', 'Pengingat (SP)'],
+        chart: { type: 'donut', height: 225 },
+        colors: ['#0f4c81', '#0284c7', '#38bdf8', '#e11d48'],
+        legend: {
+            position: 'bottom',
+            fontSize: '11.5px',
+            fontWeight: 600,
+            itemMargin: { horizontal: 8, vertical: 3 }
+        },
+        dataLabels: { enabled: false },
+        tooltip: { theme: 'light' }
+    };
+    chartDonutBhp = new ApexCharts(document.querySelector("#chartDonutBhp"), optionsDonutBhp);
+    chartDonutBhp.render();
+
+    const optionsGauge = {
+        series: [98.5],
+        labels: ['Skor IKM'],
+        chart: { type: 'radialBar', height: 215 },
+        plotOptions: {
+            radialBar: {
+                startAngle: -135,
+                endAngle: 135,
+                hollow: { size: '68%' },
+                track: { background: '#e2e8f0', strokeWidth: '97%' },
                 dataLabels: {
-                    enabled: true,
-                    formatter: (val) => `${val}%`,
-                    offsetY: -20,
-                    style: { fontSize: '12px', colors: ['#1e293b'], fontWeight: 700 }
-                },
-                colors: ['#0f4c81', '#2563eb', '#10b981', '#8b5cf6', '#f59e0b'],
-                xaxis: {
-                    categories: ['UNAR', 'BHP', 'Inspect', 'Bimtek', 'Maritim'],
-                    labels: { style: { fontWeight: 600 } }
-                },
-                yaxis: { max: 100, labels: { formatter: (val) => `${val}%` } },
-                tooltip: { y: { formatter: (val) => `${val}%` } },
-                legend: { show: false }
-            };
-            chartBarPerformance = new ApexCharts(document.querySelector("#chartBarPerformance"), optionsBar);
-            chartBarPerformance.render();
+                    name: { show: true, offsetY: -10, color: '#64748b', fontSize: '12px', fontWeight: 700 },
+                    value: {
+                        offsetY: 6,
+                        fontSize: '26px',
+                        fontWeight: 800,
+                        color: '#0f4c81',
+                        formatter: () => "3.94"
+                    }
+                }
+            }
+        },
+        fill: {
+            type: 'gradient',
+            gradient: {
+                shade: 'dark',
+                type: 'horizontal',
+                gradientToColors: ['#0284c7'],
+                stops: [0, 100]
+            }
+        },
+        stroke: { lineCap: 'round' },
+        colors: ['#0f4c81']
+    };
+    chartGaugeSatisfaction = new ApexCharts(document.querySelector("#chartGaugeSatisfaction"), optionsGauge);
+    chartGaugeSatisfaction.render();
 
-            const optionsDonutBhp = {
-                series: [16, 2, 0, 11],
-                labels: ['Annual', 'Renewal', 'New Tagihan', 'Reminder (SP)'],
-                chart: { type: 'donut', height: 220 },
-                colors: ['#0f4c81', '#8b5cf6', '#38bdf8', '#ef4444'],
-                legend: { position: 'bottom', fontSize: '11px' },
-                dataLabels: { enabled: false }
-            };
-            chartDonutBhp = new ApexCharts(document.querySelector("#chartDonutBhp"), optionsDonutBhp);
-            chartDonutBhp.render();
-
-            const optionsGauge = {
-                series: [98.5],
-                labels: ['IKM Score'],
-                chart: { type: 'radialBar', height: 230 },
-                plotOptions: {
-                    radialBar: {
-                        startAngle: -135,
-                        endAngle: 135,
-                        hollow: { size: '68%' },
-                        track: { background: '#e2e8f0', strokeWidth: '97%' },
-                        dataLabels: {
-                            name: { show: true, offsetY: -10, color: '#64748b', fontSize: '12px', fontWeight: 700 },
-                            value: {
-                                offsetY: 6,
-                                fontSize: '26px',
-                                fontWeight: 800,
-                                color: '#0f4c81',
-                                formatter: () => "3.94"
+    const optionsBudget = {
+        series: [150, 200, 180, 120, 160],
+        labels: ['UNAR (150 Jt)', 'BHP (200 Jt)', 'Inspeksi (180 Jt)', 'Bimtek (120 Jt)', 'Maritim (160 Jt)'],
+        chart: { type: 'donut', height: 265 },
+        colors: ['#0f4c81', '#0284c7', '#0d9488', '#38bdf8', '#f59e0b'],
+        legend: {
+            position: 'bottom',
+            fontSize: '11.5px',
+            fontWeight: 600,
+            itemMargin: { horizontal: 6, vertical: 3 }
+        },
+        plotOptions: {
+            pie: {
+                donut: {
+                    size: '65%',
+                    labels: {
+                        show: true,
+                        total: {
+                            show: true,
+                            label: 'Total Pagu',
+                            fontSize: '11px',
+                            color: '#64748b',
+                            formatter: (w) => {
+                                const tot = w.globals.seriesTotals.reduce((a, b) => a + b, 0);
+                                return `${tot.toFixed(1)} Jt`;
                             }
                         }
                     }
-                },
-                fill: {
-                    type: 'gradient',
-                    gradient: {
-                        shade: 'dark',
-                        type: 'horizontal',
-                        gradientToColors: ['#0284c7'],
-                        stops: [0, 100]
-                    }
-                },
-                stroke: { lineCap: 'round' },
-                colors: ['#0f4c81']
-            };
-            chartGaugeSatisfaction = new ApexCharts(document.querySelector("#chartGaugeSatisfaction"), optionsGauge);
-            chartGaugeSatisfaction.render();
+                }
+            }
+        },
+        tooltip: { theme: 'light', y: { formatter: (val) => `Rp ${val} Juta` } },
+        dataLabels: { enabled: false }
+    };
+    chartDonutBudget = new ApexCharts(document.querySelector("#chartDonutBudget"), optionsBudget);
+    chartDonutBudget.render();
 
-            const optionsBudget = {
-                series: [150, 200, 180, 120, 160],
-                labels: ['UNAR (150 Jt)', 'BHP (200 Jt)', 'Transportable (180 Jt)', 'Bimtek (120 Jt)', 'Maritim (160 Jt)'],
-                chart: { type: 'donut', height: 260 },
-                colors: ['#0f4c81', '#2563eb', '#10b981', '#8b5cf6', '#f59e0b'],
-                legend: { position: 'bottom', fontSize: '11px', fontWeight: 600 },
-                plotOptions: {
-                    pie: {
-                        donut: {
-                            size: '65%',
-                            labels: {
-                                show: true,
-                                total: {
-                                    show: true,
-                                    label: 'Total Pagu',
-                                    fontSize: '11px',
-                                    color: '#64748b',
-                                    formatter: (w) => {
-                                        const tot = w.globals.seriesTotals.reduce((a, b) => a + b, 0);
-                                        return `${tot.toFixed(1)} Jt`;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                tooltip: { y: { formatter: (val) => `Rp ${val} Juta` } },
-                dataLabels: { enabled: false }
-            };
-            chartDonutBudget = new ApexCharts(document.querySelector("#chartDonutBudget"), optionsBudget);
-            chartDonutBudget.render();
-
-            const optionsWaveUnar = {
-                series: [{ name: "Peserta UNAR", data: [15, 12, 18, 50, 14, 11, 16, 13, 13, 0, 0, 0] }],
-                chart: { type: 'area', height: 260, toolbar: { show: false } },
-                colors: ['#f59e0b'],
-                stroke: { curve: 'smooth', width: 3 },
-                fill: { type: 'gradient', gradient: { opacityFrom: 0.5, opacityTo: 0.05 } },
-                xaxis: { categories: bulanList },
-                grid: { borderColor: '#f1f5f9' },
-                legend: { show: false }
-            };
-            chartWaveUnar = new ApexCharts(document.querySelector("#chartWaveUnar"), optionsWaveUnar);
-            chartWaveUnar.render();
-        }
+    const optionsWaveUnar = {
+        series: [{ name: "Peserta UNAR", data: [15, 12, 18, 50, 14, 11, 16, 13, 13, 0, 0, 0] }],
+        chart: { type: 'area', height: 265, toolbar: { show: false } },
+        colors: ['#f59e0b'],
+        stroke: { curve: 'smooth', width: 3 },
+        fill: { type: 'gradient', gradient: { opacityFrom: 0.45, opacityTo: 0.05 } },
+        xaxis: {
+            categories: bulanList,
+            labels: { style: { fontSize: '11px', fontWeight: 600, colors: '#475569' } }
+        },
+        grid: { borderColor: '#f1f5f9', padding: { bottom: 12, left: 6, right: 6 } },
+        tooltip: { theme: 'light' },
+        legend: { show: false }
+    };
+    chartWaveUnar = new ApexCharts(document.querySelector("#chartWaveUnar"), optionsWaveUnar);
+    chartWaveUnar.render();
+}
 
         document.addEventListener('DOMContentLoaded', function() {
     // 1. Sinkronkan label tahun di Dashboard & Judul Chart
