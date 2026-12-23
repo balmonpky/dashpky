@@ -311,6 +311,7 @@
             border-radius: 6px;
             padding: 14px 16px;
             position: relative;
+            overflow: hidden;
             box-shadow: inset 0 0 24px rgba(29, 155, 240, 0.08);
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
@@ -401,6 +402,20 @@
             color: #93c5fd;
         }
 
+        /* KONTAINER GAUGE RESPONSIF */
+        .gauge-chart-container {
+            min-height: 125px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            overflow: hidden;
+        }
+        .gauge-chart-container .apexcharts-canvas {
+            margin: 0 auto;
+            max-width: 100% !important;
+        }
+
         .gauge-caption-blue {
             font-size: 0.72rem;
             color: #38bdf8;
@@ -460,7 +475,7 @@
         .radial-legend-item { margin-bottom: 8px; }
         .radial-legend-item:last-child { margin-bottom: 0; }
 
-        /* MODERN DATA TABLE CARD (DIPERBARUI) */
+        /* MODERN DATA TABLE CARD */
         .card-kpi {
             background: #ffffff;
             color: #334155;
@@ -593,6 +608,33 @@
         @media (max-width: 768px) {
             .main-wrapper { margin-left: 0; padding: 1.25rem 0.85rem; }
             .sidebar-autohide { display: none; }
+        }
+
+        @media (max-width: 575.98px) {
+            .gauge-item-box {
+                background: rgba(15, 42, 86, 0.45);
+                border: 1px solid rgba(56, 189, 248, 0.2);
+                border-radius: 10px;
+                padding: 0.75rem 0.5rem;
+            }
+            .gauge-chart-container {
+                min-height: 140px;
+            }
+            .hero-metric-val {
+                font-size: 1.5rem;
+            }
+            .top5-item .rank-val {
+                font-size: 1.1rem;
+            }
+            .top5-item .rank-month {
+                font-size: 0.62rem;
+            }
+            .header-mots-banner {
+                padding: 1.25rem 1.15rem;
+            }
+            .header-mots-banner h2 {
+                font-size: 1.1rem;
+            }
         }
     </style>
 </head>
@@ -889,26 +931,32 @@
                                 </div>
                             </div>
 
-                            <div class="row g-2 text-center pt-1">
-                                <div class="col-4">
-                                    <div id="gaugeMots" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-blue mt-1">
-                                        <div>Loket Layanan MOTS</div>
-                                        <div>Sesi: <strong id="valSesiBimtek">1 Kali</strong></div>
+                            <div class="row g-3 g-sm-2 text-center pt-2">
+                                <div class="col-12 col-sm-4">
+                                    <div class="gauge-item-box">
+                                        <div id="gaugeMots" class="gauge-chart-container"></div>
+                                        <div class="gauge-caption-blue mt-1">
+                                            <div>Loket Layanan MOTS</div>
+                                            <div>Sesi: <strong id="valSesiBimtek">1 Kali</strong></div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-4">
-                                    <div id="gaugeBimtekTarget" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-coral mt-1">
-                                        <div>Sertifikat Bimtek Terbit</div>
-                                        <div><strong id="valSertifikatBimtek">30 ISR</strong></div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="gauge-item-box">
+                                        <div id="gaugeBimtekTarget" class="gauge-chart-container"></div>
+                                        <div class="gauge-caption-coral mt-1">
+                                            <div>Sertifikat Bimtek Terbit</div>
+                                            <div><strong id="valSertifikatBimtek">30 ISR</strong></div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-4">
-                                    <div id="gaugeIsrVerif" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-amber mt-1">
-                                        <div>ISR Maritim Terverifikasi</div>
-                                        <div><strong id="lblGaugeTotalIsr">6 ISR</strong></div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="gauge-item-box">
+                                        <div id="gaugeIsrVerif" class="gauge-chart-container"></div>
+                                        <div class="gauge-caption-amber mt-1">
+                                            <div>ISR Maritim Terverifikasi</div>
+                                            <div><strong id="lblGaugeTotalIsr">6 ISR</strong></div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1103,35 +1151,35 @@
         let chartDonutMotsStatusInstance = null;
 
         document.addEventListener('DOMContentLoaded', function() {
-    // Otomatis sinkronkan label & dropdown ke tahun berjalan
-    syncTahunOtomatis(selectedYear);
+            // Otomatis sinkronkan label & dropdown ke tahun berjalan
+            syncTahunOtomatis(selectedYear);
 
-    initGaugeChart();
-    initPerformanceChart();
-    initBentoSecondaryCharts();
-    loadMotsDataRealtime(selectedYear);
-});
+            initGaugeChart();
+            initPerformanceChart();
+            initBentoSecondaryCharts();
+            loadMotsDataRealtime(selectedYear);
+        });
 
-function syncTahunOtomatis(tahun) {
-    const lblHeader = document.getElementById('lblTahunHeader');
-    const lblSelected = document.getElementById('lblTahunSelected');
-    const lblChart = document.getElementById('lblTahunChartIsr');
+        function syncTahunOtomatis(tahun) {
+            const lblHeader = document.getElementById('lblTahunHeader');
+            const lblSelected = document.getElementById('lblTahunSelected');
+            const lblChart = document.getElementById('lblTahunChartIsr');
 
-    if (lblHeader) lblHeader.textContent = tahun;
-    if (lblSelected) lblSelected.textContent = tahun;
-    if (lblChart) lblChart.textContent = tahun;
+            if (lblHeader) lblHeader.textContent = tahun;
+            if (lblSelected) lblSelected.textContent = tahun;
+            if (lblChart) lblChart.textContent = tahun;
 
-    // Generate ulang opsi dropdown (H-1 s.d. H+4 dari tahun berjalan)
-    const dropdownMenu = document.querySelector('.dropdown-menu-tahun');
-    if (dropdownMenu) {
-        let htmlItems = '';
-        for (let y = tahun - 1; y <= tahun + 4; y++) {
-            const isActive = (y === tahun) ? 'active' : '';
-            htmlItems += `<li><a class="dropdown-item fw-semibold ${isActive}" href="#" onclick="changeTahun(${y}, this, event)">Tahun ${y}</a></li>`;
+            // Generate ulang opsi dropdown (H-1 s.d. H+4 dari tahun berjalan)
+            const dropdownMenu = document.querySelector('.dropdown-menu-tahun');
+            if (dropdownMenu) {
+                let htmlItems = '';
+                for (let y = tahun - 1; y <= tahun + 4; y++) {
+                    const isActive = (y === tahun) ? 'active' : '';
+                    htmlItems += `<li><a class="dropdown-item fw-semibold ${isActive}" href="#" onclick="changeTahun(${y}, this, event)">Tahun ${y}</a></li>`;
+                }
+                dropdownMenu.innerHTML = htmlItems;
+            }
         }
-        dropdownMenu.innerHTML = htmlItems;
-    }
-}
 
         function initGaugeChart() {
             const optionsGauge = {
@@ -1153,7 +1201,37 @@ function syncTahunOtomatis(tahun) {
                 },
                 stroke: { lineCap: 'round' },
                 colors: ['#1d9bf0'],
-                labels: ['Loket MOTS']
+                labels: ['Loket MOTS'],
+                responsive: [
+                    {
+                        breakpoint: 992,
+                        options: {
+                            chart: { height: 115 },
+                            plotOptions: {
+                                radialBar: {
+                                    dataLabels: {
+                                        value: { fontSize: '16px', offsetY: -6 },
+                                        name: { fontSize: '9px', offsetY: 14 }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        breakpoint: 576,
+                        options: {
+                            chart: { height: 145 },
+                            plotOptions: {
+                                radialBar: {
+                                    dataLabels: {
+                                        value: { fontSize: '20px', offsetY: -8 },
+                                        name: { fontSize: '10px', offsetY: 16 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
             };
             motsGaugeChart = new ApexCharts(document.querySelector("#gaugeMots"), optionsGauge);
             motsGaugeChart.render();
@@ -1205,7 +1283,37 @@ function syncTahunOtomatis(tahun) {
                     }
                 },
                 stroke: { lineCap: 'round' },
-                labels: [labelText]
+                labels: [labelText],
+                responsive: [
+                    {
+                        breakpoint: 992,
+                        options: {
+                            chart: { height: 115 },
+                            plotOptions: {
+                                radialBar: {
+                                    dataLabels: {
+                                        value: { fontSize: '16px', offsetY: -6 },
+                                        name: { fontSize: '9px', offsetY: 14 }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        breakpoint: 576,
+                        options: {
+                            chart: { height: 145 },
+                            plotOptions: {
+                                radialBar: {
+                                    dataLabels: {
+                                        value: { fontSize: '20px', offsetY: -8 },
+                                        name: { fontSize: '10px', offsetY: 16 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
             };
         }
 
