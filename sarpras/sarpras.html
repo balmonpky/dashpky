@@ -510,11 +510,11 @@
                 </div>
 
                 <div class="col-6 col-md-4 col-lg-2">
-                    <div class="kpi-strip-card">
+                    <div class="kpi-strip-card" style="cursor: pointer;" onclick="window.location.href='zi.html'" title="Klik untuk membuka Dashboard Zona Integritas (ZI)">
                         <span class="kpi-strip-title">SKOR ZI BALMON</span>
-                        <div class="kpi-strip-value text-purple" style="color: #8b5cf6;" id="val_capaian_4">1.00</div>
+                        <div class="kpi-strip-value text-purple" style="color: #8b5cf6;" id="val_capaian_4">93.34</div>
                         <div class="kpi-strip-sub text-success" id="status_4">
-                            <i class="bi bi-check-circle-fill"></i> Target: <span id="val_target_4">1.00</span>
+                            <i class="bi bi-check-circle-fill"></i> Target: <span id="val_target_4">75</span>
                         </div>
                     </div>
                 </div>
@@ -711,7 +711,7 @@
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 pb-3 border-bottom">
                         <div>
                             <div class="fw-bold text-dark fs-6">Satu Menu Import untuk Seluruh Dashboard Sarpras</div>
-                            <small class="text-muted">Unggah file <strong>MASTER DATA CAPAIAN SARPEL (.xlsx / .xls)</strong> setiap bulan. Sistem otomatis membaca 9 sheet (termasuk <code>PELAYANAN &amp; PERIZINAN</code> + <code>DISTRIBUSI ISR</code>), mengelompokkan <code>ASET PERANGKAT</code> per Kolom I (Bulan) dan <code>FUNGSI MONITORING</code> per Kolom K (Bulan), serta memfilter 5 subkomponen Realisasi Anggaran.</small>
+                            <small class="text-muted">Unggah file <strong>MASTER DATA CAPAIAN SARPEL (.xlsx / .xls)</strong> setiap bulan. Sistem otomatis membaca 10 sheet (termasuk <code>PELAYANAN &amp; PERIZINAN</code> + <code>DISTRIBUSI ISR</code> serta <code>ZI</code>), mengelompokkan <code>ASET PERANGKAT</code> per Kolom I (Bulan) dan <code>FUNGSI MONITORING</code> per Kolom K (Bulan), serta memfilter 5 subkomponen Realisasi Anggaran.</small>
                         </div>
                         <div class="d-flex align-items-center gap-2 bg-white px-3 py-1.5 rounded-3 border shadow-sm">
                             <i class="bi bi-calendar3 text-primary fw-bold"></i>
@@ -742,7 +742,7 @@
                                     </label>
                                     <input type="file" id="masterExcelFile" class="form-control shadow-sm" accept=".xlsx, .xls" onchange="prosesAnalisisMasterExcel()">
                                     <div class="form-text small">
-                                        Sheet yang dikenali: <code>UNAR</code>, <code>MOTS</code>, <code>BHP</code>, <code>PELAYANAN &amp; PERIZINAN</code>, <code>DISTRIBUSI ISR</code>, <code>ASET PERANGKAT</code>, <code>FUNGSI MONITORING</code>, <code>REALISASI ANGGARAN</code>, <code>IKM &amp; IIPP</code>.
+                                        Sheet yang dikenali: <code>UNAR</code>, <code>MOTS</code>, <code>BHP</code>, <code>PELAYANAN &amp; PERIZINAN</code>, <code>DISTRIBUSI ISR</code>, <code>ASET PERANGKAT</code>, <code>FUNGSI MONITORING</code>, <code>REALISASI ANGGARAN</code>, <code>IKM &amp; IIPP</code>, <code>ZI</code>.
                                     </div>
                                 </div>
                                 <div class="col-lg-5 d-flex gap-2 justify-content-lg-end flex-wrap pt-lg-3">
@@ -2690,6 +2690,157 @@
             };
         }
 
+
+        // 9. SHEET ZI (LKE ZI Mandiri)
+        function parseSheetZi(workbook, targetYear) {
+            const sheetName = findSheetName(workbook, ['ZI', 'LKE ZI', 'ZONA INTEGRITAS']);
+            if (!sheetName) return { found: false, title: 'Zona Integritas (ZI)', warnings: ['Sheet "ZI" tidak ditemukan.'] };
+            const rows = sheetToMatrix(workbook, sheetName);
+            if (rows.length < 4) return { found: false, sheetName, title: 'Zona Integritas (ZI)', warnings: ['Isi sheet ZI kosong atau tidak lengkap.'] };
+
+            const defaultAreas = [
+                'manajemen perubahan',
+                'penataan tatalaksana',
+                'penataan sistem manajemen sdm',
+                'penguatan akuntabilitas',
+                'penguatan pengawasan',
+                'peningkatan kualitas pelayanan publik'
+            ];
+
+            function parsePercentFromText(sectionText, areaRegex) {
+                const m = sectionText.match(areaRegex);
+                if (!m) return 0;
+                return toNumber(m[1], 0);
+            }
+
+            const areaRegexes = [
+                /manajemen\s+perubahan\s*\(\s*([0-9.,]+)\s*%?\s*\)/i,
+                /penataan\s+tatalaksana\s*\(\s*([0-9.,]+)\s*%?\s*\)/i,
+                /(?:penataan\s+sistem\s+manajemen\s+sdm|penataan\s+sdm)\s*\(\s*([0-9.,]+)\s*%?\s*\)/i,
+                /penguatan\s+akuntabilitas\s*\(\s*([0-9.,]+)\s*%?\s*\)/i,
+                /penguatan\s+pengawasan\s*\(\s*([0-9.,]+)\s*%?\s*\)/i,
+                /(?:peningkatan\s+kualitas\s+pelayanan\s+publik|kualitas\s+yanlik)\s*\(\s*([0-9.,]+)\s*%?\s*\)/i
+            ];
+
+            let headerIdx = -1;
+            let targetTahunan = 75;
+            for (let r = 0; r < Math.min(rows.length, 10); r++) {
+                const line = rows[r].map(c => cleanSingleLine(c).toLowerCase()).join(' ');
+                if (line.includes('bulan') && (line.includes('nilai') || line.includes('lke'))) {
+                    headerIdx = r;
+                    const tMatch = line.match(/(?:≥|>=|target[^0-9]*)\s*([0-9]+(?:[.,][0-9]+)?)/i);
+                    if (tMatch) targetTahunan = toNumber(tMatch[1], 75);
+                    break;
+                }
+            }
+            const startRow = headerIdx >= 0 ? headerIdx + 1 : 3;
+
+            const months = [];
+            let latestNilai = null;
+            let latestBulan = '-';
+            let activeMonths = 0;
+
+            for (let r = startRow; r < rows.length; r++) {
+                const row = rows[r];
+                if (!row) continue;
+                const firstCell = cleanSingleLine(row[0]).toLowerCase();
+                if (firstCell.startsWith('catatan')) break;
+
+                const bulanRaw = cleanSingleLine(row[1]);
+                const mIdx = monthNameToIndex(bulanRaw);
+                if (mIdx === -1) continue;
+
+                const noVal = parseInt(row[0], 10) || (mIdx + 1);
+                const rawNilai = row[2];
+                let nilai = null;
+                if (rawNilai !== '' && rawNilai !== null && rawNilai !== undefined && cleanSingleLine(rawNilai) !== '-') {
+                    const nParsed = toNumber(rawNilai, NaN);
+                    if (!isNaN(nParsed)) nilai = parseFloat(nParsed.toFixed(2));
+                }
+
+                const ketRaw = cleanStr(row[3]);
+                const laporanRaw = cleanSingleLine(row[4]) || '-';
+
+                // Pisahkan bagian Pengungkit, Reform, dan Hasil dari kolom Keterangan
+                const ketLower = ketRaw.toLowerCase();
+                const idxPeng = ketLower.indexOf('pengungkit');
+                const idxRef = ketLower.indexOf('reform');
+                const idxHasil = ketLower.indexOf('hasil');
+
+                let pengText = '';
+                let refText = '';
+                let hasilText = '';
+
+                if (idxPeng !== -1) {
+                    const endPeng = idxRef !== -1 ? idxRef : (idxHasil !== -1 ? idxHasil : ketRaw.length);
+                    pengText = ketRaw.substring(idxPeng, endPeng);
+                }
+                if (idxRef !== -1) {
+                    const endRef = idxHasil !== -1 ? idxHasil : ketRaw.length;
+                    refText = ketRaw.substring(idxRef, endRef);
+                }
+                if (idxHasil !== -1) {
+                    hasilText = ketRaw.substring(idxHasil);
+                }
+
+                const pengungkit = areaRegexes.map(re => parsePercentFromText(pengText, re));
+                const reform = areaRegexes.map(re => parsePercentFromText(refText, re));
+
+                const hBiroMatch = hasilText.match(/birokrasi[^()]*\(\s*([0-9.,]+)\s*%?\s*\)/i);
+                const hPelMatch = hasilText.match(/pelayanan\s+publik[^()]*\(\s*([0-9.,]+)\s*%?\s*\)/i);
+                const hasil = {
+                    birokrasi: hBiroMatch ? toNumber(hBiroMatch[1], 0) : 0,
+                    pelayanan: hPelMatch ? toNumber(hPelMatch[1], 0) : 0
+                };
+
+                // Buat ringkasan singkat untuk tabel
+                let ringkasan = 'Belum ada pembaruan nilai';
+                if (ketRaw && ketRaw !== '-') {
+                    ringkasan = ketRaw.replace(/\n+/g, '; ').replace(/\s+/g, ' ').trim();
+                    if (ringkasan.length > 140) ringkasan = ringkasan.substring(0, 137) + '...';
+                } else if (nilai === null) {
+                    ringkasan = 'Belum diinput';
+                }
+
+                if (nilai !== null) {
+                    activeMonths++;
+                    latestNilai = nilai;
+                    latestBulan = bulanListFull[mIdx];
+                }
+
+                months.push({
+                    no: noVal,
+                    bulan: bulanListFull[mIdx],
+                    nilai,
+                    laporan: laporanRaw,
+                    ringkasan,
+                    keterangan: ketRaw || '-',
+                    pengungkit,
+                    reform,
+                    hasil
+                });
+            }
+
+            return {
+                found: months.length > 0,
+                sheetName,
+                title: 'Zona Integritas (ZI)',
+                warnings: [],
+                target: targetTahunan,
+                nilaiTerakhir: latestNilai,
+                bulanTerakhir: latestBulan,
+                summary: `${activeMonths} bulan terisi • Nilai Akhir ZI: ${latestNilai !== null ? latestNilai.toFixed(2) : '-'} (${latestBulan}) • Target: ≥ ${targetTahunan}`,
+                data: {
+                    tahun: targetYear || parseInt(selectedTahunEditor, 10) || 2026,
+                    target: targetTahunan,
+                    nilai_terakhir: latestNilai !== null ? latestNilai : 0,
+                    bulan_terakhir: latestBulan,
+                    months,
+                    terakhir_update: new Date().toLocaleDateString('id-ID')
+                }
+            };
+        }
+
         // ==================== PROSES ANALISA & PRATINJAU ====================
         function resetMasterImportUI() {
             const fileInput = document.getElementById('masterExcelFile');
@@ -2743,7 +2894,8 @@
                 monitoring: parseSheetsMonitoring(workbook, existing, targetYear),
                 anggaran: parseSheetRealisasiAnggaran(workbook, existing),
                 anggaranFull: parseAllRealisasiAnggaranForRab(workbook), // <-- Dipindah ke sini
-                ikm: parseSheetIkmIipp(workbook, targetYear)
+                ikm: parseSheetIkmIipp(workbook, targetYear),
+                zi: parseSheetZi(workbook, targetYear)
             };
 
             renderMasterPreview(parsedMasterResult);
@@ -2763,7 +2915,8 @@
                 { key: 'perizinan', icon: 'bi-headset', color: 'primary', obj: res.perizinan },
                 { key: 'monitoring', icon: 'bi-activity', color: 'info', obj: res.monitoring },
                 { key: 'anggaran', icon: 'bi-wallet2', color: 'primary', obj: res.anggaran },
-                { key: 'ikm', icon: 'bi-star-half', color: 'warning', obj: res.ikm }
+                { key: 'ikm', icon: 'bi-star-half', color: 'warning', obj: res.ikm },
+                { key: 'zi', icon: 'bi-shield-check', color: 'success', obj: res.zi }
             ];
 
             const validCount = modules.filter(m => m.obj.found).length;
@@ -2835,7 +2988,7 @@
             if (alertBox) {
                 alertBox.innerHTML = `<div class="alert alert-${validCount > 0 ? 'success' : 'warning'} py-2 px-3 mb-0 d-flex align-items-center gap-2">
                     <i class="bi bi-${validCount > 0 ? 'check-circle-fill' : 'exclamation-circle-fill'} fs-5"></i>
-                    <div><strong>${escapeHtml(res.fileName)}</strong> berhasil dianalisa untuk Tahun <strong>${res.year}</strong> (${validCount} dari 7 menu siap diimpor). Periksa pratinjau lalu klik <strong>"Simpan ke Firebase"</strong>.</div>
+                    <div><strong>${escapeHtml(res.fileName)}</strong> berhasil dianalisa untuk Tahun <strong>${res.year}</strong> (${validCount} dari 8 menu siap diimpor). Periksa pratinjau lalu klik <strong>"Simpan ke Firebase"</strong>.</div>
                 </div>`;
             }
 
@@ -2929,6 +3082,17 @@
                 }
             }
 
+            if (checkedKeys.includes('zi') && parsedMasterResult.zi && parsedMasterResult.zi.found) {
+                dataUpdate.zi_detail = parsedMasterResult.zi.data;
+                if (parsedMasterResult.zi.nilaiTerakhir !== null) {
+                    dataUpdate.k4 = {
+                        target: parsedMasterResult.zi.target || 75,
+                        capaian: parsedMasterResult.zi.nilaiTerakhir,
+                        suffix: ''
+                    };
+                }
+            }
+
             Swal.fire({
                 title: 'Menyimpan ke Firebase...',
                 text: `Memperbarui ${checkedKeys.length} menu Sarpras Tahun ${selectedTahunEditor}`,
@@ -2992,8 +3156,9 @@
             const bhpCnt = data.bhp_detail && Array.isArray(data.bhp_detail.tagihan_list) ? data.bhp_detail.tagihan_list.length : 0;
             const motsCnt = data.mots_detail && Array.isArray(data.mots_detail.isr_diterbitkan) ? data.mots_detail.isr_diterbitkan.length : 0;
             const distCnt = data.perizinan_detail && Array.isArray(data.perizinan_detail.distribusi_list) ? data.perizinan_detail.distribusi_list.length : 0;
+            const ziVal = data.zi_detail && data.zi_detail.nilai_terakhir !== undefined ? Number(data.zi_detail.nilai_terakhir).toFixed(2) : '-';
             const lastImp = data.terakhir_import_master ? ` • Terakhir import: <strong>${escapeHtml(data.terakhir_import_master)}</strong>` : '';
-            box.innerHTML = `<i class="bi bi-database-check me-1 text-success"></i> Status Firebase Tahun <strong>${escapeHtml(tahun)}</strong>: UNAR <strong>${unarCnt}</strong> peserta | MOTS <strong>${motsCnt}</strong> ISR | BHP <strong>${bhpCnt}</strong> invoice | Distribusi ISR <strong>${distCnt}</strong> baris${lastImp}`;
+            box.innerHTML = `<i class="bi bi-database-check me-1 text-success"></i> Status Firebase Tahun <strong>${escapeHtml(tahun)}</strong>: UNAR <strong>${unarCnt}</strong> peserta | MOTS <strong>${motsCnt}</strong> ISR | BHP <strong>${bhpCnt}</strong> invoice | Distribusi ISR <strong>${distCnt}</strong> baris | ZI <strong>${ziVal}</strong>${lastImp}`;
         }
 
         function loadDataKinerjaRealtime(tahun = activeDashboardYear) {
@@ -3060,6 +3225,29 @@
                         } else {
                             statusEl.innerHTML = `<i class="bi bi-check-circle-fill"></i> Sesuai Target`;
                             statusEl.className = "kpi-strip-sub text-primary";
+                        }
+                    }
+                }
+            }
+
+            // 2B. Sinkronisasi Kartu Capaian ZI (k4) langsung dari nilai akhir ZI (zi_detail)
+            if (data.zi_detail && data.zi_detail.nilai_terakhir !== undefined && data.zi_detail.nilai_terakhir !== null) {
+                const ziNilai = parseFloat(data.zi_detail.nilai_terakhir);
+                const ziTarget = parseFloat(data.zi_detail.target) || 75;
+                if (isFinite(ziNilai)) {
+                    const elTarget4 = document.getElementById('val_target_4');
+                    const elCapaian4 = document.getElementById('val_capaian_4');
+                    if (elTarget4) elTarget4.innerText = ziTarget;
+                    if (elCapaian4) elCapaian4.innerText = ziNilai.toFixed(2);
+                    const status4 = document.getElementById('status_4');
+                    if (status4) {
+                        const selisihZi = (ziNilai - ziTarget).toFixed(2).replace(/\.00$/, '');
+                        if (ziNilai >= ziTarget) {
+                            status4.innerHTML = `<i class="bi bi-check-circle-fill"></i> ↑ +${selisihZi} (Target ≥ ${ziTarget})`;
+                            status4.className = "kpi-strip-sub text-success";
+                        } else {
+                            status4.innerHTML = `<i class="bi bi-arrow-down-right"></i> ↓ ${Math.abs(selisihZi)} dari target ${ziTarget}`;
+                            status4.className = "kpi-strip-sub text-danger";
                         }
                     }
                 }
