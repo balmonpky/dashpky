@@ -31,6 +31,7 @@
             background-image: linear-gradient(135deg, rgba(224, 242, 254, 0.8) 0%, rgba(186, 230, 253, 0.7) 100%);
             color: #334155;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
         .navbar-custom {
@@ -49,6 +50,7 @@
             justify-content: center;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
             transition: transform 0.3s;
+            flex-shrink: 0;
         }
         .logo-container:hover {
             transform: scale(1.08);
@@ -85,6 +87,7 @@
             object-fit: cover;
             border-radius: 6px;
             border: 1px solid #cbd5e1;
+            flex-shrink: 0;
         }
 
         /* Efek Transparan (Glassmorphism) pada Card */
@@ -96,6 +99,7 @@
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(8px);
             border-left: 5px solid var(--primary-blue);
+            height: 100%;
         }
         .stat-card:hover {
             transform: translateY(-3px);
@@ -117,6 +121,7 @@
             font-weight: 600;
             color: #64748b;
             transition: all 0.2s;
+            white-space: nowrap;
         }
         .nav-pills .nav-link.active {
             background-color: var(--primary-blue);
@@ -147,6 +152,7 @@
             align-items: center;
             justify-content: center;
             box-shadow: 0 4px 10px rgba(15, 76, 129, 0.2);
+            flex-shrink: 0;
         }
 
         .table-custom {
@@ -181,69 +187,193 @@
         .cursor-pointer {
             cursor: pointer;
         }
-		/* PENGATURAN RESPONSIVITAS (HP, TABLET, LAPTOP)                            */
+
+        /* ======================================================================== */
+        /* PENGATURAN RESPONSIVITAS (HP, TABLET, LAPTOP)                            */
         /* ======================================================================== */
 
-        /* 1. Pengaturan untuk Layar HP Biasa (Lebar maksimal 576px) */
-        @media (max-width: 576px) {
-            /* Membuat Tab Menu Aplikasi bisa di-swipe/geser ke samping di layar sentuh */
+        /* 1. Pengaturan untuk Layar Tablet / HP Layar Besar (Lebar maksimal 768px) */
+        @media (max-width: 768px) {
+            .navbar-custom {
+                padding: 0.65rem 1rem;
+            }
+            .navbar-brand {
+                max-width: 68%;
+            }
+            .navbar-brand span {
+                font-size: 0.95rem !important;
+                line-height: 1.2;
+            }
+            .navbar-brand small {
+                font-size: 0.68rem !important;
+                display: block;
+                white-space: normal;
+            }
+            .logo-container {
+                width: 40px;
+                height: 40px;
+                margin-right: 0.65rem !important;
+            }
+            .logo-container img {
+                width: 32px;
+                height: 32px;
+            }
+
+            /* Scroll horizontal untuk Tab Menu (nav-pills & nav-tabs) */
+            #mainTab.nav-pills,
             .nav-tabs {
                 flex-wrap: nowrap !important;
                 overflow-x: auto !important;
                 overflow-y: hidden !important;
-                white-space: nowrap !important;
                 -webkit-overflow-scrolling: touch;
-                border-bottom: 2px solid #e2e8f0;
-                padding-bottom: 5px;
+                gap: 0.4rem !important;
+                padding: 0.45rem !important;
             }
-            
-            /* Mempercantik scrollbar pada tab menu di HP */
-            .nav-tabs::-webkit-scrollbar { height: 4px; }
-            .nav-tabs::-webkit-scrollbar-track { background: #f8fafc; }
-            .nav-tabs::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+            #mainTab.nav-pills::-webkit-scrollbar,
+            .nav-tabs::-webkit-scrollbar {
+                height: 4px;
+            }
+            #mainTab.nav-pills::-webkit-scrollbar-thumb,
+            .nav-tabs::-webkit-scrollbar-thumb {
+                background: #94a3b8;
+                border-radius: 4px;
+            }
+            #mainTab.nav-pills .nav-link {
+                padding: 0.5rem 0.85rem;
+                font-size: 0.82rem;
+            }
+
+            /* Jarak Card Statistik & Card Konten lebih proporsional */
+            .card-custom {
+                padding: 1.15rem !important;
+                border-radius: 14px;
+            }
+            .stat-card {
+                padding: 0.85rem !important;
+            }
+            .stat-card .rounded-circle {
+                padding: 0.6rem !important;
+                margin-right: 0.65rem !important;
+            }
+            .stat-card .rounded-circle i {
+                font-size: 1.25rem !important;
+            }
+            .stat-card h3 {
+                font-size: 1.35rem !important;
+            }
+            .stat-card .small {
+                font-size: 0.72rem !important;
+            }
+
+            /* Agar gambar perangkat di tabel tidak terlalu memakan tempat */
+            .device-img-sm {
+                width: 40px;
+                height: 40px;
+            }
+            .device-img-thumbnail {
+                width: 68px;
+                height: 68px;
+            }
+
+            /* Modal Print Berita Acara padding lebih rapat di tablet/HP */
+            #printableArea {
+                padding: 1.25rem !important;
+            }
+        }
+
+        /* 2. Pengaturan untuk Layar HP Biasa (Lebar maksimal 576px) */
+        @media (max-width: 576px) {
+            .navbar-custom .container-fluid {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .navbar-brand {
+                max-width: 100%;
+                margin-right: 0;
+            }
+            .navbar-custom .d-flex.align-items-center.gap-3 {
+                width: 100%;
+                justify-content: flex-end;
+                gap: 0.5rem !important;
+            }
+            .navbar-custom .btn {
+                padding: 0.3rem 0.65rem;
+                font-size: 0.78rem !important;
+                margin-left: 0 !important;
+            }
+
+            /* Header dalam form peminjaman agar tidak berdesakan */
+            #form-pane .d-flex.justify-content-between.align-items-center {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            /* Input group Nomor Surat Tugas agar wrap rapi di layar HP */
+            #form-pane .input-group,
+            #modalEditLoanItems .input-group {
+                flex-wrap: wrap;
+            }
+            #form-pane .input-group > *,
+            #modalEditLoanItems .input-group > * {
+                flex: 1 1 auto;
+                max-width: 100% !important;
+                min-width: 75px;
+                border-radius: 0 !important;
+            }
+            #form-pane .input-group-text,
+            #modalEditLoanItems .input-group-text {
+                font-size: 0.78rem;
+                padding: 0.45rem 0.6rem;
+                justify-content: center;
+            }
+
+            /* Tombol Reset & Proses Peminjaman full-width di HP */
+            #loanForm .d-flex.justify-content-end.gap-2 {
+                flex-direction: column-reverse;
+            }
+            #loanForm .d-flex.justify-content-end.gap-2 .btn {
+                width: 100%;
+            }
 
             /* Mengecilkan ukuran huruf di tabel agar muat banyak di HP */
-            .table-custom th, .table-custom td {
-                font-size: 0.85rem !important;
+            .table-custom th,
+            .table-custom td {
+                font-size: 0.78rem !important;
                 padding: 0.5rem !important;
             }
 
-            /* Mengecilkan judul di Dashboard */
-            .welcome-section h2 { font-size: 1.3rem !important; }
-            .welcome-section p { font-size: 0.9rem !important; }
-
-            /* Menyesuaikan ukuran tombol Shortcut di Dashboard */
-            .shortcut-card { padding: 1rem 0.5rem; }
-            .icon-wrapper { width: 50px; height: 50px; font-size: 1.3rem; }
-            
             /* Form input lebih pas di jari */
-            .form-control, .form-select, .btn { font-size: 0.9rem !important; }
-        }
+            .form-control,
+            .form-select,
+            .btn {
+                font-size: 0.85rem !important;
+            }
 
-        /* 2. Pengaturan untuk Layar Tablet / HP Layar Besar (Lebar maksimal 768px) */
-        @media (max-width: 768px) {
-            /* Mengecilkan logo dan tulisan di Navbar Atas */
-            .navbar-brand span { font-size: 1.1rem !important; }
-            .navbar-brand small { font-size: 0.75rem !important; }
-            .logo-container { width: 45px; height: 45px; }
-            .logo-container img { width: 35px; height: 35px; }
-            
-            /* Menyembunyikan nama user di layar sempit agar tombol Logout tidak terdorong */
-            #userWelcome { display: none !important; }
+            /* Profile card peminjam */
+            .peminjam-profile-card {
+                padding: 0.8rem;
+                gap: 0.75rem;
+            }
+            .user-avatar-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
 
-            /* Jarak Card Statistik dan Chart lebih rapat */
-            .chart-box { padding: 1rem; }
-            .card-custom { padding: 1.5rem !important; }
-            
-            /* Agar gambar perangkat di tabel tidak terlalu memakan tempat */
-            .device-img-sm { width: 40px; height: 40px; }
+            /* Modal preview perangkat */
+            #modalDevice .d-flex.align-items-center.gap-3 {
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
         }
 
         /* 3. Pengaturan Khusus untuk Layar Sangat Kecil (Lebar maksimal 400px) */
         @media (max-width: 400px) {
-            .navbar-brand span { font-size: 0.95rem !important; }
-            .navbar-custom { padding: 0.8rem 1rem; }
+            .navbar-brand span { font-size: 0.85rem !important; }
+            .stat-card h3 { font-size: 1.2rem !important; }
+            .stat-card .rounded-circle { padding: 0.45rem !important; }
         }
+
    /* ========================================================================
    TEMA SARPRAS (BRIGHT CORPORATE BLUE) KHUSUS MENU FORM PEMINJAMAN
    (Tidak mengubah rule/fungsi JS yang sudah ada)
@@ -323,6 +453,7 @@
     padding: 2px 6px;
     border-radius: 5px;
     border: 1px solid #bae6fd;
+    word-break: break-word;
 }
 
 /* Kartu preview peminjam & catatan kosong */
@@ -352,7 +483,7 @@
     background: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
     border-radius: 12px !important;
-    overflow: hidden;
+    overflow-x: auto;
 }
 #form-pane .table {
     color: #334155 !important;
@@ -364,6 +495,7 @@
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.4px;
+    white-space: nowrap;
 }
 #form-pane .table tbody td {
     border-color: #e2e8f0 !important;
@@ -447,7 +579,7 @@
     <div class="container-fluid px-lg-4 mb-5">
         
         <!-- DASHBOARD STATISTIK -->
-        <div class="row g-3 mb-4" id="dashboardStatsRow">
+        <div class="row g-2 g-md-3 mb-4" id="dashboardStatsRow">
             <div class="col-6 col-lg-3">
                 <div class="card stat-card p-3">
                     <div class="d-flex align-items-center">
@@ -781,7 +913,7 @@
                             <h4 class="fw-bold text-primary mb-1"><i class="bi bi-people-fill me-2 icn-peg"></i>Database Pegawai</h4>
                             <p class="text-muted small mb-0">Daftar seluruh pegawai Balai Monitor SFR Kelas II Palangkaraya.</p>
                         </div>
-                        <div class="d-flex gap-2">
+                        <div class="d-flex gap-2 flex-wrap">
                             <label class="btn btn-outline-success btn-sm fw-semibold mb-0 cursor-pointer">
                                 <i class="bi bi-file-earmark-excel me-1"></i>Import Excel
                                 <input type="file" id="excelPegawaiInput" accept=".xlsx, .xls, .csv" class="d-none" onchange="importExcelPegawai(event)">
@@ -847,7 +979,7 @@
             <!-- PANEL LOG PEMINJAMAN DENGAN SURAT TUGAS -->
             <div class="tab-pane fade" id="pinjam-pane" role="tabpanel">
                 <div class="card card-custom p-4">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
                         <div>
                             <h4 class="fw-bold text-primary mb-1"><i class="bi bi-clock-history me-2 icn-log"></i>Log & Riwayat Peminjaman</h4>
                             <p class="text-muted small mb-0">Daftar peminjaman perangkat beserta nomor surat tugas dan kondisi fisik.</p>
@@ -1139,12 +1271,14 @@
                         <div class="col-12"><strong>Waktu Realisasi Pengembalian:</strong> <span id="printWaktuPengembalian">-</span></div>
                     </div>
                     <h6 class="fw-bold border-bottom pb-2 mt-4 small text-uppercase">Daftar Perangkat SMFR yang Dipinjam & Kondisi Fisik:</h6>
-                    <table class="table table-sm table-bordered align-middle mt-2 small">
-                        <thead class="table-light">
-                            <tr><th>No</th><th>Foto</th><th>NUP</th><th>Nama Perangkat</th><th>Merk & Type</th><th>Kondisi Awal</th><th>Kondisi Akhir</th><th>Lokasi Storage</th></tr>
-                        </thead>
-                        <tbody id="printDeviceTableBody"></tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered align-middle mt-2 small">
+                            <thead class="table-light">
+                                <tr><th>No</th><th>Foto</th><th>NUP</th><th>Nama Perangkat</th><th>Merk & Type</th><th>Kondisi Awal</th><th>Kondisi Akhir</th><th>Lokasi Storage</th></tr>
+                            </thead>
+                            <tbody id="printDeviceTableBody"></tbody>
+                        </table>
+                    </div>
 						<!-- ================= REDAKSI PERJANJIAN PEMINJAMAN ================= -->
 						<div style="font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.5; text-align: justify; margin-top: 20px; margin-bottom: 30px;">
     					<p style="text-indent: 40px; margin-bottom: 8px;">
@@ -1674,12 +1808,12 @@
             }
 
             container.innerHTML = filteredPeg.map((p) => `
-                <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3">
+                <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3 gap-2">
                     <div>
                         <strong class="text-primary">${p.NAMA}</strong>
                         <br><small class="text-muted">NIP: <strong>${p.NIP}</strong> | Jabatan: ${p.JABATAN}</small>
                     </div>
-                    <button type="button" class="btn btn-sm btn-primary fw-bold" onclick='selectPegawaiForForm(${JSON.stringify(p)})'>
+                    <button type="button" class="btn btn-sm btn-primary fw-bold flex-shrink-0" onclick='selectPegawaiForForm(${JSON.stringify(p)})'>
                         <i class="bi bi-check-lg me-1"></i>Pilih
                     </button>
                 </div>
@@ -1737,15 +1871,15 @@
                 let tombolAksi = '';
 
                 if (isRusak) {
-                    tombolAksi = `<button type="button" class="btn btn-danger btn-sm" disabled><i class="bi bi-x-circle me-1"></i>Rusak</button>`;
+                    tombolAksi = `<button type="button" class="btn btn-danger btn-sm flex-shrink-0" disabled><i class="bi bi-x-circle me-1"></i>Rusak</button>`;
                 } else if (d.isBorrowed) {
-                    tombolAksi = `<button type="button" class="btn btn-warning btn-sm text-dark" disabled><i class="bi bi-hourglass-split me-1"></i>Dipinjam</button>`;
+                    tombolAksi = `<button type="button" class="btn btn-warning btn-sm text-dark flex-shrink-0" disabled><i class="bi bi-hourglass-split me-1"></i>Dipinjam</button>`;
                 } else {
-                    tombolAksi = `<button type="button" class="btn btn-sm btn-primary fw-bold" onclick="addDeviceToFormSelection('${d.id}')"><i class="bi bi-plus-lg me-1"></i>Pilih</button>`;
+                    tombolAksi = `<button type="button" class="btn btn-sm btn-primary fw-bold flex-shrink-0" onclick="addDeviceToFormSelection('${d.id}')"><i class="bi bi-plus-lg me-1"></i>Pilih</button>`;
                 }
 
                 return `
-                <div class="list-group-item list-group-item-action d-flex align-items-center justify-content-between p-3">
+                <div class="list-group-item list-group-item-action d-flex align-items-center justify-content-between p-3 gap-2">
                     <div class="d-flex align-items-center gap-3">
                         <img src="${getDeviceImage(d.foto)}" class="device-img-sm" alt="Foto">
                         <div>
@@ -2129,7 +2263,7 @@
             const container = document.getElementById('returnDeviceListContainer');
             container.innerHTML = log.perangkatList.map((d) => `
                 <div class="card p-2 mb-2 bg-light border">
-                    <div class="row align-items-center">
+                    <div class="row align-items-center g-2">
                         <div class="col-md-7 d-flex align-items-center gap-3">
                             <img src="${getDeviceImage(d.foto)}" class="device-img-sm" alt="Foto">
                             <div>
@@ -2272,7 +2406,7 @@
         function renderEditLoanItemsContainer(log) {
             const container = document.getElementById('editLoanItemsContainer');
             container.innerHTML = log.perangkatList.map((d, idx) => `
-                <div class="d-flex align-items-center justify-content-between p-2 mb-2 bg-light border rounded">
+                <div class="d-flex align-items-center justify-content-between p-2 mb-2 bg-light border rounded gap-2">
                     <div class="d-flex align-items-center gap-3">
                         <img src="${getDeviceImage(d.foto)}" class="device-img-sm" alt="Foto">
                         <div>
@@ -2280,7 +2414,7 @@
                             <small class="text-muted">${d.merk} ${d.type} - Kondisi: ${d.kondisiAwal || d.kondisi}</small>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeDeviceFromEditLoan(${idx})">
+                    <button type="button" class="btn btn-outline-danger btn-sm flex-shrink-0" onclick="removeDeviceFromEditLoan(${idx})">
                         <i class="bi bi-trash"></i> Hapus
                     </button>
                 </div>
@@ -2325,7 +2459,7 @@
             }
 
             list.innerHTML = items.map(d => `
-                <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2 px-3">
+                <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2 px-3 gap-2">
                     <div class="d-flex align-items-center gap-2">
                         <img src="${getDeviceImage(d.foto)}" class="device-img-sm" alt="Foto">
                         <div>
@@ -2333,7 +2467,7 @@
                             <br><small class="text-muted">${d.merk} ${d.type}</small>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" onclick="selectDeviceToAddToLoan('${d.id}')">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold flex-shrink-0" onclick="selectDeviceToAddToLoan('${d.id}')">
                         <i class="bi bi-plus-lg"></i> Tambah
                     </button>
                 </div>
@@ -2367,15 +2501,15 @@
                 let tombolAksi = '';
 
                 if (isRusak) {
-                    tombolAksi = `<button type="button" class="btn btn-danger btn-sm" disabled><i class="bi bi-x-circle me-1"></i>Rusak</button>`;
+                    tombolAksi = `<button type="button" class="btn btn-danger btn-sm flex-shrink-0" disabled><i class="bi bi-x-circle me-1"></i>Rusak</button>`;
                 } else if (d.isBorrowed) {
-                    tombolAksi = `<button type="button" class="btn btn-warning btn-sm text-dark" disabled><i class="bi bi-hourglass-split me-1"></i>Dipinjam</button>`;
+                    tombolAksi = `<button type="button" class="btn btn-warning btn-sm text-dark flex-shrink-0" disabled><i class="bi bi-hourglass-split me-1"></i>Dipinjam</button>`;
                 } else {
-                    tombolAksi = `<button type="button" class="btn btn-sm btn-outline-primary fw-bold" onclick="selectDeviceToAddToLoan('${d.id}')"><i class="bi bi-plus-lg me-1"></i>Tambah</button>`;
+                    tombolAksi = `<button type="button" class="btn btn-sm btn-outline-primary fw-bold flex-shrink-0" onclick="selectDeviceToAddToLoan('${d.id}')"><i class="bi bi-plus-lg me-1"></i>Tambah</button>`;
                 }
 
                 return `
-                <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2 px-3">
+                <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2 px-3 gap-2">
                     <div class="d-flex align-items-center gap-2">
                         <img src="${getDeviceImage(d.foto)}" class="device-img-sm" alt="Foto">
                         <div>
@@ -2743,7 +2877,7 @@ function renderPerangkatRusakTable() {
         function renderEditLoanItemsContainer() {
             const container = document.getElementById('editLoanItemsContainer');
             container.innerHTML = tempEditPerangkatList.map((d, idx) => `
-                <div class="d-flex align-items-center justify-content-between p-2 mb-2 bg-light border rounded">
+                <div class="d-flex align-items-center justify-content-between p-2 mb-2 bg-light border rounded gap-2">
                     <div class="d-flex align-items-center gap-3">
                         <img src="${getDeviceImage(d.foto)}" class="device-img-sm" alt="Foto">
                         <div>
@@ -2751,7 +2885,7 @@ function renderPerangkatRusakTable() {
                             <small class="text-muted">${d.merk} ${d.type} - Kondisi: ${d.kondisiAwal || d.kondisi}</small>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeDeviceFromEditLoan(${idx})">
+                    <button type="button" class="btn btn-outline-danger btn-sm flex-shrink-0" onclick="removeDeviceFromEditLoan(${idx})">
                         <i class="bi bi-trash"></i> Hapus
                     </button>
                 </div>
