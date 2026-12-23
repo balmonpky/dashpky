@@ -136,6 +136,13 @@
             border-left-color: #38bdf8;
         }
 
+        .sidebar-menu .menu-link.active {
+            background: rgba(56, 189, 248, 0.2);
+            color: #ffffff;
+            border-left-color: #38bdf8;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+        }
+
         .sidebar-menu .menu-icon {
             font-size: 1.35rem;
             min-width: 32px;
@@ -229,33 +236,26 @@
             gap: 5px;
             line-height: 1.35;
         }
-        /* Active State Sidebar Lebih Tegas */
-.sidebar-menu .menu-link.active {
-    background: rgba(56, 189, 248, 0.2);
-    color: #ffffff;
-    border-left-color: #38bdf8;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-}
 
-/* Tooltip ApexCharts Solid & Mudah Dibaca */
-.apexcharts-tooltip {
-    background: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
-    box-shadow: 0 10px 25px rgba(15, 76, 129, 0.16) !important;
-    border-radius: 10px !important;
-    color: #1e293b !important;
-    opacity: 1 !important;
-}
-.apexcharts-tooltip-title {
-    background: #f1f5f9 !important;
-    border-bottom: 1px solid #e2e8f0 !important;
-    font-weight: 700 !important;
-    color: #0f4c81 !important;
-}
-.apexcharts-legend-text {
-    font-size: 11.5px !important;
-    color: #334155 !important;
-}
+        /* Tooltip ApexCharts Solid & Mudah Dibaca */
+        .apexcharts-tooltip {
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: 0 10px 25px rgba(15, 76, 129, 0.16) !important;
+            border-radius: 10px !important;
+            color: #1e293b !important;
+            opacity: 1 !important;
+        }
+        .apexcharts-tooltip-title {
+            background: #f1f5f9 !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            font-weight: 700 !important;
+            color: #0f4c81 !important;
+        }
+        .apexcharts-legend-text {
+            font-size: 11.5px !important;
+            color: #334155 !important;
+        }
 
         /* CHART CONTAINER CARDS */
         .chart-card-enterprise {
@@ -341,32 +341,31 @@
         @media (max-width: 768px) {
             .main-wrapper { margin-left: 0; padding: 1rem; }
             .footer-custom { margin-left: 0; }
-            /* Sidebar tetap ada, tersembunyi di kiri & muncul saat dibuka */
-    .sidebar-autohide {
-        display: flex;
-        width: var(--sidebar-expanded-width);
-        transform: translateX(-100%);
-        transition: transform 0.3s ease;
-    }
-    .sidebar-autohide.mobile-open {
-        transform: translateX(0);
-    }
-    .sidebar-autohide .sidebar-header,
-    .sidebar-autohide .menu-text {
-        opacity: 1;
-    }
-}
+            .sidebar-autohide {
+                display: flex;
+                width: var(--sidebar-expanded-width);
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar-autohide.mobile-open {
+                transform: translateX(0);
+            }
+            .sidebar-autohide .sidebar-header,
+            .sidebar-autohide .menu-text {
+                opacity: 1;
+            }
+        }
 
-.sidebar-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.45);
-    z-index: 1035;
-}
-.sidebar-backdrop.show {
-    display: block;
-}
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 1035;
+        }
+        .sidebar-backdrop.show {
+            display: block;
+        }
     </style>
 </head>
 <body>
@@ -374,20 +373,20 @@
     <!-- NAVBAR HEADER -->
     <nav class="navbar navbar-dark navbar-custom sticky-top">
         <div class="container-fluid px-3 d-flex justify-content-between align-items-center">
-    <div class="d-flex align-items-center">
-        <button class="btn btn-outline-light btn-sm d-md-none me-2" type="button" onclick="toggleMobileSidebar()" aria-label="Buka Menu">
-            <i class="bi bi-list fs-5"></i>
-        </button>
-        <a class="navbar-brand d-flex align-items-center fw-bold m-0" href="#">
-            <div class="logo-container me-3">
-                <img src="../Logo Balmon Palangkaraya fix.png" alt="Logo Balmon" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/94/Logo_Kementerian_Komunikasi_dan_Informatika_Republik_Indonesia.png'">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-outline-light btn-sm d-md-none me-2" type="button" onclick="toggleMobileSidebar()" aria-label="Buka Menu">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <a class="navbar-brand d-flex align-items-center fw-bold m-0" href="#">
+                    <div class="logo-container me-3">
+                        <img src="../Logo Balmon Palangkaraya fix.png" alt="Logo Balmon" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/94/Logo_Kementerian_Komunikasi_dan_Informatika_Republik_Indonesia.png'">
+                    </div>
+                    <div class="d-none d-sm-block">
+                        <span class="text-white d-block fs-6 tracking-wide">ENTERPRISE KPI DASHBOARD SARPRAS &amp; LAYANAN</span>
+                        <small class="text-warning fw-semibold" style="font-size: 0.75rem;">BALMON SFR KELAS II PALANGKARAYA</small>
+                    </div>
+                </a>
             </div>
-            <div class="d-none d-sm-block">
-                <span class="text-white d-block fs-6 tracking-wide">ENTERPRISE KPI DASHBOARD SARPRAS &amp; LAYANAN</span>
-                <small class="text-warning fw-semibold" style="font-size: 0.75rem;">BALMON SFR KELAS II PALANGKARAYA</small>
-            </div>
-        </a>
-    </div>
             
             <div class="d-flex align-items-center gap-2">
                 <a href="../index.html" class="btn btn-outline-light btn-sm fw-bold rounded-pill px-3 shadow-sm">
@@ -570,29 +569,29 @@
 
             <!-- MAIN GRID ROW 1 -->
             <div class="row g-3 mb-4">
-                <!-- CHART 1: REVENUE & SERVICE GROWTH -->
+                <!-- CHART 1: TREN LAYANAN & DISTRIBUSI ISR -->
                 <div class="col-lg-5">
                     <div class="chart-card-enterprise">
                         <div class="chart-card-header">
                             <div class="chart-card-title">
                                 <i class="bi bi-graph-up-arrow"></i>
-                                <span>SERVICE &amp; REVENUE GROWTH (<span id="lblChartLineTahun">2026</span>)</span>
+                                <span>TREN LAYANAN &amp; DISTRIBUSI ISR (<span id="lblChartLineTahun">2026</span>)</span>
                             </div>
-                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">Realtime Sync</span>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">Sinkronisasi Realtime</span>
                         </div>
                         <div id="chartWaveGrowth" style="min-height: 290px; flex-grow: 1;"></div>
                     </div>
                 </div>
 
-                <!-- CHART 2: ANGGARAN & INSPEKSI PERFORMANCE -->
+                <!-- CHART 2: TREN SLA & KONDISI ASET MONITORING -->
                 <div class="col-lg-4">
                     <div class="chart-card-enterprise">
                         <div class="chart-card-header">
                             <div class="chart-card-title">
-                                <i class="bi bi-bar-chart-line-fill"></i>
-                                <span>SERAPAN ANGGARAN 5 PROGRAM</span>
+                                <i class="bi bi-display"></i>
+                                <span>TREN SLA &amp; ASET MONITORING</span>
                             </div>
-                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">% Serapan</span>
+                            <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill">SMFR / SLA</span>
                         </div>
                         <div id="chartBarPerformance" style="min-height: 290px; flex-grow: 1;"></div>
                     </div>
@@ -606,99 +605,134 @@
                                 <i class="bi bi-pie-chart-fill"></i>
                                 <span>STATUS TAGIHAN BHP</span>
                             </div>
-                            <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill">SPP Log</span>
+                            <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill">Log SPP</span>
                         </div>
-                        <div id="chartDonutBhp" style="min-height: 220px;"></div>
-                        <div class="metric-box-sub mt-2 mb-0 d-flex justify-content-between align-items-center">
-                            <div>
-                                <small class="text-muted d-block fw-semibold" style="font-size:0.7rem;">TOTAL SURAT PENAGIHAN</small>
-                                <strong class="fs-6 text-primary" id="lblTotalBhpSurat">29 Surat SPP</strong>
+                        <div id="chartDonutBhp" style="min-height: 210px;"></div>
+                        <div class="metric-box-sub mt-2 mb-0">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <div>
+                                    <small class="text-muted d-block fw-semibold" style="font-size:0.68rem;">TOTAL SURAT PENAGIHAN</small>
+                                    <strong class="fs-6 text-primary" id="lblTotalBhpSurat">29 Surat SPP</strong>
+                                </div>
+                                <span class="badge bg-primary"><i class="bi bi-shield-check"></i> Aktif</span>
                             </div>
-                            <span class="badge bg-primary"><i class="bi bi-shield-check"></i> 100% Aktif</span>
+                            <div class="d-flex justify-content-between align-items-center pt-1 border-top" style="font-size: 0.72rem;">
+                                <span class="text-success fw-semibold" id="lblBhpPaidInfo">PAID: 0</span>
+                                <span class="text-danger fw-semibold" id="lblBhpNotPaidInfo">NOT PAID: 0</span>
+                            </div>
+                            <small class="text-muted d-block mt-1 fw-semibold" id="lblBhpTotalNilai" style="font-size:0.7rem;">Total Nilai: Rp 0</small>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- MAIN GRID ROW 2 (DIPERBAIKI: 4 KARTU SIMETRIS & PRESISI) -->
+            <!-- MAIN GRID ROW 2 -->
             <div class="row g-3 mb-4">
-                <!-- CHART 4: GAUGE IKM & IIPP -->
+                <!-- CHART 4: DUAL GAUGE IKM & IIPP SEJAJAR -->
                 <div class="col-md-6 col-xl-3">
                     <div class="chart-card-enterprise">
                         <div class="chart-card-header">
                             <div class="chart-card-title">
                                 <i class="bi bi-speedometer2"></i>
-                                <span>IKM &amp; IIPP SATISFACTION</span>
+                                <span>KEPUASAN IKM &amp; IIPP</span>
                             </div>
                             <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill" id="lblBadgeIippMini">IIPP 9.79</span>
                         </div>
-                        <div id="chartGaugeSatisfaction" style="min-height: 220px; display: flex; align-items: center; justify-content: center;"></div>
-                        <div class="text-center mt-auto pt-2 border-top border-light">
-                            <div class="fw-extrabold text-dark fs-5 lh-1 mb-1" id="lblIkmScoreLarge">3.94 / 4.00</div>
-                            <small class="text-success fw-semibold" id="lblIkmMutuDesc" style="font-size:0.75rem;">
-                                <i class="bi bi-patch-check-fill me-1"></i>Sangat Baik (Mutu Layanan A)
-                            </small>
+                        <div class="row g-2 align-items-center my-auto">
+                            <div class="col-6 text-center">
+                                <div id="chartGaugeSatisfaction" style="min-height: 170px; display: flex; align-items: center; justify-content: center;"></div>
+                                <div class="fw-bold text-dark small lh-1 mt-1" id="lblIkmScoreLarge">3.94 / 4.00</div>
+                                <small class="text-success fw-semibold d-block mt-1" id="lblIkmMutuDesc" style="font-size: 0.7rem;">
+                                    <i class="bi bi-patch-check-fill me-1"></i>Sangat Baik (A)
+                                </small>
+                            </div>
+                            <div class="col-6 text-center border-start border-light">
+                                <div id="chartGaugeIipp" style="min-height: 170px; display: flex; align-items: center; justify-content: center;"></div>
+                                <div class="fw-bold text-dark small lh-1 mt-1" id="lblIippScoreLarge">9.79 / 10.00</div>
+                                <small class="fw-semibold d-block mt-1" id="lblIippMutuDesc" style="font-size: 0.7rem; color: #0d9488;">
+                                    <i class="bi bi-shield-check me-1"></i>Sangat Baik
+                                </small>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- STAT BOX 5: RINGKASAN ANGGARAN & UNAR -->
+                <!-- STAT BOX 5: RINGKASAN CAPAIAN LENGKAP (ANGGARAN, MOTS/BIMTEK, ZI, UNAR) -->
                 <div class="col-md-6 col-xl-3">
-                    <div class="chart-card-enterprise gap-3">
-                        <div class="chart-card-header mb-0">
+                    <div class="chart-card-enterprise gap-2">
+                        <div class="chart-card-header mb-1">
                             <div class="chart-card-title">
                                 <i class="bi bi-clipboard2-data-fill"></i>
                                 <span>RINGKASAN CAPAIAN</span>
                             </div>
-                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">Ringkas</span>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">Semua Menu</span>
                         </div>
 
-                        <div class="summary-tile">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <div class="summary-tile-icon bg-primary-subtle text-primary">
+                        <div class="summary-tile py-2 px-3">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <div class="summary-tile-icon bg-primary-subtle text-primary" style="width:32px;height:32px;font-size:1rem;">
                                     <i class="bi bi-wallet2"></i>
                                 </div>
-                                <div>
-                                    <span class="text-muted fw-bold d-block" style="font-size: 0.68rem; letter-spacing:0.5px;">TOTAL REALISASI ANGGARAN</span>
-                                    <h4 class="fw-extrabold text-primary mb-0 lh-sm" id="lblTotalRealisasiAnggaran">Rp 646,5 Juta</h4>
+                                <div class="w-100">
+                                    <span class="text-muted fw-bold d-block" style="font-size: 0.65rem;">REALISASI ANGGARAN</span>
+                                    <div class="d-flex justify-content-between align-items-baseline">
+                                        <strong class="text-primary" id="lblTotalRealisasiAnggaran" style="font-size:0.95rem;">Rp 0 Juta</strong>
+                                        <small class="text-success fw-bold" id="lblSubBadgeRealisasi" style="font-size:0.68rem;">0%</small>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="progress mb-2" style="height: 8px; border-radius: 99px; background-color: #e2e8f0;">
-                                <div id="barTotalRealisasiAnggaran" class="progress-bar bg-success" role="progressbar" style="width: 79.8%; border-radius: 99px;"></div>
+                            <div class="progress" style="height: 6px; border-radius: 99px; background-color: #e2e8f0;">
+                                <div id="barTotalRealisasiAnggaran" class="progress-bar bg-success" role="progressbar" style="width: 0%; border-radius: 99px;"></div>
                             </div>
-                            <small class="text-success fw-semibold" id="lblSubBadgeRealisasi" style="font-size: 0.72rem;">79.8% dari Pagu Rp 810 Juta</small>
                         </div>
 
-                        <div class="summary-tile">
+                        <div class="summary-tile py-2 px-3">
                             <div class="d-flex align-items-center gap-2">
-                                <div class="summary-tile-icon bg-warning-subtle text-warning-emphasis">
-                                    <i class="bi bi-person-vcard-fill"></i>
+                                <div class="summary-tile-icon bg-info-subtle text-info" style="width:32px;height:32px;font-size:1rem;">
+                                    <i class="bi bi-truck-front-fill"></i>
                                 </div>
                                 <div>
-                                    <span class="text-muted fw-bold d-block" style="font-size: 0.68rem; letter-spacing:0.5px;">TOTAL PESERTA UNAR</span>
-                                    <h4 class="fw-extrabold text-dark mb-0 lh-sm" id="lblTotalPesertaUnar">112 Peserta</h4>
-                                    <small class="text-muted fw-medium" id="lblTotalSesiUnar" style="font-size:0.72rem;">0 Sesi Aktif s.d. Bulan Berjalan</small>
+                                    <span class="text-muted fw-bold d-block" style="font-size: 0.65rem;">MOTS &amp; BIMTEK</span>
+                                    <strong class="text-dark d-block lh-sm" id="lblSummaryMots" style="font-size:0.9rem;">0 ISR MOTS</strong>
+                                    <small class="text-muted" id="lblSummaryBimtek" style="font-size:0.68rem;">SRC: 0 | IKRAN: 0 Keg</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="summary-tile py-2 px-2 h-100" style="cursor:pointer;" onclick="window.location.href='zi.html'">
+                                    <span class="text-muted fw-bold d-block" style="font-size: 0.62rem;">NILAI ZI</span>
+                                    <strong class="text-primary fs-6 lh-sm" id="lblSummaryZi">93.34</strong>
+                                    <small class="text-success fw-semibold" id="lblSummaryZiTarget" style="font-size:0.65rem;">Target ≥ 75</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="summary-tile py-2 px-2 h-100">
+                                    <span class="text-muted fw-bold d-block" style="font-size: 0.62rem;">PESERTA UNAR</span>
+                                    <strong class="text-dark fs-6 lh-sm" id="lblTotalPesertaUnar">0 Peserta</strong>
+                                    <small class="text-muted" id="lblTotalSesiUnar" style="font-size:0.65rem;">0 Keg (Tgt 6)</small>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- CHART 6: ALOKASI PAGU ANGGARAN -->
+                <!-- CHART 6: ALOKASI PAGU & REALISASI 5 PROGRAM -->
                 <div class="col-md-6 col-xl-3">
                     <div class="chart-card-enterprise">
                         <div class="chart-card-header">
                             <div class="chart-card-title">
                                 <i class="bi bi-pie-chart"></i>
-                                <span>ALOKASI PAGU 5 PROGRAM</span>
+                                <span>PAGU &amp; REALISASI 5 PROGRAM</span>
                             </div>
-                            <span class="badge bg-secondary-subtle text-secondary border rounded-pill">Pagu Rp</span>
+                            <span class="badge bg-secondary-subtle text-secondary border rounded-pill">RAB / Rp</span>
                         </div>
-                        <div id="chartDonutBudget" style="min-height: 260px; flex-grow:1; display:flex; align-items:center; justify-content:center;"></div>
+                        <div id="chartDonutBudget" style="min-height: 250px; flex-grow:1; display:flex; align-items:center; justify-content:center;"></div>
                     </div>
                 </div>
 
-                <!-- CHART 7: TREN PESERTA UNAR -->
+                <!-- CHART 7: TREN PESERTA UNAR + KELULUSAN -->
                 <div class="col-md-6 col-xl-3">
                     <div class="chart-card-enterprise">
                         <div class="chart-card-header">
@@ -706,9 +740,9 @@
                                 <i class="bi bi-people-fill"></i>
                                 <span>TREN PESERTA UNAR</span>
                             </div>
-                            <span class="badge bg-warning-subtle text-warning-emphasis border rounded-pill">Bulanan</span>
+                            <span class="badge bg-warning-subtle text-warning-emphasis border rounded-pill" id="lblUnarKelulusanBadge">Lulus: 0%</span>
                         </div>
-                        <div id="chartWaveUnar" style="min-height: 260px; flex-grow:1;"></div>
+                        <div id="chartWaveUnar" style="min-height: 250px; flex-grow:1;"></div>
                     </div>
                 </div>
             </div>
@@ -980,6 +1014,7 @@
         let chartBarPerformance = null;
         let chartDonutBhp = null;
         let chartGaugeSatisfaction = null;
+        let chartGaugeIipp = null;
         let chartDonutBudget = null;
         let chartWaveUnar = null;
 
@@ -1157,7 +1192,6 @@
                 return { unar: 0, src: 0, ikran: 0, isrMots: 0, total: 0, target: SOR_TOTAL_TARGET, persen: 0 };
             }
 
-            // 1. Jumlah capaian Pelaksanaan Kegiatan UNAR s.d. bulan berjalan (Target: 6)
             let unarKegiatan = 0;
             if (data.unar_detail && Array.isArray(data.unar_detail.months)) {
                 data.unar_detail.months.forEach(m => {
@@ -1171,8 +1205,6 @@
             }
 
             const mots = data.mots_detail || {};
-
-            // 2 & 3. Jumlah capaian Pelaksanaan Bimtek SRC (Target: 1) & IKRAN (Target: 1)
             let srcKegiatan = 0;
             let ikranKegiatan = 0;
 
@@ -1188,7 +1220,6 @@
                 ikranKegiatan = Math.round(toNumber(mots.capaian_ikran, 0));
             }
 
-            // Fallback: deteksi dari daftar peserta_bimtek jika field jumlah kegiatan belum diset
             if ((srcKegiatan === 0 || ikranKegiatan === 0) && Array.isArray(mots.peserta_bimtek) && mots.peserta_bimtek.length > 0) {
                 const srcSessions = new Set();
                 const ikranSessions = new Set();
@@ -1207,7 +1238,6 @@
                 if (ikranKegiatan === 0 && ikranSessions.size > 0) ikranKegiatan = ikranSessions.size;
             }
 
-            // 4. Jumlah capaian ISR dari menu MOTS s.d. bulan berjalan (Target: 4)
             let isrMotsCount = 0;
             if (Array.isArray(mots.isr_diterbitkan)) {
                 isrMotsCount = mots.isr_diterbitkan.length;
@@ -1233,223 +1263,227 @@
 
         // ==================== GRAFIK DASBOR ====================
         function initEnterpriseCharts() {
-    const optionsGrowth = {
-        series: [
-            { name: "Total Konsultasi ISR", data: [63, 72, 73, 107, 82, 93, 98, 104, 115, 0, 0, 0] },
-            { name: "ISR Terdistribusi", data: [42, 50, 55, 78, 60, 68, 72, 80, 88, 0, 0, 0] }
-        ],
-        chart: {
-            type: 'area',
-            height: 290,
-            toolbar: { show: false },
-            dropShadow: { enabled: true, color: '#0f4c81', top: 6, left: 0, blur: 5, opacity: 0.12 }
-        },
-        colors: ['#0f4c81', '#0d9488'],
-        stroke: { curve: 'smooth', width: 3 },
-        fill: {
-            type: 'gradient',
-            gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.04, stops: [0, 95, 100] }
-        },
-        xaxis: {
-            categories: bulanList,
-            labels: { style: { fontSize: '11.5px', fontWeight: 600, colors: '#475569' } }
-        },
-        grid: { borderColor: '#f1f5f9', padding: { bottom: 8, left: 8, right: 8 } },
-        tooltip: { theme: 'light', shared: true, intersect: false },
-        legend: { position: 'top', horizontalAlign: 'right', fontWeight: 600, fontSize: '12px' }
-    };
-    chartWaveGrowth = new ApexCharts(document.querySelector("#chartWaveGrowth"), optionsGrowth);
-    chartWaveGrowth.render();
+            const optionsGrowth = {
+                series: [
+                    { name: "Total Konsultasi ISR", data: [63, 72, 73, 107, 82, 93, 98, 104, 115, 0, 0, 0] },
+                    { name: "ISR Terdistribusi", data: [42, 50, 55, 78, 60, 68, 72, 80, 88, 0, 0, 0] }
+                ],
+                chart: {
+                    type: 'area',
+                    height: 290,
+                    toolbar: { show: false },
+                    dropShadow: { enabled: true, color: '#0f4c81', top: 6, left: 0, blur: 5, opacity: 0.12 }
+                },
+                colors: ['#0f4c81', '#0d9488'],
+                stroke: { curve: 'smooth', width: 3 },
+                fill: {
+                    type: 'gradient',
+                    gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.04, stops: [0, 95, 100] }
+                },
+                xaxis: {
+                    categories: bulanList,
+                    labels: { style: { fontSize: '11.5px', fontWeight: 600, colors: '#475569' } }
+                },
+                grid: { borderColor: '#f1f5f9', padding: { bottom: 8, left: 8, right: 8 } },
+                tooltip: { theme: 'light', shared: true, intersect: false },
+                legend: { position: 'top', horizontalAlign: 'right', fontWeight: 600, fontSize: '12px' }
+            };
+            chartWaveGrowth = new ApexCharts(document.querySelector("#chartWaveGrowth"), optionsGrowth);
+            chartWaveGrowth.render();
 
-    const optionsBar = {
-        series: [{
-            name: 'Persentase Serapan (%)',
-            data: [75.0, 87.5, 75.0, 80.0, 80.0]
-        }],
-        chart: {
-            type: 'bar',
-            height: 290,
-            toolbar: { show: false }
-        },
-        plotOptions: {
-            bar: {
-                borderRadius: 8,
-                columnWidth: '46%',
-                distributed: true,
-                dataLabels: { position: 'top' }
-            }
-        },
-        dataLabels: {
-            enabled: true,
-            formatter: (val) => `${val}%`,
-            offsetY: -22,
-            style: { fontSize: '12px', colors: ['#1e293b'], fontWeight: 700 }
-        },
-        // Palet warna harmonis: biru Balmon, biru cerah, hijau toska, biru langit, kuning hangat
-        colors: ['#0f4c81', '#0284c7', '#0d9488', '#38bdf8', '#f59e0b'],
-        xaxis: {
-            categories: ['UNAR', 'BHP', 'Inspeksi', 'Bimtek', 'Maritim'],
-            labels: { style: { fontSize: '12px', fontWeight: 600, colors: '#334155' } }
-        },
-        yaxis: {
-            max: 110,
-            tickAmount: 5,
-            labels: { formatter: (val) => `${Math.min(100, val)}%` }
-        },
-        annotations: {
-            yaxis: [{
-                y: 100,
-                borderColor: '#0d9488',
-                strokeDashArray: 4,
-                label: {
-                    borderColor: '#0d9488',
-                    style: { color: '#fff', background: '#0d9488', fontSize: '10px', fontWeight: 700 },
-                    text: 'Target 100%'
-                }
-            }]
-        },
-        tooltip: { theme: 'light', y: { formatter: (val) => `${val}%` } },
-        legend: { show: false }
-    };
-    chartBarPerformance = new ApexCharts(document.querySelector("#chartBarPerformance"), optionsBar);
-    chartBarPerformance.render();
+            // CHART 2: TREN SLA & ASET MONITORING
+            const optionsBar = {
+                series: [
+                    { name: 'SLA Total (%)', data: Array(12).fill(0) },
+                    { name: 'SLA Tetap (%)', data: Array(12).fill(0) },
+                    { name: 'SLA Bergerak (%)', data: Array(12).fill(0) }
+                ],
+                chart: {
+                    type: 'line',
+                    height: 290,
+                    toolbar: { show: false }
+                },
+                colors: ['#0f4c81', '#0284c7', '#0d9488'],
+                stroke: { curve: 'smooth', width: [3, 2, 2], dashArray: [0, 4, 0] },
+                markers: { size: [4, 3, 3] },
+                xaxis: {
+                    categories: bulanList,
+                    labels: { style: { fontSize: '11px', fontWeight: 600, colors: '#334155' } }
+                },
+                yaxis: {
+                    min: 0,
+                    max: 100,
+                    tickAmount: 5,
+                    labels: { formatter: (val) => `${Math.round(val)}%` }
+                },
+                annotations: {
+                    yaxis: [{
+                        y: 95,
+                        borderColor: '#f59e0b',
+                        strokeDashArray: 4,
+                        label: {
+                            borderColor: '#f59e0b',
+                            style: { color: '#fff', background: '#f59e0b', fontSize: '10px', fontWeight: 700 },
+                            text: 'Target 95%'
+                        }
+                    }]
+                },
+                tooltip: {
+                    theme: 'light',
+                    shared: true,
+                    intersect: false,
+                    y: { formatter: (val) => `${Number(val).toFixed(2)}%` }
+                },
+                legend: { position: 'top', horizontalAlign: 'right', fontSize: '11px', fontWeight: 600 },
+                grid: { borderColor: '#f1f5f9', padding: { bottom: 8, left: 6, right: 6 } }
+            };
+            chartBarPerformance = new ApexCharts(document.querySelector("#chartBarPerformance"), optionsBar);
+            chartBarPerformance.render();
 
-    const optionsDonutBhp = {
-        series: [16, 2, 0, 11],
-        labels: ['Tahunan', 'Perpanjangan', 'Tagihan Baru', 'Pengingat (SP)'],
-        chart: { type: 'donut', height: 225 },
-        colors: ['#0f4c81', '#0284c7', '#38bdf8', '#e11d48'],
-        legend: {
-            position: 'bottom',
-            fontSize: '11.5px',
-            fontWeight: 600,
-            itemMargin: { horizontal: 8, vertical: 3 }
-        },
-        dataLabels: { enabled: false },
-        tooltip: { theme: 'light' }
-    };
-    chartDonutBhp = new ApexCharts(document.querySelector("#chartDonutBhp"), optionsDonutBhp);
-    chartDonutBhp.render();
+            const optionsDonutBhp = {
+                series: [16, 2, 0, 11],
+                labels: ['Tahunan', 'Perpanjangan', 'Tagihan Baru', 'Pengingat (SP)'],
+                chart: { type: 'donut', height: 215 },
+                colors: ['#0f4c81', '#0284c7', '#38bdf8', '#e11d48'],
+                legend: {
+                    position: 'bottom',
+                    fontSize: '11.5px',
+                    fontWeight: 600,
+                    itemMargin: { horizontal: 8, vertical: 3 }
+                },
+                dataLabels: { enabled: false },
+                tooltip: { theme: 'light' }
+            };
+            chartDonutBhp = new ApexCharts(document.querySelector("#chartDonutBhp"), optionsDonutBhp);
+            chartDonutBhp.render();
 
-    const optionsGauge = {
-        series: [98.5],
-        labels: ['Skor IKM'],
-        chart: { type: 'radialBar', height: 215 },
-        plotOptions: {
-            radialBar: {
-                startAngle: -135,
-                endAngle: 135,
-                hollow: { size: '68%' },
-                track: { background: '#e2e8f0', strokeWidth: '97%' },
-                dataLabels: {
-                    name: { show: true, offsetY: -10, color: '#64748b', fontSize: '12px', fontWeight: 700 },
-                    value: {
-                        offsetY: 6,
-                        fontSize: '26px',
-                        fontWeight: 800,
-                        color: '#0f4c81',
-                        formatter: () => "3.94"
+            // GAUGE IKM (KIRI)
+            const optionsGauge = {
+                series: [98.5],
+                labels: ['IKM'],
+                chart: { type: 'radialBar', height: 175 },
+                plotOptions: {
+                    radialBar: {
+                        startAngle: -135,
+                        endAngle: 135,
+                        hollow: { size: '64%' },
+                        track: { background: '#e2e8f0', strokeWidth: '97%' },
+                        dataLabels: {
+                            name: { show: true, offsetY: -8, color: '#64748b', fontSize: '11px', fontWeight: 700 },
+                            value: { offsetY: 5, fontSize: '20px', fontWeight: 800, color: '#0f4c81', formatter: () => "3.94" }
+                        }
                     }
-                }
-            }
-        },
-        fill: {
-            type: 'gradient',
-            gradient: {
-                shade: 'dark',
-                type: 'horizontal',
-                gradientToColors: ['#0284c7'],
-                stops: [0, 100]
-            }
-        },
-        stroke: { lineCap: 'round' },
-        colors: ['#0f4c81']
-    };
-    chartGaugeSatisfaction = new ApexCharts(document.querySelector("#chartGaugeSatisfaction"), optionsGauge);
-    chartGaugeSatisfaction.render();
+                },
+                fill: { type: 'gradient', gradient: { shade: 'dark', type: 'horizontal', gradientToColors: ['#0284c7'], stops: [0, 100] } },
+                stroke: { lineCap: 'round' },
+                colors: ['#0f4c81']
+            };
+            chartGaugeSatisfaction = new ApexCharts(document.querySelector("#chartGaugeSatisfaction"), optionsGauge);
+            chartGaugeSatisfaction.render();
 
-    const optionsBudget = {
-        series: [150, 200, 180, 120, 160],
-        labels: ['UNAR (150 Jt)', 'BHP (200 Jt)', 'Inspeksi (180 Jt)', 'Bimtek (120 Jt)', 'Maritim (160 Jt)'],
-        chart: { type: 'donut', height: 265 },
-        colors: ['#0f4c81', '#0284c7', '#0d9488', '#38bdf8', '#f59e0b'],
-        legend: {
-            position: 'bottom',
-            fontSize: '11.5px',
-            fontWeight: 600,
-            itemMargin: { horizontal: 6, vertical: 3 }
-        },
-        plotOptions: {
-            pie: {
-                donut: {
-                    size: '65%',
-                    labels: {
-                        show: true,
-                        total: {
-                            show: true,
-                            label: 'Total Pagu',
-                            fontSize: '11px',
-                            color: '#64748b',
-                            formatter: (w) => {
-                                const tot = w.globals.seriesTotals.reduce((a, b) => a + b, 0);
-                                return `${tot.toFixed(1)} Jt`;
+            // GAUGE IIPP (KANAN)
+            const optionsGaugeIipp = {
+                series: [97.9],
+                labels: ['IIPP'],
+                chart: { type: 'radialBar', height: 175 },
+                plotOptions: {
+                    radialBar: {
+                        startAngle: -135,
+                        endAngle: 135,
+                        hollow: { size: '64%' },
+                        track: { background: '#e2e8f0', strokeWidth: '97%' },
+                        dataLabels: {
+                            name: { show: true, offsetY: -8, color: '#64748b', fontSize: '11px', fontWeight: 700 },
+                            value: { offsetY: 5, fontSize: '20px', fontWeight: 800, color: '#0d9488', formatter: () => "9.79" }
+                        }
+                    }
+                },
+                fill: { type: 'gradient', gradient: { shade: 'dark', type: 'horizontal', gradientToColors: ['#14b8a6'], stops: [0, 100] } },
+                stroke: { lineCap: 'round' },
+                colors: ['#0d9488']
+            };
+            chartGaugeIipp = new ApexCharts(document.querySelector("#chartGaugeIipp"), optionsGaugeIipp);
+            chartGaugeIipp.render();
+
+            const optionsBudget = {
+                series: [150, 200, 180, 120, 160],
+                labels: ['UNAR (150 Jt)', 'BHP (200 Jt)', 'Inspeksi (180 Jt)', 'Bimtek (120 Jt)', 'Maritim (160 Jt)'],
+                chart: { type: 'donut', height: 255 },
+                colors: ['#0f4c81', '#0284c7', '#0d9488', '#38bdf8', '#f59e0b'],
+                legend: {
+                    position: 'bottom',
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    itemMargin: { horizontal: 6, vertical: 3 }
+                },
+                plotOptions: {
+                    pie: {
+                        donut: {
+                            size: '65%',
+                            labels: {
+                                show: true,
+                                total: {
+                                    show: true,
+                                    label: 'Total Pagu',
+                                    fontSize: '11px',
+                                    color: '#64748b',
+                                    formatter: (w) => {
+                                        const tot = w.globals.seriesTotals.reduce((a, b) => a + b, 0);
+                                        return `${tot.toFixed(1)} Jt`;
+                                    }
+                                }
                             }
                         }
                     }
-                }
-            }
-        },
-        tooltip: { theme: 'light', y: { formatter: (val) => `Rp ${val} Juta` } },
-        dataLabels: { enabled: false }
-    };
-    chartDonutBudget = new ApexCharts(document.querySelector("#chartDonutBudget"), optionsBudget);
-    chartDonutBudget.render();
+                },
+                tooltip: { theme: 'light', y: { formatter: (val) => `Rp ${val} Juta` } },
+                dataLabels: { enabled: false }
+            };
+            chartDonutBudget = new ApexCharts(document.querySelector("#chartDonutBudget"), optionsBudget);
+            chartDonutBudget.render();
 
-    const optionsWaveUnar = {
-        series: [{ name: "Peserta UNAR", data: [15, 12, 18, 50, 14, 11, 16, 13, 13, 0, 0, 0] }],
-        chart: { type: 'area', height: 265, toolbar: { show: false } },
-        colors: ['#f59e0b'],
-        stroke: { curve: 'smooth', width: 3 },
-        fill: { type: 'gradient', gradient: { opacityFrom: 0.45, opacityTo: 0.05 } },
-        xaxis: {
-            categories: bulanList,
-            labels: { style: { fontSize: '11px', fontWeight: 600, colors: '#475569' } }
-        },
-        grid: { borderColor: '#f1f5f9', padding: { bottom: 12, left: 6, right: 6 } },
-        tooltip: { theme: 'light' },
-        legend: { show: false }
-    };
-    chartWaveUnar = new ApexCharts(document.querySelector("#chartWaveUnar"), optionsWaveUnar);
-    chartWaveUnar.render();
-}
+            const optionsWaveUnar = {
+                series: [{ name: "Peserta UNAR", data: [15, 12, 18, 50, 14, 11, 16, 13, 13, 0, 0, 0] }],
+                chart: { type: 'area', height: 255, toolbar: { show: false } },
+                colors: ['#f59e0b'],
+                stroke: { curve: 'smooth', width: 3 },
+                fill: { type: 'gradient', gradient: { opacityFrom: 0.45, opacityTo: 0.05 } },
+                xaxis: {
+                    categories: bulanList,
+                    labels: { style: { fontSize: '11px', fontWeight: 600, colors: '#475569' } }
+                },
+                grid: { borderColor: '#f1f5f9', padding: { bottom: 12, left: 6, right: 6 } },
+                tooltip: { theme: 'light' },
+                legend: { show: false }
+            };
+            chartWaveUnar = new ApexCharts(document.querySelector("#chartWaveUnar"), optionsWaveUnar);
+            chartWaveUnar.render();
+        }
 
         document.addEventListener('DOMContentLoaded', function() {
-    // 1. Sinkronkan label tahun di Dashboard & Judul Chart
-    const lblDash = document.getElementById('lblDashboardTahunActive');
-    const lblLine = document.getElementById('lblChartLineTahun');
-    if (lblDash) lblDash.textContent = activeDashboardYear;
-    if (lblLine) lblLine.textContent = activeDashboardYear;
+            const lblDash = document.getElementById('lblDashboardTahunActive');
+            const lblLine = document.getElementById('lblChartLineTahun');
+            if (lblDash) lblDash.textContent = activeDashboardYear;
+            if (lblLine) lblLine.textContent = activeDashboardYear;
 
-    // 2. Tandai 'active' pada dropdown Tahun di Dashboard sesuai tahun berjalan
-    document.querySelectorAll('#dropdownTahunDashboard + .dropdown-menu .dropdown-item').forEach(item => {
-        if (item.textContent.includes(activeDashboardYear)) {
-            item.classList.add('active');
-        } else {
-            item.classList.remove('active');
-        }
-    });
+            document.querySelectorAll('#dropdownTahunDashboard + .dropdown-menu .dropdown-item').forEach(item => {
+                if (item.textContent.includes(activeDashboardYear)) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
 
-    // 3. Sinkronkan dropdown Tahun & label pada Modal Import Master Excel
-    const selEditor = document.getElementById('selectTahunEditor');
-    if (selEditor) selEditor.value = selectedTahunEditor;
+            const selEditor = document.getElementById('selectTahunEditor');
+            if (selEditor) selEditor.value = selectedTahunEditor;
 
-    document.querySelectorAll('.lbl-tahun-active').forEach(el => {
-        el.textContent = selectedTahunEditor;
-    });
+            document.querySelectorAll('.lbl-tahun-active').forEach(el => {
+                el.textContent = selectedTahunEditor;
+            });
 
-    initEnterpriseCharts();
-    loadDataKinerjaRealtime(activeDashboardYear);
-});
+            initEnterpriseCharts();
+            loadDataKinerjaRealtime(activeDashboardYear);
+        });
 
         function changeDashboardYear(tahun, element) {
             activeDashboardYear = tahun;
@@ -1595,7 +1629,7 @@
             };
         }
 
-      // 2. SHEET MOTS (mulai baris 3 / index 2) + SHEET BIMTEK (mulai baris 2 / index 1)
+        // 2. SHEET MOTS (mulai baris 3 / index 2) + SHEET BIMTEK (mulai baris 2 / index 1)
         function parseSheetMots(workbook, existing) {
             const motsSheetName = findSheetName(workbook, ['MOTS']);
             const bimtekSheetName = findSheetName(workbook, ['BIMTEK']);
@@ -1606,7 +1640,6 @@
             const oldMots = (existing && existing.mots_detail) ? existing.mots_detail : {};
             const warnings = [];
 
-            // --- A. PARSE SHEET MOTS (Kolom A = Nama Perusahaan, mulai baris 3 / index 2) ---
             let listIsr = Array.isArray(oldMots.isr_diterbitkan) ? [...oldMots.isr_diterbitkan] : [];
             let monthlyCounts = Array.isArray(oldMots.isr_bulanan) && oldMots.isr_bulanan.length === 12
                 ? [...oldMots.isr_bulanan] : Array(12).fill(0);
@@ -1617,11 +1650,10 @@
                 listIsr = [];
                 monthlyCounts = Array(12).fill(0);
 
-                // Mulai baris 3 (index 2) sesuai ketentuan
                 for (let r = 2; r < rows.length; r++) {
                     const row = rows[r];
                     if (!row) continue;
-                    const perusahaan = cleanSingleLine(row[0]); // Kolom A: Nama Perusahaan
+                    const perusahaan = cleanSingleLine(row[0]);
                     if (!perusahaan) continue;
 
                     const kapal = cleanSingleLine(row[1]);
@@ -1653,7 +1685,6 @@
                 warnings.push('Sheet "MOTS" tidak ditemukan; data ISR existing di Firebase dipertahankan.');
             }
 
-            // --- B. PARSE SHEET BIMTEK (mulai baris 2 / index 1) ---
             let pesertaList = Array.isArray(oldMots.peserta_bimtek) ? [...oldMots.peserta_bimtek] : [];
             let bimtekSrcCount = oldMots.bimtek_src !== undefined ? Number(oldMots.bimtek_src) : 0;
             let bimtekIkranCount = oldMots.bimtek_ikran !== undefined ? Number(oldMots.bimtek_ikran) : 0;
@@ -1664,41 +1695,27 @@
             if (bimtekSheetName) {
                 const bRows = sheetToMatrix(workbook, bimtekSheetName);
                 pesertaList = [];
-                const uniqueDates = new Set(); // Tanggal sama pada Kolom E = 1 kegiatan SRC/IKRAN & 1 kegiatan IKRAN
-                let totalNamaCount = 0;        // Kolom B (NAMA)
-                let totalCallsignCount = 0;    // Kolom A (Callsign)
+                const uniqueDates = new Set();
+                let totalNamaCount = 0;
+                let totalCallsignCount = 0;
 
-                // Mulai baris 2 (index 1) sesuai ketentuan
                 for (let r = 1; r < bRows.length; r++) {
                     const row = bRows[r];
                     if (!row) continue;
 
-                    const callsign = cleanSingleLine(row[0]);  // Kolom A: Callsign
-                    const nama = cleanSingleLine(row[1]);      // Kolom B: NAMA
-                    const certNo = cleanSingleLine(row[2]);    // Kolom C: No. Sertifikat
-                    const pelatihan = cleanSingleLine(row[3]); // Kolom D: Nama Pelatihan / Jenis
-                    const rawTgl = row[4];                     // Kolom E: TANGGAL
+                    const callsign = cleanSingleLine(row[0]);
+                    const nama = cleanSingleLine(row[1]);
+                    const certNo = cleanSingleLine(row[2]);
+                    const pelatihan = cleanSingleLine(row[3]);
+                    const rawTgl = row[4];
                     const tglDisplay = (typeof rawTgl === 'number' && rawTgl > 20000)
                         ? formatDateDisplay(rawTgl)
                         : cleanSingleLine(rawTgl);
 
-                    // Lewati baris yang benar-benar kosong
                     if (!callsign && !nama && !tglDisplay) continue;
-
-                    // Hitung Jumlah IKRAN dari Kolom A (Callsign)
-                    if (callsign) {
-                        totalCallsignCount++;
-                    }
-
-                    // Hitung Jumlah Peserta Bimtek SRC/LRC & IKRAN dari Kolom B (NAMA)
-                    if (nama) {
-                        totalNamaCount++;
-                    }
-
-                    // Tanggal pelaksanaan pada Kolom E yang sama dihitung sebagai 1 kegiatan SRC/IKRAN dan 1 kegiatan IKRAN
-                    if (tglDisplay) {
-                        uniqueDates.add(tglDisplay.toLowerCase());
-                    }
+                    if (callsign) totalCallsignCount++;
+                    if (nama) totalNamaCount++;
+                    if (tglDisplay) uniqueDates.add(tglDisplay.toLowerCase());
 
                     pesertaList.push({
                         callsign: callsign || '-',
@@ -1710,12 +1727,11 @@
                     });
                 }
 
-                // Sesuai ketentuan:
-                bimtekSrcCount = uniqueDates.size;     // 1 per tanggal unik di Kolom E
-                bimtekIkranCount = uniqueDates.size;   // 1 per tanggal unik di Kolom E
-                pesertaSrcCount = totalNamaCount;      // Jumlah data Kolom B (NAMA)
-                pesertaIkranCount = totalNamaCount;    // Jumlah data Kolom B (NAMA)
-                jumlahIkranCount = totalCallsignCount; // Jumlah data Kolom A (Callsign)
+                bimtekSrcCount = uniqueDates.size;
+                bimtekIkranCount = uniqueDates.size;
+                pesertaSrcCount = totalNamaCount;
+                pesertaIkranCount = totalNamaCount;
+                jumlahIkranCount = totalCallsignCount;
             } else {
                 warnings.push('Sheet "BIMTEK" tidak ditemukan; data Bimtek existing di Firebase dipertahankan.');
             }
@@ -2754,22 +2770,12 @@
             };
         }
 
-
         // 9. SHEET ZI (LKE ZI Mandiri)
         function parseSheetZi(workbook, targetYear) {
             const sheetName = findSheetName(workbook, ['ZI', 'LKE ZI', 'ZONA INTEGRITAS']);
             if (!sheetName) return { found: false, title: 'Zona Integritas (ZI)', warnings: ['Sheet "ZI" tidak ditemukan.'] };
             const rows = sheetToMatrix(workbook, sheetName);
             if (rows.length < 4) return { found: false, sheetName, title: 'Zona Integritas (ZI)', warnings: ['Isi sheet ZI kosong atau tidak lengkap.'] };
-
-            const defaultAreas = [
-                'manajemen perubahan',
-                'penataan tatalaksana',
-                'penataan sistem manajemen sdm',
-                'penguatan akuntabilitas',
-                'penguatan pengawasan',
-                'peningkatan kualitas pelayanan publik'
-            ];
 
             function parsePercentFromText(sectionText, areaRegex) {
                 const m = sectionText.match(areaRegex);
@@ -2825,7 +2831,6 @@
                 const ketRaw = cleanStr(row[3]);
                 const laporanRaw = cleanSingleLine(row[4]) || '-';
 
-                // Pisahkan bagian Pengungkit, Reform, dan Hasil dari kolom Keterangan
                 const ketLower = ketRaw.toLowerCase();
                 const idxPeng = ketLower.indexOf('pengungkit');
                 const idxRef = ketLower.indexOf('reform');
@@ -2857,7 +2862,6 @@
                     pelayanan: hPelMatch ? toNumber(hPelMatch[1], 0) : 0
                 };
 
-                // Buat ringkasan singkat untuk tabel
                 let ringkasan = 'Belum ada pembaruan nilai';
                 if (ketRaw && ketRaw !== '-') {
                     ringkasan = ketRaw.replace(/\n+/g, '; ').replace(/\s+/g, ' ').trim();
@@ -2931,45 +2935,45 @@
             if (btnSave) btnSave.disabled = !anyChecked;
         }
 
-       function prosesAnalisisMasterExcel() {
-    const fileInput = document.getElementById('masterExcelFile');
-    if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
-        Swal.fire('Perhatian', 'Silakan pilih file Master Data Excel (.xlsx / .xls) terlebih dahulu.', 'warning');
-        return;
-    }
+        function prosesAnalisisMasterExcel() {
+            const fileInput = document.getElementById('masterExcelFile');
+            if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+                Swal.fire('Perhatian', 'Silakan pilih file Master Data Excel (.xlsx / .xls) terlebih dahulu.', 'warning');
+                return;
+            }
 
-    const file = fileInput.files[0];
-    const targetYear = parseInt(selectedTahunEditor, 10) || 2026;
-    const reader = new FileReader();
+            const file = fileInput.files[0];
+            const targetYear = parseInt(selectedTahunEditor, 10) || 2026;
+            const reader = new FileReader();
 
-    reader.onload = function(e) {
-        try {
-            const data = new Uint8Array(e.target.result);
-            const workbook = XLSX.read(data, { type: 'array', cellDates: false });
-            const existing = existingFirebaseDataCache || {};
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array', cellDates: false });
+                    const existing = existingFirebaseDataCache || {};
 
-            parsedMasterResult = {
-                fileName: file.name,
-                year: targetYear,
-                unar: parseSheetUnar(workbook, existing),
-                mots: parseSheetMots(workbook, existing),
-                bhp: parseSheetBhp(workbook),
-                perizinan: parseSheetPerizinan(workbook, existing, targetYear),
-                monitoring: parseSheetsMonitoring(workbook, existing, targetYear),
-                anggaran: parseSheetRealisasiAnggaran(workbook, existing),
-                anggaranFull: parseAllRealisasiAnggaranForRab(workbook), // <-- Dipindah ke sini
-                ikm: parseSheetIkmIipp(workbook, targetYear),
-                zi: parseSheetZi(workbook, targetYear)
+                    parsedMasterResult = {
+                        fileName: file.name,
+                        year: targetYear,
+                        unar: parseSheetUnar(workbook, existing),
+                        mots: parseSheetMots(workbook, existing),
+                        bhp: parseSheetBhp(workbook),
+                        perizinan: parseSheetPerizinan(workbook, existing, targetYear),
+                        monitoring: parseSheetsMonitoring(workbook, existing, targetYear),
+                        anggaran: parseSheetRealisasiAnggaran(workbook, existing),
+                        anggaranFull: parseAllRealisasiAnggaranForRab(workbook),
+                        ikm: parseSheetIkmIipp(workbook, targetYear),
+                        zi: parseSheetZi(workbook, targetYear)
+                    };
+
+                    renderMasterPreview(parsedMasterResult);
+                } catch (err) {
+                    console.error(err);
+                    Swal.fire('Error Import', 'Gagal membaca file Excel: ' + err.message, 'error');
+                }
             };
-
-            renderMasterPreview(parsedMasterResult);
-        } catch (err) {
-            console.error(err);
-            Swal.fire('Error Import', 'Gagal membaca file Excel: ' + err.message, 'error');
+            reader.readAsArrayBuffer(file);
         }
-    };
-    reader.readAsArrayBuffer(file);
-}
 
         function renderMasterPreview(res) {
             const modules = [
@@ -3089,7 +3093,6 @@
                 dataUpdate.mots_detail = parsedMasterResult.mots.data;
             }
 
-            // Perbarui KPI Layanan SOR (k1) berdasarkan gabungan 4 komponen
             if (checkedKeys.includes('unar') || checkedKeys.includes('mots')) {
                 const mergedForSor = {
                     ...existing,
@@ -3126,13 +3129,13 @@
             if (checkedKeys.includes('anggaran') && parsedMasterResult.anggaran.found) {
                 dataUpdate.realisasi_anggaran = parsedMasterResult.anggaran.data;
                 if (parsedMasterResult.anggaranFull && parsedMasterResult.anggaranFull.found) {
-                dataUpdate.realisasi_anggaran_full = {
-                periode_bulan: parsedMasterResult.anggaranFull.periode_bulan,
-                kegiatan_list: parsedMasterResult.anggaranFull.kegiatan_list,
-                updated_at: new Date().toISOString()
-                };
+                    dataUpdate.realisasi_anggaran_full = {
+                        periode_bulan: parsedMasterResult.anggaranFull.periode_bulan,
+                        kegiatan_list: parsedMasterResult.anggaranFull.kegiatan_list,
+                        updated_at: new Date().toISOString()
+                    };
+                }
             }
-        }
 
             if (checkedKeys.includes('ikm') && parsedMasterResult.ikm.found) {
                 dataUpdate.ikm_iipp_detail = parsedMasterResult.ikm.data;
@@ -3240,10 +3243,10 @@
         }
 
         function getMutuIkmLabel(skor) {
-            if (skor >= 3.53) return { text: 'Sangat Baik (Mutu Layanan A)', cls: 'text-success' };
-            if (skor >= 3.06) return { text: 'Baik (Mutu Layanan B)', cls: 'text-primary' };
-            if (skor >= 2.60) return { text: 'Kurang Baik (Mutu Layanan C)', cls: 'text-warning' };
-            return { text: 'Tidak Baik (Mutu Layanan D)', cls: 'text-danger' };
+            if (skor >= 3.53) return { text: 'Sangat Baik (A)', cls: 'text-success' };
+            if (skor >= 3.06) return { text: 'Baik (B)', cls: 'text-primary' };
+            if (skor >= 2.60) return { text: 'Kurang Baik (C)', cls: 'text-warning' };
+            return { text: 'Tidak Baik (D)', cls: 'text-danger' };
         }
 
         function updateDashboardUI(data) {
@@ -3263,6 +3266,12 @@
             if (elSorCard) {
                 elSorCard.title = `Gabungan Layanan SOR:\n• UNAR: ${sor.unar}/${SOR_TARGETS.unar} kegiatan\n• Bimtek SRC: ${sor.src}/${SOR_TARGETS.src} kegiatan\n• Bimtek IKRAN: ${sor.ikran}/${SOR_TARGETS.ikran} kegiatan\n• ISR MOTS: ${sor.isrMots}/${SOR_TARGETS.isrMots} ISR\nTotal: ${sor.total}/${sor.target} (${sor.persen}%)`;
             }
+
+            // A. Ringkasan MOTS, Bimtek, dan ZI di Kartu Ringkasan Capaian
+            const elSumMots = document.getElementById('lblSummaryMots');
+            const elSumBimtek = document.getElementById('lblSummaryBimtek');
+            if (elSumMots) elSumMots.innerText = `${sor.isrMots} ISR MOTS`;
+            if (elSumBimtek) elSumBimtek.innerText = `SRC: ${sor.src} | IKRAN: ${sor.ikran} Keg`;
 
             // 2. Update KPI Strip k2 - k6
             for (let i = 2; i <= 6; i++) {
@@ -3294,7 +3303,7 @@
                 }
             }
 
-            // 2B. Sinkronisasi Kartu Capaian ZI (k4) langsung dari nilai akhir ZI (zi_detail)
+            // 2B. Sinkronisasi Kartu Capaian ZI (k4) & Ringkasan ZI
             if (data.zi_detail && data.zi_detail.nilai_terakhir !== undefined && data.zi_detail.nilai_terakhir !== null) {
                 const ziNilai = parseFloat(data.zi_detail.nilai_terakhir);
                 const ziTarget = parseFloat(data.zi_detail.target) || 75;
@@ -3303,6 +3312,12 @@
                     const elCapaian4 = document.getElementById('val_capaian_4');
                     if (elTarget4) elTarget4.innerText = ziTarget;
                     if (elCapaian4) elCapaian4.innerText = ziNilai.toFixed(2);
+
+                    const elSumZi = document.getElementById('lblSummaryZi');
+                    const elSumZiTgt = document.getElementById('lblSummaryZiTarget');
+                    if (elSumZi) elSumZi.innerText = ziNilai.toFixed(2);
+                    if (elSumZiTgt) elSumZiTgt.innerText = `Target ≥ ${ziTarget}`;
+
                     const status4 = document.getElementById('status_4');
                     if (status4) {
                         const selisihZi = (ziNilai - ziTarget).toFixed(2).replace(/\.00$/, '');
@@ -3317,21 +3332,17 @@
                 }
             }
 
-            // 3. Update Gauge IKM & Badge IIPP secara dinamis
+            // 3. Update Dual Gauge IKM & IIPP secara dinamis
             const ikmVal = data.k5 && data.k5.capaian !== undefined ? parseFloat(data.k5.capaian) : 3.94;
             const iippVal = data.k6 && data.k6.capaian !== undefined ? parseFloat(data.k6.capaian) : 9.79;
             if (chartGaugeSatisfaction && isFinite(ikmVal)) {
                 const ikmPct = Math.min(100, Math.max(0, (ikmVal / 4.0) * 100));
                 chartGaugeSatisfaction.updateOptions({
-                    labels: ['IKM Score'],
+                    labels: ['IKM'],
                     series: [parseFloat(ikmPct.toFixed(1))],
                     plotOptions: {
                         radialBar: {
-                            dataLabels: {
-                                value: {
-                                    formatter: () => ikmVal.toFixed(2)
-                                }
-                            }
+                            dataLabels: { value: { formatter: () => ikmVal.toFixed(2) } }
                         }
                     }
                 });
@@ -3340,13 +3351,42 @@
                 const mutu = getMutuIkmLabel(ikmVal);
                 const lblMutu = document.getElementById('lblIkmMutuDesc');
                 if (lblMutu) {
-                    lblMutu.className = `${mutu.cls} fw-semibold`;
+                    lblMutu.className = `${mutu.cls} fw-semibold d-block mt-1`;
                     lblMutu.innerHTML = `<i class="bi bi-patch-check-fill me-1"></i>${mutu.text}`;
                 }
+            }
+            if (chartGaugeIipp && isFinite(iippVal)) {
+                const iippPct = Math.min(100, Math.max(0, (iippVal / 10.0) * 100));
+                chartGaugeIipp.updateOptions({
+                    labels: ['IIPP'],
+                    series: [parseFloat(iippPct.toFixed(1))],
+                    plotOptions: {
+                        radialBar: {
+                            dataLabels: { value: { formatter: () => iippVal.toFixed(2) } }
+                        }
+                    }
+                });
+                const lblIippLarge = document.getElementById('lblIippScoreLarge');
+                if (lblIippLarge) lblIippLarge.innerText = `${iippVal.toFixed(2)} / 10.00`;
             }
             const lblIippMini = document.getElementById('lblBadgeIippMini');
             if (lblIippMini && isFinite(iippVal)) {
                 lblIippMini.innerText = `IIPP ${iippVal.toFixed(2)}`;
+            }
+
+            // C. Update Grafik Tren SLA & Aset Monitoring
+            if (data.sla_monitoring && Array.isArray(data.sla_monitoring.months) && chartBarPerformance) {
+                const arrSlaTotal = [], arrSlaTetap = [], arrSlaBergerak = [];
+                data.sla_monitoring.months.forEach(mo => {
+                    arrSlaTotal.push(mo ? toNumber(mo.sla_total, 0) : 0);
+                    arrSlaTetap.push(mo ? toNumber(mo.sla_tetap, 0) : 0);
+                    arrSlaBergerak.push(mo ? toNumber(mo.sla_bergerak, 0) : 0);
+                });
+                chartBarPerformance.updateSeries([
+                    { name: 'SLA Total (%)', data: arrSlaTotal },
+                    { name: 'SLA Tetap (%)', data: arrSlaTetap },
+                    { name: 'SLA Bergerak (%)', data: arrSlaBergerak }
+                ]);
             }
 
             // 4. Update Chart Perizinan & UNAR
@@ -3379,10 +3419,16 @@
                 if (elTotalPeserta) elTotalPeserta.innerText = `${totalPesertaUnarAcc} Peserta`;
 
                 const elTotalSesi = document.getElementById('lblTotalSesiUnar');
-                if (elTotalSesi) elTotalSesi.innerText = `${sor.unar} Kegiatan Aktif (Target ${SOR_TARGETS.unar})`;
+                if (elTotalSesi) elTotalSesi.innerText = `${sor.unar} Keg (Tgt ${SOR_TARGETS.unar})`;
+
+                const uPeserta = parseInt(data.unar_detail.peserta, 10) || 0;
+                const uLulus = parseInt(data.unar_detail.lulus, 10) || 0;
+                const pctLulus = uPeserta > 0 ? ((uLulus / uPeserta) * 100).toFixed(1) : '0.0';
+                const elBadgeLulus = document.getElementById('lblUnarKelulusanBadge');
+                if (elBadgeLulus) elBadgeLulus.innerText = `Lulus: ${pctLulus}%`;
             }
 
-            // 5. Update Donut BHP
+            // 5. Update Donut BHP + Status PAID/NOT PAID & Nilai Rp
             if (data.bhp_detail && chartDonutBhp) {
                 const ann = data.bhp_detail.annual !== undefined ? (parseInt(data.bhp_detail.annual) || 0) : 16;
                 const ren = data.bhp_detail.renewal !== undefined ? (parseInt(data.bhp_detail.renewal) || 0) : 2;
@@ -3391,9 +3437,16 @@
                 chartDonutBhp.updateSeries([ann, ren, nww, rem]);
                 const lblSurat = document.getElementById('lblTotalBhpSurat');
                 if (lblSurat) lblSurat.innerText = `${ann + ren + nww + rem} Surat SPP`;
+
+                const elPaid = document.getElementById('lblBhpPaidInfo');
+                const elNotPaid = document.getElementById('lblBhpNotPaidInfo');
+                const elTotalNilai = document.getElementById('lblBhpTotalNilai');
+                if (elPaid) elPaid.innerText = `PAID: ${data.bhp_detail.paid_count || 0}`;
+                if (elNotPaid) elNotPaid.innerText = `NOT PAID: ${data.bhp_detail.not_paid_count || 0}`;
+                if (elTotalNilai) elTotalNilai.innerText = `Total Nilai: ${formatRupiah(data.bhp_detail.total_nilai || 0)}`;
             }
 
-            // 6. Update Anggaran
+            // 6. Update Anggaran (Donut Pagu & Ringkasan Realisasi)
             if (data.realisasi_anggaran) {
                 const listAngg = Array.isArray(data.realisasi_anggaran)
                     ? data.realisasi_anggaran
@@ -3401,7 +3454,6 @@
 
                 let totalPagu = 0;
                 let totalRealisasi = 0;
-                const serapanPctList = [];
                 const paguJutaList = [];
                 const labelsPagu = [];
 
@@ -3413,17 +3465,10 @@
                     totalPagu += pagu;
                     totalRealisasi += realisasi;
 
-                    const pct = pagu > 0 ? parseFloat(((realisasi / pagu) * 100).toFixed(1)) : 0;
-                    serapanPctList.push(pct);
-
                     const paguJt = Number((pagu / 1000000).toFixed(1));
                     paguJutaList.push(paguJt);
                     labelsPagu.push(`${(item.id || '').toUpperCase()} (${paguJt} Jt)`);
                 });
-
-                if (chartBarPerformance) {
-                    chartBarPerformance.updateSeries([{ name: 'Persentase Serapan (%)', data: serapanPctList }]);
-                }
 
                 if (chartDonutBudget) {
                     chartDonutBudget.updateOptions({
@@ -3434,7 +3479,6 @@
 
                 const totalSerapanPct = totalPagu > 0 ? ((totalRealisasi / totalPagu) * 100).toFixed(1) : 0;
                 const totalRealisasiJuta = (totalRealisasi / 1000000).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-                const totalPaguJuta = (totalPagu / 1000000).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
                 const elTotalRealisasi = document.getElementById('lblTotalRealisasiAnggaran');
                 const elSubBadgeRealisasi = document.getElementById('lblSubBadgeRealisasi');
@@ -3444,7 +3488,7 @@
                     elTotalRealisasi.innerText = `Rp ${totalRealisasiJuta} Juta`;
                 }
                 if (elSubBadgeRealisasi) {
-                    elSubBadgeRealisasi.innerText = `${totalSerapanPct}% dari Pagu Rp ${totalPaguJuta} Juta`;
+                    elSubBadgeRealisasi.innerText = `${totalSerapanPct}%`;
                 }
                 if (elBarRealisasi) {
                     elBarRealisasi.style.width = `${Math.min(100, totalSerapanPct)}%`;
@@ -3532,6 +3576,7 @@
                 }
             }
         });
+
         function toggleMobileSidebar() {
             const sidebar = document.querySelector('.sidebar-autohide');
             const backdrop = document.getElementById('sidebarBackdrop');
