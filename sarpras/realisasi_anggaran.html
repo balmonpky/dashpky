@@ -230,6 +230,7 @@
             border-radius: 6px;
             padding: 14px 16px;
             position: relative;
+            overflow: hidden;
             box-shadow: inset 0 0 24px rgba(29, 155, 240, 0.08);
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
@@ -247,6 +248,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
         /* HERO KPI METRICS IN CENTER PANEL */
@@ -322,6 +325,20 @@
             font-size: 0.7rem;
             color: #93c5fd;
             font-weight: 600;
+        }
+
+        /* KONTAINER GAUGE RESPONSIF */
+        .gauge-chart-container {
+            min-height: 125px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            overflow: hidden;
+        }
+        .gauge-chart-container .apexcharts-canvas {
+            margin: 0 auto;
+            max-width: 100% !important;
         }
 
         /* GAUGE CAPTION STYLING */
@@ -435,6 +452,47 @@
         @media (max-width: 768px) {
             .main-wrapper { margin-left: 0; padding: 1.25rem 0.85rem; }
             .sidebar-autohide { display: none; }
+        }
+
+        @media (max-width: 575.98px) {
+            .stat-card {
+                padding: 0.9rem 0.85rem;
+                border-radius: 14px;
+            }
+            .stat-card .title {
+                font-size: 0.65rem;
+            }
+            .stat-card .value {
+                font-size: 1.05rem;
+                word-break: break-word;
+            }
+            .stat-card small {
+                font-size: 0.66rem;
+            }
+            .gauge-item-box {
+                background: rgba(15, 42, 86, 0.45);
+                border: 1px solid rgba(56, 189, 248, 0.2);
+                border-radius: 10px;
+                padding: 0.75rem 0.5rem;
+            }
+            .gauge-chart-container {
+                min-height: 140px;
+            }
+            .hero-metric-val {
+                font-size: 1.35rem;
+            }
+            .top5-item .rank-val {
+                font-size: 0.85rem;
+            }
+            .top5-item .rank-month {
+                font-size: 0.6rem;
+            }
+            .header-banner {
+                padding: 1.25rem 1.15rem;
+            }
+            .header-banner h2 {
+                font-size: 1.1rem;
+            }
         }
     </style>
 </head>
@@ -552,8 +610,8 @@
                 </div>
             </div>
 
-            <!-- 4 KARTU KPI UTAMA (DIPERTAHANKAN PERSIS SEPERTI GAMBAR) -->
-            <div class="row row-cols-1 row-cols-md-4 g-3 mb-4">
+            <!-- 4 KARTU KPI UTAMA (SUSUNAN 2 KOLOM DI HP SEPERTI MOTS) -->
+            <div class="row row-cols-2 row-cols-md-4 g-2 g-md-3 mb-4">
                 <div class="col">
                     <div class="stat-card" style="border-left: 5px solid #0f4c81;">
                         <div class="title" style="color: #0f4c81;"><i class="bi bi-bank me-1"></i> Total Pagu Anggaran</div>
@@ -714,30 +772,36 @@
                                 </div>
                             </div>
 
-                            <!-- BOTTOM: 3 CIRCULAR PROGRESS GAUGES -->
-                            <div class="row g-2 text-center pt-1">
+                            <!-- BOTTOM: 3 CIRCULAR PROGRESS GAUGES (RESPONSIF HP/TABLET) -->
+                            <div class="row g-3 g-sm-2 text-center pt-2">
                                 <!-- GAUGE 1: SERAPAN TOTAL -->
-                                <div class="col-4">
-                                    <div id="chartGaugeSerapanTotal" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-blue mt-1">
-                                        <div>Realisasi Terhadap Pagu</div>
-                                        <div>5 Program Utama</div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="gauge-item-box">
+                                        <div id="chartGaugeSerapanTotal" class="gauge-chart-container"></div>
+                                        <div class="gauge-caption-blue mt-1">
+                                            <div>Realisasi Terhadap Pagu</div>
+                                            <div>5 Program Utama</div>
+                                        </div>
                                     </div>
                                 </div>
                                 <!-- GAUGE 2: RATA-RATA PROGRAM -->
-                                <div class="col-4">
-                                    <div id="chartGaugeRataProgram" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-coral mt-1">
-                                        <div>Rata-rata Serapan</div>
-                                        <div>Per Kegiatan DIPA</div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="gauge-item-box">
+                                        <div id="chartGaugeRataProgram" class="gauge-chart-container"></div>
+                                        <div class="gauge-caption-coral mt-1">
+                                            <div>Rata-rata Serapan</div>
+                                            <div>Per Kegiatan DIPA</div>
+                                        </div>
                                     </div>
                                 </div>
                                 <!-- GAUGE 3: SISA PAGU -->
-                                <div class="col-4">
-                                    <div id="chartGaugeSisaPagu" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-amber mt-1">
-                                        <div>Persentase Sisa Pagu</div>
-                                        <div>Belum Terserap</div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="gauge-item-box">
+                                        <div id="chartGaugeSisaPagu" class="gauge-chart-container"></div>
+                                        <div class="gauge-caption-amber mt-1">
+                                            <div>Persentase Sisa Pagu</div>
+                                            <div>Belum Terserap</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -802,7 +866,7 @@
 
             <!-- TABEL RINCIAN REALISASI 5 PROGRAM SARPRAS (DIPERTAHANKAN) -->
             <div class="table-card-wrapper p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                     <h5 class="fw-bold text-dark m-0"><i class="bi bi-table me-2 text-primary"></i>Rincian Realisasi 5 Program Sarpras (<span id="lblTahunTabel">2026</span>)</h5>
                     <span class="badge bg-primary px-3 py-2" id="badgeTahunTabel">Tahun 2026</span>
                 </div>
@@ -1066,7 +1130,37 @@ function syncTahunOtomatis(tahun) {
                     }
                 },
                 stroke: { lineCap: 'round' },
-                labels: [labelText]
+                labels: [labelText],
+                responsive: [
+                    {
+                        breakpoint: 992,
+                        options: {
+                            chart: { height: 115 },
+                            plotOptions: {
+                                radialBar: {
+                                    dataLabels: {
+                                        value: { fontSize: '16px', offsetY: -6 },
+                                        name: { fontSize: '9px', offsetY: 14 }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        breakpoint: 576,
+                        options: {
+                            chart: { height: 145 },
+                            plotOptions: {
+                                radialBar: {
+                                    dataLabels: {
+                                        value: { fontSize: '20px', offsetY: -8 },
+                                        name: { fontSize: '10px', offsetY: 16 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
             };
         }
 
