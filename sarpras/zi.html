@@ -531,9 +531,29 @@
     <!-- BOOTSTRAP JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- FIREBASE COMPAT SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-database-compat.js"></script>
+
     <script>
-        // DATA ASLI DARI LKE ZI.xlsx (TAHUN 2026)
-        const dataZI = [
+        // KONFIGURASI FIREBASE (TERHUBUNG DENGAN DASHBOARD SARPRAS)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCrpoMXX9fpjQvpYhwsRnnEsj0JNE-jQzw",
+            authDomain: "smfr-database.firebaseapp.com",
+            databaseURL: "https://smfr-database-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "smfr-database",
+            storageBucket: "smfr-database.firebasestorage.app",
+            messagingSenderId: "890374389163",
+            appId: "1:890374389163:web:8240f3bcd23d2fd5b2a6ee",
+            measurementId: "G-S4YSHLR19V"
+        };
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const database = firebase.database();
+
+        // DATA DEFAULT LKE ZI.xlsx (TAHUN 2026) — OTOMATIS DIGANTI DATA FIREBASE JIKA ADA
+        let dataZI = [
             {
                 no: 1, bulan: 'Januari', nilai: 4,
                 laporan: '-',
@@ -882,13 +902,13 @@
             btn.parentElement.querySelectorAll('.chart-type-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             const selectedBulan = document.getElementById('filterBulan').value;
-            const row = selectedBulan === 'all' ? dataZI[10] : dataZI.find(d => d.bulan === selectedBulan);
+            const row = selectedBulan === 'all' ? getLatestValidZiRow() : (dataZI.find(d => d.bulan === selectedBulan) || getLatestValidZiRow());
             renderAreaChart(row);
         }
 
         function updateDashboard() {
             const selectedBulan = document.getElementById('filterBulan').value;
-            const row = selectedBulan === 'all' ? dataZI[10] : (dataZI.find(d => d.bulan === selectedBulan) || dataZI[10]);
+            const row = selectedBulan === 'all' ? getLatestValidZiRow() : (dataZI.find(d => d.bulan === selectedBulan) || getLatestValidZiRow());
 
             const avgPeng = row.pengungkit.reduce((a, b) => a + b, 0) / 6;
             const avgRef = row.reform.reduce((a, b) => a + b, 0) / 6;
@@ -906,10 +926,56 @@
             renderProgressReform(row);
         }
 
+        function getLatestValidZiRow() {
+            for (let i = dataZI.length - 1; i >= 0; i--) {
+                if (dataZI[i] && dataZI[i].nilai !== null && dataZI[i].nilai !== undefined) {
+                    return dataZI[i];
+                }
+            }
+            return dataZI[0];
+        }
+
+        function refreshFilterOptions() {
+            const sel = document.getElementById('filterBulan');
+            if (!sel) return;
+            const prevVal = sel.value || 'all';
+            const opts = ['<option value="all">Semua Bulan</option>'];
+            dataZI.forEach(d => {
+                if (d && d.bulan) {
+                    opts.push(`<option value="${d.bulan}">${d.bulan}</option>`);
+                }
+            });
+            sel.innerHTML = opts.join('');
+            sel.value = Array.from(sel.options).some(o => o.value === prevVal) ? prevVal : 'all';
+        }
+
+        function loadZiFromFirebase() {
+            database.ref('kinerja_sarpras/zi_detail').on('value', (snapshot) => {
+                const ziData = snapshot.val();
+                if (ziData && Array.isArray(ziData.months) && ziData.months.length > 0) {
+                    dataZI = ziData.months.map((m, idx) => ({
+                        no: m.no || (idx + 1),
+                        bulan: m.bulan || '',
+                        nilai: (m.nilai === null || m.nilai === undefined || m.nilai === '') ? null : Number(m.nilai),
+                        laporan: m.laporan || '-',
+                        ringkasan: m.ringkasan || '-',
+                        pengungkit: Array.isArray(m.pengungkit) ? m.pengungkit.map(Number) : [0, 0, 0, 0, 0, 0],
+                        reform: Array.isArray(m.reform) ? m.reform.map(Number) : [0, 0, 0, 0, 0, 0],
+                        hasil: m.hasil || { birokrasi: 0, pelayanan: 0 }
+                    }));
+                    refreshFilterOptions();
+                    renderTrendChart();
+                    renderTable();
+                    updateDashboard();
+                }
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             renderTrendChart();
             renderTable();
             updateDashboard();
+            loadZiFromFirebase();
         });
     </script>
 </body>
