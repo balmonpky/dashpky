@@ -300,6 +300,7 @@
             border-radius: 6px;
             padding: 14px 16px;
             position: relative;
+            overflow: hidden;
             box-shadow: inset 0 0 24px rgba(29, 155, 240, 0.08);
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
@@ -391,6 +392,20 @@
         .top5-item .rank-month {
             font-size: 0.72rem;
             color: #93c5fd;
+        }
+
+        /* KONTAINER GAUGE RESPONSIF */
+        .gauge-chart-container {
+            min-height: 125px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            overflow: hidden;
+        }
+        .gauge-chart-container .apexcharts-canvas {
+            margin: 0 auto;
+            max-width: 100% !important;
         }
 
         /* GAUGE CAPTION STYLING */
@@ -530,6 +545,46 @@
             .sidebar-autohide { display: none; }
             .footer-custom { margin-left: 0; }
         }
+
+        @media (max-width: 575.98px) {
+            .card-kpi-bhp {
+                padding: 0.9rem 1rem;
+                border-radius: 14px;
+            }
+            .card-kpi-bhp h2 {
+                font-size: 1.45rem;
+            }
+            .icon-box-kpi {
+                width: 32px;
+                height: 32px;
+                font-size: 0.95rem;
+                border-radius: 8px;
+            }
+            .gauge-item-box {
+                background: rgba(15, 42, 86, 0.45);
+                border: 1px solid rgba(56, 189, 248, 0.2);
+                border-radius: 10px;
+                padding: 0.75rem 0.5rem;
+            }
+            .gauge-chart-container {
+                min-height: 140px;
+            }
+            .hero-metric-val {
+                font-size: 1.5rem;
+            }
+            .top5-item .rank-val {
+                font-size: 1.1rem;
+            }
+            .top5-item .rank-month {
+                font-size: 0.62rem;
+            }
+            .header-bhp-banner {
+                padding: 1.25rem 1.15rem;
+            }
+            .header-bhp-banner h3 {
+                font-size: 1.1rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -652,8 +707,8 @@
                 </div>
             </div>
 
-            <!-- SEKSI 1: 5 KARTU KPI RINGKASAN TAGIHAN SPP -->
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-3 mb-4">
+            <!-- SEKSI 1: 5 KARTU KPI RINGKASAN TAGIHAN SPP (SUSUNAN 2 KOLOM DI HP SEPERTI MOTS) -->
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-2 g-md-3 mb-4">
                 <!-- KPI 1: Annual -->
                 <div class="col">
                     <div class="card-kpi-bhp kpi-annual">
@@ -711,7 +766,7 @@
                 </div>
 
                 <!-- KPI 5: Total -->
-                <div class="col">
+                <div class="col-12 col-md-4 col-lg">
                     <div class="card-kpi-bhp kpi-total">
                         <div class="d-flex align-items-center justify-content-between mb-2">
                             <span class="small fw-bold text-secondary text-uppercase">Total Tagihan</span>
@@ -792,7 +847,7 @@
 
                                 <div class="row g-3 px-2 mb-1">
                                     <div class="col-6">
-                                        <div class="d-flex align-items-center gap-3">
+                                        <div class="d-flex align-items-center gap-2 flex-wrap">
                                             <div class="hero-metric-val" id="lblHeroTotalTagihan">0</div>
                                             <span class="pill-trend-up" id="badgeHeroAnnualRenewal">0% Annual+Ren</span>
                                         </div>
@@ -802,7 +857,7 @@
                                         </div>
                                     </div>
                                     <div class="col-6">
-                                        <div class="d-flex align-items-center gap-3">
+                                        <div class="d-flex align-items-center gap-2 flex-wrap">
                                             <div class="hero-metric-val" id="lblHeroReminderNew">0</div>
                                             <span class="pill-trend-coral" id="badgeHeroReminder">0% Rem+New</span>
                                         </div>
@@ -855,30 +910,36 @@
                                 </div>
                             </div>
 
-                            <!-- BOTTOM: 3 CIRCULAR PROGRESS GAUGES -->
-                            <div class="row g-2 text-center pt-1">
+                            <!-- BOTTOM: 3 CIRCULAR PROGRESS GAUGES (RESPONSIF HP/TABLET) -->
+                            <div class="row g-3 g-sm-2 text-center pt-2">
                                 <!-- GAUGE 1: ANNUAL -->
-                                <div class="col-4">
-                                    <div id="chartGaugeAnnual" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-blue mt-1">
-                                        <div>Tagihan Annual</div>
-                                        <div><strong id="lblGaugeValAnnual">0</strong> SPP Tahunan</div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="gauge-item-box">
+                                        <div id="chartGaugeAnnual" class="gauge-chart-container"></div>
+                                        <div class="gauge-caption-blue mt-1">
+                                            <div>Tagihan Annual</div>
+                                            <div><strong id="lblGaugeValAnnual">0</strong> SPP Tahunan</div>
+                                        </div>
                                     </div>
                                 </div>
                                 <!-- GAUGE 2: RENEWAL -->
-                                <div class="col-4">
-                                    <div id="chartGaugeRenewal" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-coral mt-1">
-                                        <div>Tagihan Renewal</div>
-                                        <div><strong id="lblGaugeValRenewal">0</strong> SPP Perpanjangan</div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="gauge-item-box">
+                                        <div id="chartGaugeRenewal" class="gauge-chart-container"></div>
+                                        <div class="gauge-caption-coral mt-1">
+                                            <div>Tagihan Renewal</div>
+                                            <div><strong id="lblGaugeValRenewal">0</strong> SPP Perpanjangan</div>
+                                        </div>
                                     </div>
                                 </div>
                                 <!-- GAUGE 3: REMINDER & NEW -->
-                                <div class="col-4">
-                                    <div id="chartGaugeReminder" style="min-height: 125px;"></div>
-                                    <div class="gauge-caption-amber mt-1">
-                                        <div>Reminder & New</div>
-                                        <div><strong id="lblGaugeValReminder">0</strong> Surat Tagihan</div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="gauge-item-box">
+                                        <div id="chartGaugeReminder" class="gauge-chart-container"></div>
+                                        <div class="gauge-caption-amber mt-1">
+                                            <div>Reminder & New</div>
+                                            <div><strong id="lblGaugeValReminder">0</strong> Surat Tagihan</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1216,28 +1277,28 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-    // 1. Sinkronkan label tahun pada header banner, dropdown, dan judul grafik
-    const lblHeader = document.getElementById('lblTahunHeader');
-    const lblSelected = document.getElementById('lblTahunSelected');
-    const lblChart = document.getElementById('lblTahunChartProgress');
-    if (lblHeader) lblHeader.textContent = selectedYear;
-    if (lblSelected) lblSelected.textContent = selectedYear;
-    if (lblChart) lblChart.textContent = selectedYear;
+            // 1. Sinkronkan label tahun pada header banner, dropdown, dan judul grafik
+            const lblHeader = document.getElementById('lblTahunHeader');
+            const lblSelected = document.getElementById('lblTahunSelected');
+            const lblChart = document.getElementById('lblTahunChartProgress');
+            if (lblHeader) lblHeader.textContent = selectedYear;
+            if (lblSelected) lblSelected.textContent = selectedYear;
+            if (lblChart) lblChart.textContent = selectedYear;
 
-    // 2. Tandai 'active' pada item dropdown Tahun sesuai tahun berjalan
-    document.querySelectorAll('.dropdown-menu-tahun .dropdown-item').forEach(item => {
-        if (item.textContent.includes(String(selectedYear))) {
-            item.classList.add('active');
-        } else {
-            item.classList.remove('active');
-        }
-    });
+            // 2. Tandai 'active' pada item dropdown Tahun sesuai tahun berjalan
+            document.querySelectorAll('.dropdown-menu-tahun .dropdown-item').forEach(item => {
+                if (item.textContent.includes(String(selectedYear))) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
 
-    initChartDistribusi();
-    initChartProgress();
-    initBentoSecondaryCharts();
-    loadBhpDataRealtime(selectedYear);
-});
+            initChartDistribusi();
+            initChartProgress();
+            initBentoSecondaryCharts();
+            loadBhpDataRealtime(selectedYear);
+        });
 
         // 1. INISIALISASI GRAFIK KOLOM KATEGORI
         function initChartDistribusi() {
@@ -1359,7 +1420,37 @@
                     }
                 },
                 stroke: { lineCap: 'round' },
-                labels: [labelText]
+                labels: [labelText],
+                responsive: [
+                    {
+                        breakpoint: 992,
+                        options: {
+                            chart: { height: 115 },
+                            plotOptions: {
+                                radialBar: {
+                                    dataLabels: {
+                                        value: { fontSize: '16px', offsetY: -6 },
+                                        name: { fontSize: '9px', offsetY: 14 }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        breakpoint: 576,
+                        options: {
+                            chart: { height: 145 },
+                            plotOptions: {
+                                radialBar: {
+                                    dataLabels: {
+                                        value: { fontSize: '20px', offsetY: -8 },
+                                        name: { fontSize: '10px', offsetY: 16 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
             };
         }
 
