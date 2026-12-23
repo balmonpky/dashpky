@@ -176,6 +176,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem 1rem;
             background: #ffffff;
             border-radius: 16px;
             padding: 1rem 1.5rem;
@@ -355,7 +357,26 @@
                 opacity: 1;
             }
         }
-
+        
+        @media (max-width: 575.98px) {
+            .dashboard-top-bar-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .dashboard-top-bar-actions .btn,
+            .dashboard-top-bar-actions .dropdown {
+                flex: 1 1 auto;
+            }
+            .dashboard-top-bar-actions .dropdown .btn {
+                width: 100%;
+            }
+            .gauge-divider {
+                border-left: none !important;
+                border-top: 1px solid #f1f5f9;
+                padding-top: 0.75rem;
+                margin-top: 0.25rem;
+            }
+        }
         .sidebar-backdrop {
             display: none;
             position: fixed;
@@ -477,7 +498,8 @@
                     <p>Tim Kerja Sarana Prasarana, Monitoring Spectrum &amp; Layanan Publik</p>
                 </div>
                 
-                <div class="d-flex align-items-center gap-2">
+                
+                <div class="dashboard-top-bar-actions">
                     <!-- Tombol Edit Data -->
                     <button id="btnAdminMain" class="btn btn-outline-primary btn-sm fw-bold rounded-3 shadow-sm px-3" onclick="verifikasiAdmin()">
                         <i class="bi bi-gear-fill me-1"></i> Edit Data
@@ -639,15 +661,15 @@
                             <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill" id="lblBadgeIippMini">IIPP 9.79</span>
                         </div>
                         <div class="row g-2 align-items-center my-auto">
-                            <div class="col-6 text-center">
-                                <div id="chartGaugeSatisfaction" style="min-height: 170px; display: flex; align-items: center; justify-content: center;"></div>
+                            <div class="col-12 col-sm-6 text-center">
+                                <div id="chartGaugeSatisfaction" style="min-height: 165px; display: flex; align-items: center; justify-content: center;"></div>
                                 <div class="fw-bold text-dark small lh-1 mt-1" id="lblIkmScoreLarge">3.94 / 4.00</div>
                                 <small class="text-success fw-semibold d-block mt-1" id="lblIkmMutuDesc" style="font-size: 0.7rem;">
                                     <i class="bi bi-patch-check-fill me-1"></i>Sangat Baik (A)
                                 </small>
                             </div>
-                            <div class="col-6 text-center border-start border-light">
-                                <div id="chartGaugeIipp" style="min-height: 170px; display: flex; align-items: center; justify-content: center;"></div>
+                            <div class="col-12 col-sm-6 text-center border-start border-light gauge-divider">
+                                <div id="chartGaugeIipp" style="min-height: 165px; display: flex; align-items: center; justify-content: center;"></div>
                                 <div class="fw-bold text-dark small lh-1 mt-1" id="lblIippScoreLarge">9.79 / 10.00</div>
                                 <small class="fw-semibold d-block mt-1" id="lblIippMutuDesc" style="font-size: 0.7rem; color: #0d9488;">
                                     <i class="bi bi-shield-check me-1"></i>Sangat Baik
